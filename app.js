@@ -248,8 +248,8 @@ function updateCalculator() {
   }
 }
 $('calc-amount').addEventListener('input', updateCalculator);
-$('calc-rate').addEventListener('input', updateCalculator);
-$('calc-days').addEventListener('input', updateCalculator);
+$('calc-rate').addEventListener('change', updateCalculator);
+$('calc-days').addEventListener('change', updateCalculator);
 $('calc-plan').addEventListener('change', updateCalculator);
 
 function updateAuthUI() {
