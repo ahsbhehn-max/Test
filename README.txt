@@ -9,15 +9,15 @@ then upload/replace the three website files in the repository ROOT:
 They must sit beside one another in the root, not inside a nested folder.
 
 Visible changes:
-- Three tiers: STARTER, PRO, ELITE.
-- Seven-day simple calculator; plan is selected from the entered amount.
+- Three account tiers: STARTER, PRO, ELITE. No daily return is advertised.
+- User-controlled hypothetical annual-rate calculator; the account tier is selected from the entered amount.
 - Referral panel in the signed-in account dashboard.
-- Personal referral link and 15% / 10% / 5% commission rates.
+- Referral panel hidden pending legal and compliance review.
 - Cache versions bumped in index.html so browsers request the updated CSS/JS.
 
-Supabase SQL is in /supabase and is not executed by GitHub Pages.
-Run supabase_referrals.sql in Supabase SQL Editor after the original tables
-exist. Run supabase_functions.sql only if it was not already applied.
+Supabase SQL files are stored in the repository ROOT and are not executed by GitHub Pages.
+For the temporary safety pause, run supabase_safety_pause.sql in Supabase SQL Editor AFTER all previous schema/function migrations. This revokes authenticated access to deposit submission, withdrawal submission/review, and referral-profit recording. It does not delete historical records.
+Do not re-run supabase_functions.sql after the pause migration, because it grants transaction RPC permissions again.
 
 The referral database function records commission entries only after an admin
 has independently verified real, realized profit. It does not pay commissions
