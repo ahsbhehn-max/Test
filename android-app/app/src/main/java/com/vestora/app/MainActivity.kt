@@ -184,7 +184,7 @@ private fun VestoraApp() {
 @Composable
 private fun Header(loggedIn: Boolean, onLogin: () -> Unit, onProfile: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().background(CardWhite).padding(horizontal = 18.dp, vertical = 12.dp),
+        modifier = Modifier.fillMaxWidth().statusBarsPadding().background(CardWhite).padding(horizontal = 18.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
