@@ -229,8 +229,7 @@ private fun HomeScreen(loggedIn: Boolean, onLogin: () -> Unit, onNavigate: (Scre
         } else {
             Column(Modifier.padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text("استثمر بذكاء", color = Teal, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                Text("نمو أوضح.
-ومستقبل أوسع.", fontSize = 34.sp, lineHeight = 42.sp, fontWeight = FontWeight.Black, color = Ink)
+                Text("نمو أوضح.\nومستقبل أوسع.", fontSize = 34.sp, lineHeight = 42.sp, fontWeight = FontWeight.Black, color = Ink)
                 Text(
                     "تابع حسابك وطلباتك وإحالاتك من واجهة واحدة سهلة الاستخدام.",
                     color = Muted, fontSize = 15.sp, lineHeight = 25.sp
