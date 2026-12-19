@@ -178,6 +178,9 @@ html[dir=rtl] .lock-bar i{margin-inline-start:0}
 .referral-panel>.btn{margin-top:10px}.ref-card>.btn-outline{margin-top:-4px}
 #team-dialog .table-wrap table{min-width:0}#team-dialog th,#team-dialog td{padding:10px 6px;font-size:.88rem}
 
+.ref-tile:last-child{grid-column:1/-1}
+.hint{display:block;margin-top:6px;color:var(--muted);font-size:.82rem;font-weight:500}
+
 </style>
 </head>
 <body>
@@ -206,7 +209,7 @@ html[dir=rtl] .lock-bar i{margin-inline-start:0}
     <div class="account-total"><small data-i18n="homeTotal"></small><b id="home-total">0.00 USDT</b></div>
     <div class="account-split"><div><small data-i18n="homeAvail"></small><b id="home-avail">0.00 USDT</b></div><div><small data-i18n="inTrading"></small><b id="home-trading">0.00 USDT</b></div></div>
     <div class="hero-actions"><button class="btn btn-gold" data-view="deposit" data-i18n="navDeposit"></button><button class="btn btn-light" data-view="withdraw" data-i18n="navWithdraw"></button></div></div>
-  <div class="ref-card"><div class="ref-tiles"><div class="ref-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 10c0-1 1-1.6 2.5-1.6s2.5.6 2.5 1.6-1 1.4-2.5 1.6S9.5 13 9.5 14s1 1.6 2.5 1.6 2.5-.6 2.5-1.6"/></svg><small data-i18n="referralEarnings"></small><b id="home-ref-earn">0.00 USDT</b></div><div class="ref-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7"/><path d="M16 5.6a3 3 0 0 1 0 5.8M17.5 14.6c1.8.5 3 2 3.4 4.4"/></svg><small data-i18n="refCount"></small><b id="home-ref-count">0</b></div></div>
+  <div class="ref-card"><div class="ref-tiles"><div class="ref-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 10c0-1 1-1.6 2.5-1.6s2.5.6 2.5 1.6-1 1.4-2.5 1.6S9.5 13 9.5 14s1 1.6 2.5 1.6 2.5-.6 2.5-1.6"/></svg><small data-i18n="referralEarnings"></small><b id="referral-earnings">0.00 USDT</b></div><div class="ref-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h14.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 17V7.5Z"/><path d="M4 7.5 15.5 4.5v3"/><circle cx="16.2" cy="13" r="1.1"/></svg><small data-i18n="refRemaining"></small><b id="referral-left">0.00 USDT</b></div><div class="ref-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7"/><path d="M16 5.6a3 3 0 0 1 0 5.8M17.5 14.6c1.8.5 3 2 3.4 4.4"/></svg><small data-i18n="refCount"></small><b id="ref-count">0</b></div></div>
     <button class="btn btn-outline btn-full" data-action="team" type="button" data-i18n="teamBtn"></button>
     <button class="btn btn-gold btn-full" data-action="claim" data-i18n="claimBtn"></button></div>
   <div class="feature-grid"><article class="feature-card"><h3 data-i18n="navDashboard"></h3><p data-i18n="featureOneText"></p><button class="btn btn-small btn-outline" data-view="dashboard" data-i18n="navDashboard"></button></article></div>
@@ -273,7 +276,7 @@ html[dir=rtl] .lock-bar i{margin-inline-start:0}
           <article class="referral-rate-card"><span data-i18n="referralLevel1"></span><strong>10%</strong></article>
           </div>
         <label class="referral-link-label"><span data-i18n="referralLink"></span><div class="referral-link-row"><input id="referral-link" class="field" type="text" readonly dir="ltr"><button id="copy-referral" class="btn btn-outline" type="button" data-i18n="copyReferral"></button></div></label>
-        <div class="ref-tiles"><div class="ref-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 10c0-1 1-1.6 2.5-1.6s2.5.6 2.5 1.6-1 1.4-2.5 1.6S9.5 13 9.5 14s1 1.6 2.5 1.6 2.5-.6 2.5-1.6"/></svg><small data-i18n="referralEarnings"></small><b id="referral-earnings">0.00 USDT</b></div><div class="ref-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7"/><path d="M16 5.6a3 3 0 0 1 0 5.8M17.5 14.6c1.8.5 3 2 3.4 4.4"/></svg><small data-i18n="refCount"></small><b id="ref-count">0</b></div></div>
+        <div class="ref-tiles"><div class="ref-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 10c0-1 1-1.6 2.5-1.6s2.5.6 2.5 1.6-1 1.4-2.5 1.6S9.5 13 9.5 14s1 1.6 2.5 1.6 2.5-.6 2.5-1.6"/></svg><small data-i18n="referralEarnings"></small><b id="home-ref-earn">0.00 USDT</b></div><div class="ref-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h14.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 17V7.5Z"/><path d="M4 7.5 15.5 4.5v3"/><circle cx="16.2" cy="13" r="1.1"/></svg><small data-i18n="refRemaining"></small><b id="home-ref-left">0.00 USDT</b></div><div class="ref-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7"/><path d="M16 5.6a3 3 0 0 1 0 5.8M17.5 14.6c1.8.5 3 2 3.4 4.4"/></svg><small data-i18n="refCount"></small><b id="home-ref-count">0</b></div></div>
         <button class="btn btn-outline btn-full" data-action="team" type="button" data-i18n="teamBtn"></button>
         <button class="btn btn-gold btn-full" data-action="claim" type="button" data-i18n="claimBtn"></button>
         
@@ -289,7 +292,7 @@ html[dir=rtl] .lock-bar i{margin-inline-start:0}
       <div class="panel form-panel">
         <label><span data-i18n="networkLabel"></span><select id="deposit-network" class="field"><option value="TRC20">USDT · TRC20</option><option value="ERC20">USDT · ERC20</option><option value="BEP20">USDT · BEP20</option></select></label>
         <div class="wallet-box"><div><span class="wallet-label" data-i18n="depositAddress"></span><small id="network-hint"></small><code id="deposit-address" dir="ltr">TXvFrtjz3zBYbYpC6UNti3QE3Ld4BLzoRB</code></div><button id="copy-address" class="btn btn-outline btn-small" type="button" data-i18n="copyAddress"></button></div>
-        <label><span data-i18n="amountLabel"></span><div class="input-suffix"><input id="deposit-amount" class="field" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="100"><span>USDT</span></div></label>
+        <label><span data-i18n="amountLabel"></span><div class="input-suffix"><input id="deposit-amount" class="field" type="number" min="50" step="0.01" inputmode="decimal" placeholder="50"><span>USDT</span></div><small class="hint" data-i18n="minDepositHint"></small></label>
         <label><span data-i18n="txHashLabel"></span><input id="deposit-tx" class="field" type="text" autocomplete="off" placeholder="Transaction hash / TxID" dir="ltr"></label>
         <div class="warning-note"><b data-i18n="depositWarningTitle"></b> <span data-i18n="depositWarningText"></span></div>
         <button id="deposit-submit" class="btn btn-gold btn-full" type="button" data-i18n="sendDeposit"></button>
@@ -300,7 +303,7 @@ html[dir=rtl] .lock-bar i{margin-inline-start:0}
 <section id="view-withdraw" class="view hidden">
       <div class="page-heading"><span class="eyebrow" data-i18n="withdrawEyebrow"></span><h1 data-i18n="withdrawTitle"></h1><p data-i18n="withdrawIntro"></p></div>
       <div class="panel form-panel">
-        <label><span data-i18n="amountLabel"></span><div class="input-suffix"><input id="withdraw-amount" class="field" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="25"><span>USDT</span></div></label>
+        <label><span data-i18n="amountLabel"></span><div class="input-suffix"><input id="withdraw-amount" class="field" type="number" min="25" step="0.01" inputmode="decimal" placeholder="25"><span>USDT</span></div><small class="hint" data-i18n="minWithdrawHint"></small></label>
         <label><span data-i18n="networkLabel"></span><select id="withdraw-network" class="field"><option value="TRC20">USDT · TRC20</option><option value="ERC20">USDT · ERC20</option><option value="BEP20">USDT · BEP20</option></select></label>
         <label><span data-i18n="withdrawWalletLabel"></span><input id="withdraw-address" class="field" type="text" dir="ltr" autocomplete="off" placeholder="Wallet address"></label>
         <div class="warning-note"><b data-i18n="withdrawWarningTitle"></b> <span data-i18n="withdrawWarningText"></span></div>
@@ -650,6 +653,8 @@ function friendlyError(error) {
   if (/rate limit|too many/i.test(message)) return t('msgRate');
   if (/ALLOCATION_LOCKED/.test(message)) return t('allocLocked');
   if (/NO_REFERRAL_EARNINGS/.test(message)) return t('claimNone');
+  if (/MIN_WITHDRAWAL/.test(message)) return t('msgMinWithdraw');
+  if (/row-level security/i.test(message)) return t('msgMinDeposit');
   if (/function .* does not exist|could not find the function|schema cache/i.test(message)) return `${t('msgDbSetup')} (${message})`;
   if (/fetch|network|failed to/i.test(message)) return t('msgNetwork');
   return message || t('msgNetwork');
@@ -728,6 +733,7 @@ $('deposit-submit').addEventListener('click', async () => {
   const network = $('deposit-network').value;
   const txHash = $('deposit-tx').value.trim();
   if (!(amount > 0) || !Number.isFinite(amount)) return toast(t('msgInvalidAmount'));
+  if (amount < MIN_DEPOSIT) return toast(t('msgMinDeposit'));
   if (txHash.length < 20 || txHash.length > 200) return toast(t('msgInvalidTx'));
   setBusy($('deposit-submit'), true);
   try {
@@ -747,6 +753,7 @@ $('withdraw-submit').addEventListener('click', async () => {
   const network = $('withdraw-network').value;
   const wallet = $('withdraw-address').value.trim();
   if (!(amount > 0) || !Number.isFinite(amount)) return toast(t('msgInvalidAmount'));
+  if (amount < MIN_WITHDRAW) return toast(t('msgMinWithdraw'));
   if (!validWallet(wallet, network)) return toast(t('msgInvalidAddress'));
   setBusy($('withdraw-submit'), true);
   try {
@@ -863,7 +870,8 @@ async function loadReferralStats() {
     if (error) throw error;
     const r = (data && data[0]) || {referred_count:0, unclaimed:0};
     ['ref-count','home-ref-count'].forEach(id => { $(id).textContent = String(r.referred_count || 0); });
-    ['referral-earnings','home-ref-earn'].forEach(id => { $(id).textContent = money(r.unclaimed || 0); });
+    ['referral-earnings','home-ref-earn'].forEach(id => { $(id).textContent = money(Number(r.unclaimed || 0) + Number(r.claimed || 0)); });
+    ['referral-left','home-ref-left'].forEach(id => { $(id).textContent = money(r.unclaimed || 0); });
     document.querySelectorAll('[data-action="claim"]').forEach(b => { b.disabled = !(Number(r.unclaimed) > 0); });
   } catch (e) { console.warn('Referral stats:', e.message); }
 }
@@ -980,6 +988,13 @@ Object.assign(I18N.fr,{footerText:'VESTORA, votre partenaire pour suivre vos fon
 Object.assign(I18N.es,{footerText:'VESTORA, tu aliado para seguir tus fondos con claridad y confianza. Tu cuenta en tus manos y tus resultados ante ti cada día.'});
 Object.assign(I18N.it,{footerText:'VESTORA, il tuo partner per seguire i tuoi fondi con chiarezza e fiducia. Il tuo conto nelle tue mani, i risultati davanti a te ogni giorno.'});
 Object.assign(I18N.ru,{footerText:'VESTORA — ваш партнёр для прозрачного и уверенного контроля средств. Ваш счёт в ваших руках, результаты перед вами каждый день.'});
+const MIN_DEPOSIT = 50, MIN_WITHDRAW = 25;
+Object.assign(I18N.ar,{referralEarnings:'إجمالي أرباح الإحالة',refRemaining:'الأرباح المتبقية',msgMinDeposit:'الحد الأدنى للإيداع 50 دولار (USDT).',msgMinWithdraw:'الحد الأدنى للسحب 25 دولار (USDT).',minDepositHint:'الحد الأدنى للإيداع 50 دولار (USDT).',minWithdrawHint:'الحد الأدنى للسحب 25 دولار (USDT).'});
+Object.assign(I18N.en,{referralEarnings:'Total referral earnings',refRemaining:'Remaining earnings',msgMinDeposit:'The minimum deposit is 50 USDT.',msgMinWithdraw:'The minimum withdrawal is 25 USDT.',minDepositHint:'The minimum deposit is 50 USDT.',minWithdrawHint:'The minimum withdrawal is 25 USDT.'});
+Object.assign(I18N.fr,{refRemaining:'Gains restants',msgMinDeposit:'Le dépôt minimum est de 50 USDT.',msgMinWithdraw:'Le retrait minimum est de 25 USDT.',minDepositHint:'Le dépôt minimum est de 50 USDT.',minWithdrawHint:'Le retrait minimum est de 25 USDT.'});
+Object.assign(I18N.es,{refRemaining:'Ganancias restantes',msgMinDeposit:'El depósito mínimo es de 50 USDT.',msgMinWithdraw:'El retiro mínimo es de 25 USDT.',minDepositHint:'El depósito mínimo es de 50 USDT.',minWithdrawHint:'El retiro mínimo es de 25 USDT.'});
+Object.assign(I18N.it,{refRemaining:'Guadagni rimanenti',msgMinDeposit:'Il deposito minimo è di 50 USDT.',msgMinWithdraw:'Il prelievo minimo è di 25 USDT.',minDepositHint:'Il deposito minimo è di 50 USDT.',minWithdrawHint:'Il prelievo minimo è di 25 USDT.'});
+Object.assign(I18N.ru,{refRemaining:'Оставшийся доход',msgMinDeposit:'Минимальный депозит — 50 USDT.',msgMinWithdraw:'Минимальный вывод — 25 USDT.',minDepositHint:'Минимальный депозит — 50 USDT.',minWithdrawHint:'Минимальный вывод — 25 USDT.'});
 let tradersTotal = 0;
 function renderStatic() {
   const ref = getRef();
