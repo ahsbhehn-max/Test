@@ -106,9 +106,7 @@ object SupabaseAuth {
         if (token.isBlank() || userId.isBlank()) {
             throw IllegalStateException("لم يرجع خادم Supabase جلسة صالحة.")
         }
-        accessToken = token
-        currentEmail = userEmail
-        currentUserId = userId
+        saveSession(response, userEmail, userId)
         return Session(userEmail, userId)
     }
 
