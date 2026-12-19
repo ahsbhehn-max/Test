@@ -37,9 +37,11 @@ object VestoraApi {
     private fun money(v:Double)=String.format(java.util.Locale.US,"%.2f",v)
 
     fun dashboard():JSONObject {
-        val deposits=rows("/rest/v1/deposits?select=id,amount,status,created_at&order=created_at.desc")
-        val withdrawals=rows("/rest/v1/withdrawals?select=id,amount,status,created_at&order=created_at.desc")
-        val ledger=rows("/rest/v1/transactions?select=amount,transaction_type,created_at&order=created_at.desc")
+        val uid=SupabaseAuth.currentSession()?.userId ?: throw IllegalStateException("يرجى تسجيل الدخول")
+        val filter="&user_id=eq.$uid"
+        val deposits=rows("/rest/v1/deposits?select=id,amount,status,created_at&order=created_at.desc$filter")
+        val withdrawals=rows("/rest/v1/withdrawals?select=id,amount,status,created_at&order=created_at.desc$filter")
+        val ledger=rows("/rest/v1/transactions?select=amount,transaction_type,created_at&order=created_at.desc$filter")
         var total=0.0
         for(i in 0 until ledger.length()) total+=ledger.getJSONObject(i).optDouble("amount",0.0)
         var reserved=0.0
@@ -47,7 +49,7 @@ object VestoraApi {
             val x=withdrawals.getJSONObject(i)
             if(x.optString("status")=="pending")reserved+=x.optDouble("amount",0.0)
         }
-        val profile=rows("/rest/v1/profiles?select=referral_code&limit=1")
+        val profile=rows("/rest/v1/profiles?select=referral_code&user_id=eq.$uid&limit=1")
         val stats=try{JSONArray(call("/rest/v1/rpc/my_referral_stats","POST",JSONObject()))}catch(_:Exception){JSONArray()}
         val ref=if(profile.length()>0)profile.getJSONObject(0).optString("referral_code","—") else "—"
         return JSONObject().put("balance",money(total-reserved)).put("deposits",deposits.length()).put("withdrawals",withdrawals.length()).put("referral",ref).put("referralStats",stats)
@@ -55,7 +57,7 @@ object VestoraApi {
 
     fun submitDeposit(amountText:String,network:String,tx:String) {
         val amount=amountText.toDoubleOrNull() ?: throw IllegalArgumentException("أدخل مبلغاً صحيحاً")
-        if(amount<10)throw IllegalArgumentException("الحد الأدنى للإيداع في الموقع")
+        if(amount<50)throw IllegalArgumentException("الحد الأدنى للإيداع 50 USDT")
         if(tx.trim().length !in 20..200)throw IllegalArgumentException("رقم المعاملة غير صحيح")
         val user=SupabaseAuth.currentSession() ?: throw IllegalStateException("يرجى تسجيل الدخول")
         val body=JSONObject().put("user_id",user.userId).put("amount",amount).put("network",network).put("tx_hash",tx.trim()).put("status","pending")
@@ -65,7 +67,9 @@ object VestoraApi {
     fun submitWithdrawal(amountText:String,network:String,wallet:String) {
         val amount=amountText.toDoubleOrNull() ?: throw IllegalArgumentException("أدخل مبلغاً صحيحاً")
         if(amount<25)throw IllegalArgumentException("الحد الأدنى للسحب 25 USDT")
-        if(wallet.trim().length<20)throw IllegalArgumentException("عنوان المحفظة غير صحيح")
+        val w=wallet.trim()
+        val valid=if(network=="TRC20") Regex("^T[1-9A-HJ-NP-Za-km-z]{33}$").matches(w) else Regex("^0x[a-fA-F0-9]{40}$").matches(w)
+        if(!valid)throw IllegalArgumentException("عنوان المحفظة غير صحيح لهذه الشبكة")
         call("/rest/v1/rpc/submit_withdrawal","POST",JSONObject().put("p_amount",amount).put("p_network",network).put("p_wallet_address",wallet.trim()))
     }
 
