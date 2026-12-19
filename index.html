@@ -213,6 +213,12 @@ textarea.field{resize:vertical;min-height:110px;font-family:inherit}
         <div class="referral-total"><span data-i18n="referralEarnings"></span><strong id="referral-earnings">0.00 USDT</strong></div>
         <p class="calc-disclaimer" data-i18n="referralNote"></p>
       </section>
+      <div class="panel table-panel"><div class="section-heading table-title-row"><div><span class="eyebrow" data-i18n="accountActivity"></span><h2 data-i18n="recentRequests"></h2></div><div class="table-actions"><button class="btn btn-outline btn-small" data-view="deposit" data-i18n="navDeposit"></button><button class="btn btn-outline btn-small" data-view="withdraw" data-i18n="navWithdraw"></button></div></div>
+        <div class="table-wrap"><table><thead><tr><th data-i18n="dateCol"></th><th data-i18n="typeCol"></th><th data-i18n="amountCol"></th><th data-i18n="statusCol"></th></tr></thead><tbody id="activity-body"><tr><td colspan="4" data-i18n="loginRequired"></td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- DEPOSIT -->
 <section id="view-deposit" class="view hidden">
       <div class="page-heading"><span class="eyebrow" data-i18n="depositEyebrow"></span><h1 data-i18n="depositTitle"></h1><p data-i18n="depositIntro"></p></div>
       <div class="panel form-panel">
@@ -224,6 +230,8 @@ textarea.field{resize:vertical;min-height:110px;font-family:inherit}
         <button id="deposit-submit" class="btn btn-gold btn-full" type="button" data-i18n="sendDeposit"></button>
       </div>
     </section>
+
+    <!-- WITHDRAW -->
 <section id="view-withdraw" class="view hidden">
       <div class="page-heading"><span class="eyebrow" data-i18n="withdrawEyebrow"></span><h1 data-i18n="withdrawTitle"></h1><p data-i18n="withdrawIntro"></p></div>
       <div class="panel form-panel">
@@ -234,6 +242,8 @@ textarea.field{resize:vertical;min-height:110px;font-family:inherit}
         <button id="withdraw-submit" class="btn btn-gold btn-full" type="button" data-i18n="sendWithdrawal"></button>
       </div>
     </section>
+
+    <!-- ADMIN -->
 <section id="view-admin" class="view hidden">
       <div class="page-heading"><span class="eyebrow" data-i18n="adminEyebrow"></span><h1 data-i18n="adminTitle"></h1><p data-i18n="adminIntro"></p></div>
       <div class="admin-stats stats-grid">
