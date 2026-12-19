@@ -136,7 +136,7 @@ private fun VestoraApp() {
                                 CardBlock {
                                     Text("الرصيد المتاح",color=Color.Gray)
                                     Text("$balance USDT",fontSize=32.sp,fontWeight=FontWeight.Bold,color=Ink)
-                                    Button(onClick={refresh},enabled=!busy){Text("تحديث البيانات")}
+                                    Button(onClick={refresh()},enabled=!busy){Text("تحديث البيانات")}
                                 }
                                 Row(horizontalArrangement=Arrangement.spacedBy(10.dp)) {
                                     StatCard("الإيداعات",deposits,Modifier.weight(1f))
