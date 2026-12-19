@@ -26,6 +26,9 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -75,6 +78,9 @@ private fun VestoraApp() {
     var isLoggedIn by remember { mutableStateOf(false) }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+    var authLoading by remember { mutableStateOf(false) }
+    var authError by remember { mutableStateOf<String?>(null) }
+    val coroutineScope = rememberCoroutineScope()
 
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         MaterialTheme(
@@ -152,6 +158,7 @@ private fun VestoraApp() {
                         Column(Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                             Text("تسجيل الدخول", fontSize = 23.sp, fontWeight = FontWeight.ExtraBold)
                             Text("ادخل إلى حسابك في VESTORA", color = Muted)
+                            authError?.let { Text(it, color = Color(0xFFB3261E), fontSize = 12.sp) }
                             OutlinedTextField(
                                 value = email, onValueChange = { email = it },
                                 label = { Text("البريد الإلكتروني") },
@@ -165,14 +172,36 @@ private fun VestoraApp() {
                                 visualTransformation = PasswordVisualTransformation()
                             )
                             Button(
-                                onClick = { isLoggedIn = true; showLogin = false; selected = Screen.ACCOUNT },
+                                onClick = {
+                                    if (email.isBlank() || password.isBlank()) {
+                                        authError = "أدخل البريد الإلكتروني وكلمة المرور."
+                                    } else {
+                                        coroutineScope.launch {
+                                            authLoading = true
+                                            authError = null
+                                            try {
+                                                withContext(Dispatchers.IO) { SupabaseAuth.signIn(email, password) }
+                                                isLoggedIn = true
+                                                showLogin = false
+                                                selected = Screen.ACCOUNT
+                                                password = ""
+                                            } catch (error: Exception) {
+                                                authError = when {
+                                                    error.message?.contains("Invalid login credentials", true) == true -> "البريد الإلكتروني أو كلمة المرور غير صحيحة."
+                                                    error.message?.contains("Email not confirmed", true) == true -> "يجب تأكيد بريدك الإلكتروني أولاً."
+                                                    else -> error.message ?: "تعذر تسجيل الدخول. تحقق من اتصال الإنترنت."
+                                                }
+                                            } finally {
+                                                authLoading = false
+                                            }
+                                        }
+                                    }
+                                },
+                                enabled = !authLoading,
                                 modifier = Modifier.fillMaxWidth().height(52.dp),
                                 colors = ButtonDefaults.buttonColors(containerColor = Mint, contentColor = Ink)
-                            ) { Text("دخول", fontWeight = FontWeight.Bold) }
-                            Text(
-                                "هذه نسخة واجهة تجريبية. تسجيل الدخول غير مربوط بالخادم بعد.",
-                                color = Muted, fontSize = 12.sp
-                            )
+                            ) { Text(if (authLoading) "جارٍ تسجيل الدخول..." else "دخول", fontWeight = FontWeight.Bold) }
+                            Text("تسجيل الدخول يتم عبر حساب VESTORA الموجود على Supabase.", color = Muted, fontSize = 12.sp)
                         }
                     }
                 }
