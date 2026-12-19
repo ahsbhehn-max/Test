@@ -8,19 +8,20 @@
   <title>VESTORA | Invest Smart. Grow Beyond.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+<style>
 /* VESTORA — light grey canvas, white cards, black feature blocks, mint pill actions */
 :root{--bg:#eef0f3;--card:#fff;--ink:#141821;--black:#151515;--muted:#5d6673;--line:#e1e5ea;--mint:#2fe3b8;--mint-d:#1fc99f;--teal:#0b8a74;--pos:#13805f;--neg:#c0392b;--r:16px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,Cairo,Arial,sans-serif}
+body{margin:0;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));overflow-x:hidden;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,Cairo,Arial,sans-serif}
 html[dir=rtl] body{font-family:Cairo,Inter,Arial,sans-serif}
 button,input,select{font:inherit}button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .hidden{display:none!important}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
 h1,h2,h3{margin:0;font-weight:800;line-height:1.2;color:var(--ink)}
 .eyebrow{display:block;color:var(--teal);font-size:.85rem;font-weight:700;margin-bottom:6px}
-.container{width:min(1100px,92vw);margin:0 auto;min-height:calc(100vh - 200px)}
+.container{width:min(1100px,100% - 28px);margin:0 auto;min-height:calc(100vh - 200px)}
 .view{padding:22px 0 30px}
 /* top bar */
 .topbar{position:sticky;top:0;z-index:40;height:66px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 max(4vw,14px);background:var(--card);border-bottom:1px solid var(--line)}
@@ -30,14 +31,8 @@ h1,h2,h3{margin:0;font-weight:800;line-height:1.2;color:var(--ink)}
 .brand-copy small{display:none}
 .desktop-nav,.top-actions{display:flex;align-items:center;gap:8px}
 .desktop-nav{display:none}
-.desktop-nav button,.mobile-nav button{border:0;background:none;color:var(--ink);padding:10px 12px;font-size:15px;font-weight:600;white-space:nowrap;border-radius:999px}
-.desktop-nav button:hover{background:var(--bg)}.desktop-nav button.active{background:var(--black);color:#fff}
+.desktop-nav button,.desktop-nav button:hover{background:var(--bg)}.desktop-nav button.active{background:var(--black);color:#fff}
 .language-wrap select{background:var(--bg);color:var(--ink);border:0;border-radius:999px;padding:8px 10px;min-width:78px;font-size:13px}
-.menu-toggle{display:grid;place-items:center;width:40px;height:40px;background:var(--bg);border:0;border-radius:50%;font-size:18px;color:var(--ink)}
-.mobile-nav{display:none;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:66px;z-index:39}
-.mobile-nav.open{display:block}
-.mobile-nav button{display:block;width:100%;text-align:start;border-radius:0;border-bottom:1px solid var(--line);padding:15px 5vw;font-size:16px}
-.mobile-nav button.active{font-weight:800;color:var(--teal);background:none}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 24px;font-weight:700;text-decoration:none;transition:background .15s,transform .1s}
 .btn:active{transform:scale(.98)}
@@ -121,77 +116,81 @@ td{padding:13px 12px;border-bottom:1px solid var(--bg)}
 .toast{position:fixed;left:50%;bottom:22px;z-index:100;transform:translateX(-50%);max-width:min(92vw,620px);padding:13px 20px;background:var(--black);color:#fff;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 footer{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;text-align:center;padding:26px 5vw;margin-top:20px;background:var(--black);color:#aab2bd;font-size:.85rem}
 footer b{color:var(--mint);letter-spacing:.12em}
-@media(min-width:941px){.desktop-nav{display:flex}.menu-toggle,.mobile-nav{display:none!important}}
 @media(max-width:720px){.feature-grid,.steps,.stats-grid,.admin-stats,.referral-rates{grid-template-columns:1fr}.hero-actions .btn{flex:1 1 100%}.panel{padding:18px}.referral-link-row,.wallet-box{flex-direction:column;align-items:stretch}.top-actions>.btn{padding:8px 13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* tab bar (phone) */
+.tabbar{position:fixed;inset:auto 0 0 0;z-index:45;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.tab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;border:0;background:none;color:var(--muted);padding:5px 2px;font-size:11px;font-weight:700;border-radius:12px}
+.tab i{font-style:normal;font-size:20px;line-height:1.2}.tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tab.active{color:var(--ink);background:var(--bg)}.tab.active i{color:var(--teal)}
+textarea.field{resize:vertical;min-height:110px;font-family:inherit}
+.foot-links{display:flex;gap:14px}.foot-links .text-button{color:var(--mint)}
+.table-wrap table{min-width:520px}
+.topbar{padding-inline:14px}.top-actions>.btn{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:380px){.language-wrap select{min-width:64px;padding:8px 6px}.brand-copy b{font-size:16px}}
+@media(min-width:941px){.tabbar{display:none}body{padding-bottom:0}.desktop-nav{display:flex}.container{width:min(1100px,92vw)}}
 
 </style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#home" data-view="home" aria-label="VESTORA home">
-      <span class="brand-mark">V</span>
-      <span class="brand-copy"><b>VESTORA</b><small>INVEST SMART. GROW BEYOND.</small></span>
-    </a>
-    <nav class="desktop-nav" aria-label="Main navigation">
-      <button data-view="home" class="active" data-i18n="navHome"></button>
-      <button data-view="dashboard" data-i18n="navDashboard"></button>
-      <button data-view="deposit" data-i18n="navDeposit"></button>
-      <button data-view="withdraw" data-i18n="navWithdraw"></button>
-      <button id="admin-nav" data-view="admin" class="hidden" data-i18n="navAdmin"></button>
-    </nav>
-    <div class="top-actions">
-      <label class="language-wrap" aria-label="Language">
-        <span class="sr-only" data-i18n="languageLabel"></span>
-        <select id="language">
-          <option value="ar">العربية</option>
-          <option value="en">English</option>
-          <option value="fr">Français</option>
-          <option value="es">Español</option>
-          <option value="it">Italiano</option>
-          <option value="ru">Русский</option>
-        </select>
-      </label>
-      <button id="auth-open" class="btn btn-gold" data-i18n="login"></button>
-      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
-    </div>
-  </header>
-
-  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+<header class="topbar">
+  <a class="brand" href="#home" data-view="home" aria-label="VESTORA"><span class="brand-mark">V</span><span class="brand-copy"><b>VESTORA</b></span></a>
+  <nav class="desktop-nav" aria-label="Main">
     <button data-view="home" class="active" data-i18n="navHome"></button>
     <button data-view="dashboard" data-i18n="navDashboard"></button>
     <button data-view="deposit" data-i18n="navDeposit"></button>
     <button data-view="withdraw" data-i18n="navWithdraw"></button>
-    <button id="admin-nav-mobile" data-view="admin" class="hidden" data-i18n="navAdmin"></button>
+    <button data-view="about" data-i18n="navAbout"></button>
+    <button data-view="support" data-i18n="navSupport"></button>
+    <button id="admin-nav" data-view="admin" class="hidden" data-i18n="navAdmin"></button>
   </nav>
-
-  <main class="container">
-    <!-- HOME -->
-    <section id="view-home" class="view">
-      <div class="hero">
-        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
-        <span class="eyebrow" data-i18n="heroEyebrow"></span>
-        <h1><span>VESTORA</span><em data-i18n="heroTitle"></em></h1>
-        <p data-i18n="heroText"></p>
-        <div class="hero-actions">
-          <button class="btn btn-gold" data-view="dashboard" data-i18n="navDashboard"></button>
-          <button class="btn btn-outline" data-view="deposit" data-i18n="navDeposit"></button>
-        </div>
-        <div class="trust-note"><span class="trust-icon">ⓘ</span><div><b data-i18n="noticeTitle"></b><span data-i18n="noticeText"></span></div></div>
-      </div>
-      <div class="feature-grid">
-        <article class="feature-card"><span class="feature-icon">◈</span><h3 data-i18n="featureOneTitle"></h3><p data-i18n="featureOneText"></p></article>
-        <article class="feature-card"><span class="feature-icon">⌁</span><h3 data-i18n="featureTwoTitle"></h3><p data-i18n="featureTwoText"></p></article>
-        <article class="feature-card"><span class="feature-icon">◎</span><h3 data-i18n="featureThreeTitle"></h3><p data-i18n="featureThreeText"></p></article>
-      </div>
-      <div class="home-section"><span class="eyebrow" data-i18n="stepsEyebrow"></span><h2 data-i18n="stepsTitle"></h2>
-        <div class="steps"><article class="step-card"><b>1</b><h3 data-i18n="step1t"></h3><p data-i18n="step1p"></p></article><article class="step-card"><b>2</b><h3 data-i18n="step2t"></h3><p data-i18n="step2p"></p></article><article class="step-card"><b>3</b><h3 data-i18n="step3t"></h3><p data-i18n="step3p"></p></article></div></div>
-      <div class="home-section"><span class="eyebrow" data-i18n="faqEyebrow"></span><h2 data-i18n="faqTitle"></h2>
-        <div class="faq"><details class="faq-item"><summary data-i18n="faq1q"></summary><p data-i18n="faq1a"></p></details><details class="faq-item"><summary data-i18n="faq2q"></summary><p data-i18n="faq2a"></p></details><details class="faq-item"><summary data-i18n="faq3q"></summary><p data-i18n="faq3a"></p></details><details class="faq-item"><summary data-i18n="faq4q"></summary><p data-i18n="faq4a"></p></details></div></div>
-    </section>
-
-    <!-- DASHBOARD -->
-    <section id="view-dashboard" class="view hidden">
+  <div class="top-actions">
+    <label class="language-wrap"><span class="sr-only" data-i18n="languageLabel"></span><select id="language"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="ru">Русский</option></select></label>
+    <button id="auth-open" class="btn btn-gold" data-i18n="login"></button>
+    <button id="menu-toggle" class="hidden" type="button" aria-expanded="false"></button>
+  </div>
+</header>
+<nav id="mobile-nav" class="tabbar" aria-label="Main mobile"><button data-view="home" class="tab active"><i aria-hidden="true">⌂</i><span data-i18n="navHome"></span></button><button data-view="dashboard" class="tab"><i aria-hidden="true">◧</i><span data-i18n="navDashboard"></span></button><button data-view="deposit" class="tab"><i aria-hidden="true">⇩</i><span data-i18n="navDeposit"></span></button><button data-view="withdraw" class="tab"><i aria-hidden="true">⇧</i><span data-i18n="navWithdraw"></span></button><button data-view="support" class="tab"><i aria-hidden="true">✉</i><span data-i18n="navSupport"></span></button><button id="admin-nav-mobile" data-view="admin" class="tab hidden"><i aria-hidden="true">⚙</i><span data-i18n="navAdmin"></span></button></nav>
+<main class="container">
+<section id="view-home" class="view">
+  <div class="hero"><span class="eyebrow" data-i18n="heroEyebrow"></span>
+    <h1><span>VESTORA</span><em data-i18n="heroTitle"></em></h1>
+    <p data-i18n="heroText"></p>
+    <div class="hero-actions"><button class="btn btn-gold" data-action="signup" data-i18n="ctaOpen"></button><button class="btn btn-outline" data-view="dashboard" data-i18n="navDashboard"></button></div>
+    <div class="trust-note"><span class="trust-icon">ⓘ</span><div><b data-i18n="noticeTitle"></b><span data-i18n="noticeText"></span></div></div></div>
+  <div class="feature-grid">
+    <article class="feature-card"><span class="feature-icon">◈</span><h3 data-i18n="featureOneTitle"></h3><p data-i18n="featureOneText"></p></article>
+    <article class="feature-card"><span class="feature-icon">⌁</span><h3 data-i18n="featureTwoTitle"></h3><p data-i18n="featureTwoText"></p></article>
+    <article class="feature-card"><span class="feature-icon">◎</span><h3 data-i18n="featureThreeTitle"></h3><p data-i18n="featureThreeText"></p></article></div>
+  <div class="home-section"><span class="eyebrow" data-i18n="stepsEyebrow"></span><h2 data-i18n="stepsTitle"></h2>
+    <div class="steps"><article class="step-card"><b>1</b><h3 data-i18n="step1t"></h3><p data-i18n="step1p"></p></article><article class="step-card"><b>2</b><h3 data-i18n="step2t"></h3><p data-i18n="step2p"></p></article><article class="step-card"><b>3</b><h3 data-i18n="step3t"></h3><p data-i18n="step3p"></p></article></div></div>
+  <div class="home-section"><span class="eyebrow" data-i18n="faqEyebrow"></span><h2 data-i18n="faqTitle"></h2>
+    <div class="faq"><details class="faq-item"><summary data-i18n="faq1q"></summary><p data-i18n="faq1a"></p></details><details class="faq-item"><summary data-i18n="faq2q"></summary><p data-i18n="faq2a"></p></details><details class="faq-item"><summary data-i18n="faq3q"></summary><p data-i18n="faq3a"></p></details><details class="faq-item"><summary data-i18n="faq4q"></summary><p data-i18n="faq4a"></p></details></div></div>
+</section>
+<section id="view-about" class="view hidden">
+  <div class="page-heading"><span class="eyebrow" data-i18n="aboutEyebrow"></span><h1 data-i18n="aboutTitle"></h1><p data-i18n="aboutP1"></p></div>
+  <div class="panel"><p data-i18n="aboutP2"></p><p data-i18n="aboutP3"></p></div>
+  <div class="home-section"><h2 data-i18n="aboutValues"></h2><div class="steps">
+    <article class="step-card"><h3 data-i18n="val1"></h3><p data-i18n="val1p"></p></article><article class="step-card"><h3 data-i18n="val2"></h3><p data-i18n="val2p"></p></article><article class="step-card"><h3 data-i18n="val3"></h3><p data-i18n="val3p"></p></article></div></div>
+  <div id="company-box" class="panel hidden"><h2 data-i18n="companyTitle"></h2><div id="company-rows" class="activity-list"></div></div>
+</section>
+<section id="view-support" class="view hidden">
+  <div class="page-heading"><span class="eyebrow" data-i18n="supportEyebrow"></span><h1 data-i18n="supportTitle"></h1><p data-i18n="supportIntro"></p></div>
+  <div id="support-links" class="hero-actions"></div>
+  <div class="panel form-panel">
+    <label><span data-i18n="supName"></span><input id="sup-name" class="field" type="text" autocomplete="name"></label>
+    <label><span data-i18n="supEmail"></span><input id="sup-email" class="field" type="email" dir="ltr" autocomplete="email"></label>
+    <label><span data-i18n="supMsg"></span><textarea id="sup-msg" class="field" rows="5"></textarea></label>
+    <button id="sup-send" class="btn btn-gold btn-full" type="button" data-i18n="supSend"></button></div>
+</section>
+<section id="view-join" class="view hidden">
+  <div class="page-heading"><span class="eyebrow" data-i18n="joinEyebrow"></span><h1 data-i18n="joinTitle"></h1><p data-i18n="joinText"></p></div>
+  <div class="panel referral-panel"><span class="eyebrow" data-i18n="joinCode"></span><strong id="join-code" class="referral-total"></strong><p id="join-none" class="hidden" data-i18n="joinNone"></p>
+    <button id="join-start" class="btn btn-gold btn-full" type="button" data-i18n="joinBtn"></button></div>
+  <div class="trust-note"><span class="trust-icon">ⓘ</span><div><b data-i18n="noticeTitle"></b><span data-i18n="noticeText"></span></div></div>
+</section>
+<section id="view-dashboard" class="view hidden">
       <div class="page-heading"><span class="eyebrow" data-i18n="accountEyebrow"></span><h1 data-i18n="dashboardTitle"></h1><p id="account-label" data-i18n="loginRequired"></p></div>
       <div class="stats-grid">
         <article class="stat-card"><span data-i18n="availableBalance"></span><strong id="stat-balance">0.00 USDT</strong><small data-i18n="balanceCaption"></small></article>
@@ -214,13 +213,7 @@ footer b{color:var(--mint);letter-spacing:.12em}
         <div class="referral-total"><span data-i18n="referralEarnings"></span><strong id="referral-earnings">0.00 USDT</strong></div>
         <p class="calc-disclaimer" data-i18n="referralNote"></p>
       </section>
-      <div class="panel table-panel"><div class="section-heading table-title-row"><div><span class="eyebrow" data-i18n="accountActivity"></span><h2 data-i18n="recentRequests"></h2></div><div class="table-actions"><button class="btn btn-outline btn-small" data-view="deposit" data-i18n="navDeposit"></button><button class="btn btn-outline btn-small" data-view="withdraw" data-i18n="navWithdraw"></button></div></div>
-        <div class="table-wrap"><table><thead><tr><th data-i18n="dateCol"></th><th data-i18n="typeCol"></th><th data-i18n="amountCol"></th><th data-i18n="statusCol"></th></tr></thead><tbody id="activity-body"><tr><td colspan="4" data-i18n="loginRequired"></td></tr></tbody></table></div>
-      </div>
-    </section>
-
-    <!-- DEPOSIT -->
-    <section id="view-deposit" class="view hidden">
+<section id="view-deposit" class="view hidden">
       <div class="page-heading"><span class="eyebrow" data-i18n="depositEyebrow"></span><h1 data-i18n="depositTitle"></h1><p data-i18n="depositIntro"></p></div>
       <div class="panel form-panel">
         <label><span data-i18n="networkLabel"></span><select id="deposit-network" class="field"><option value="TRC20">USDT · TRC20</option><option value="ERC20">USDT · ERC20</option><option value="BEP20">USDT · BEP20</option></select></label>
@@ -231,9 +224,7 @@ footer b{color:var(--mint);letter-spacing:.12em}
         <button id="deposit-submit" class="btn btn-gold btn-full" type="button" data-i18n="sendDeposit"></button>
       </div>
     </section>
-
-    <!-- WITHDRAW -->
-    <section id="view-withdraw" class="view hidden">
+<section id="view-withdraw" class="view hidden">
       <div class="page-heading"><span class="eyebrow" data-i18n="withdrawEyebrow"></span><h1 data-i18n="withdrawTitle"></h1><p data-i18n="withdrawIntro"></p></div>
       <div class="panel form-panel">
         <label><span data-i18n="amountLabel"></span><div class="input-suffix"><input id="withdraw-amount" class="field" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="25"><span>USDT</span></div></label>
@@ -243,9 +234,7 @@ footer b{color:var(--mint);letter-spacing:.12em}
         <button id="withdraw-submit" class="btn btn-gold btn-full" type="button" data-i18n="sendWithdrawal"></button>
       </div>
     </section>
-
-    <!-- ADMIN -->
-    <section id="view-admin" class="view hidden">
+<section id="view-admin" class="view hidden">
       <div class="page-heading"><span class="eyebrow" data-i18n="adminEyebrow"></span><h1 data-i18n="adminTitle"></h1><p data-i18n="adminIntro"></p></div>
       <div class="admin-stats stats-grid">
         <article class="stat-card"><span data-i18n="pendingDeposits"></span><strong id="admin-pending-deposits">0</strong></article>
@@ -261,13 +250,21 @@ footer b{color:var(--mint);letter-spacing:.12em}
         <label><span data-i18n="evidenceLabel"></span><input id="res-evidence" class="field" type="text" dir="ltr" autocomplete="off"></label>
         <button id="res-submit" class="btn btn-gold btn-full" type="button" data-i18n="recResBtn"></button></div>
       <div class="panel table-panel"><div class="section-heading"><div><h2 data-i18n="auditTitle"></h2></div></div><div class="table-wrap"><table><thead><tr><th data-i18n="dateCol"></th><th data-i18n="userCol"></th><th>Action</th><th>Details</th></tr></thead><tbody id="audit-body"></tbody></table></div></div>
-    </section>
-  </main>
-
-  <footer><b>VESTORA</b><span data-i18n="footerText"></span></footer>
-  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-
-  <dialog id="auth-dialog" class="auth-dialog">
+    <div class="panel form-panel"><div class="section-heading"><div><span class="eyebrow" data-i18n="adminReview"></span><h2 data-i18n="distTitle"></h2><p data-i18n="distNote"></p></div></div>
+<label><span data-i18n="dateCol"></span><input id="dist-date" class="field" type="date"></label>
+<label><span data-i18n="distPct"></span><div class="input-suffix"><input id="dist-pct" class="field" type="number" step="0.01" inputmode="decimal" placeholder="-2.5 / 3"><span>%</span></div></label>
+<label><span data-i18n="evidenceLabel"></span><input id="dist-evidence" class="field" type="text" dir="ltr" autocomplete="off"></label>
+<p id="dist-preview" class="warning-note"></p>
+<button id="dist-submit" class="btn btn-gold btn-full" type="button" data-i18n="distBtn"></button></div>
+<div class="panel"><div class="section-heading table-title-row"><div><h2 data-i18n="trTitle"></h2><p data-i18n="trNote"></p></div><strong id="traders-total"></strong></div>
+<div class="table-wrap"><table><thead><tr><th data-i18n="userCol"></th><th data-i18n="amountCol"></th><th data-i18n="dateCol"></th><th></th></tr></thead><tbody id="traders-body"></tbody></table></div></div>
+<div class="panel"><div class="section-heading table-title-row"><div><h2 data-i18n="tkTitle"></h2></div></div>
+<div class="table-wrap"><table><thead><tr><th data-i18n="dateCol"></th><th data-i18n="supName"></th><th data-i18n="supMsg"></th></tr></thead><tbody id="tickets-body"></tbody></table></div></div>
+</section>
+</main>
+<footer><b>VESTORA</b><span data-i18n="footerText"></span><span class="foot-links"><button class="text-button" data-view="about" data-i18n="navAbout"></button><button class="text-button" data-view="support" data-i18n="navSupport"></button></span></footer>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<dialog id="auth-dialog" class="auth-dialog">
     <form method="dialog" class="dialog-close"><button aria-label="Close" data-i18n-aria="close">×</button></form>
     <div class="eyebrow">VESTORA ACCOUNT</div>
     <h2 id="auth-heading" data-i18n="login"></h2>
@@ -280,9 +277,8 @@ footer b{color:var(--mint);letter-spacing:.12em}
     </form>
     <button id="auth-logout" class="btn btn-danger btn-full hidden" type="button" data-i18n="logout"></button>
   </dialog>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
-  <script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+<script>
 /* VESTORA v3 - Supabase-backed account/request portal. Public publishable key only. */
 'use strict';
 
@@ -458,6 +454,7 @@ function setView(name) {
   $('mobile-nav').classList.remove('open');
   $('menu-toggle').setAttribute('aria-expanded', 'false');
   window.scrollTo({top:0, behavior:'smooth'});
+  if (name === 'join') renderStatic();
   if (name === 'dashboard') loadDashboard();
   if (name === 'admin') loadAdmin();
 }
@@ -472,7 +469,7 @@ document.addEventListener('click', event => {
 
 function updateAuthUI() {
   const loggedIn = Boolean(currentUser);
-  $('auth-open').textContent = loggedIn ? (currentUser.email || t('navDashboard')) : t('login');
+  $('auth-open').textContent = loggedIn ? ((currentUser.email || '').split('@')[0].slice(0, 10) || t('navDashboard')) : t('login');
   $('auth-logout').classList.toggle('hidden', !loggedIn);
   $('auth-form').classList.toggle('hidden', loggedIn);
   $('auth-note').classList.toggle('hidden', loggedIn);
@@ -563,7 +560,13 @@ function friendlyError(error) {
   return message || t('msgNetwork');
 }
 
-async function refreshSession() {
+let _refreshing = null, _refreshQueued = false;
+function refreshSession() {
+  if (_refreshing) { _refreshQueued = true; return _refreshing; }
+  _refreshing = _refreshCore().finally(() => { _refreshing = null; if (_refreshQueued) { _refreshQueued = false; refreshSession(); } });
+  return _refreshing;
+}
+async function _refreshCore() {
   try {
     const {data, error} = await sb.auth.getSession();
     if (error) throw error;
@@ -691,8 +694,9 @@ async function loadDashboard() {
       sb.from('referral_commissions').select('commission_amount').eq('beneficiary_user_id',currentUser.id)
     ]);
     loadResults();
-    const problem = deposits.error || withdrawals.error || ledger.error || profile.error || commissions.error;
+    const problem = deposits.error || withdrawals.error || ledger.error;
     if (problem) throw problem;
+    if (profile.error || commissions.error) console.warn('Partial dashboard data:', (profile.error || commissions.error).message);
     const ledgerBalance = (ledger.data || []).reduce((sum,row) => sum + Number(row.amount), 0);
     const reserved = (withdrawals.data || []).filter(row => row.status === 'pending').reduce((sum,row) => sum + Number(row.amount), 0);
     lastAvail = ledgerBalance - reserved;
@@ -818,6 +822,77 @@ document.addEventListener('click', async event => {
   }
 });
 
+
+// ===== v6: config, new pages, admin distribution =====
+const SUPPORT = {whatsapp:'', telegram:'', email:''};   // e.g. whatsapp:'https://wa.me/NUMBER', telegram:'https://t.me/name', email:'support@example.com'
+const COMPANY = {name:'', license:'', authority:'', address:''}; // shown on the About page only when filled in
+Object.assign(I18N.ar,{navAbout:'من نحن',navSupport:'الدعم',ctaOpen:'افتح حساب',aboutEyebrow:'من نحن',aboutTitle:'منصة لمتابعة الحساب وتشغيل الأموال بشفافية',aboutP1:'VESTORA منصة تتيح لك إيداع USDT، وتحديد المبلغ الذي تريد تشغيله، وإيقافه في أي وقت، ومتابعة نتائج حسابك اليومية.',aboutP2:'لا نعد بأرباح ثابتة. كل نتيجة، ربحًا كانت أم خسارة، تُسجَّل بإثبات من كشف الحساب، ويحتفظ سجل التدقيق بمن سجّلها ومتى.',aboutP3:'التداول ينطوي على مخاطر، وقد تخسر جزءًا من رأس المال أو كله. لا تُودِع إلا ما تستطيع تحمّل خسارته.',aboutValues:'ما نلتزم به',val1:'شفافية النتائج',val1p:'كل نتيجة مرتبطة بإثبات وسجل تدقيق.',val2:'تحكم كامل',val2p:'تبدأ التشغيل وتوقفه وقتما شئت.',val3:'لا وعود أرباح',val3p:'لا نسب مضمونة ولا ثابتة.',companyTitle:'بيانات الشركة',coName:'الاسم',coLic:'رقم الترخيص',coAuth:'الجهة المرخِّصة',coAddr:'العنوان',supportEyebrow:'الدعم',supportTitle:'كيف نساعدك؟',supportIntro:'اكتب لنا رسالتك وسنرد عليك بأقرب وقت.',supName:'الاسم',supEmail:'البريد الإلكتروني',supMsg:'رسالتك',supSend:'إرسال',supOk:'وصلتنا رسالتك. شكرًا لك.',supNeed:'عبّئ الاسم والبريد والرسالة.',supWA:'واتساب',supTG:'تيليغرام',supMail:'بريد الدعم',joinEyebrow:'دعوة صديق',joinTitle:'انضم عبر دعوة',joinText:'تمت دعوتك للانضمام إلى VESTORA. أنشئ حسابك ليُسجَّل كود الدعوة تلقائيًا.',joinCode:'كود الدعوة',joinBtn:'أنشئ حسابك',joinNone:'لا يوجد كود دعوة بالرابط. يمكنك إنشاء حساب عادي.',trTitle:'المشتركون قيد التشغيل',trNote:'المشتركون الذين لديهم مبلغ مشغّل حاليًا.',trTotal:'الإجمالي',trEmpty:'لا يوجد مشتركون قيد التشغيل.',trUse:'اختيار',distTitle:'توزيع نتيجة على كل المشتركين',distNote:'أدخل نسبة النتيجة (ربح موجب أو خسارة سالبة)، وتُطبَّق على المبلغ المشغّل لكل مشترك. الإثبات إلزامي.',distPct:'النسبة',distBtn:'توزيع النتيجة',distPreview:'التأثير الكلي المتوقع',distDone:'تم التوزيع على (مشترك):',distNeed:'أدخل التاريخ والنسبة والإثبات.',tkTitle:'رسائل الدعم'});
+Object.assign(I18N.en,{navAbout:'About',navSupport:'Support',ctaOpen:'Open an account',aboutEyebrow:'About us',aboutTitle:'A platform to run your funds and follow results transparently',aboutP1:'VESTORA lets you deposit USDT, choose how much to run, stop at any time, and follow your documented daily account results.',aboutP2:'We do not promise fixed profits. Every result, profit or loss, is recorded with a statement reference, and the audit log keeps who recorded it and when.',aboutP3:'Trading involves risk and you may lose some or all of your capital. Only deposit what you can afford to lose.',aboutValues:'What we commit to',val1:'Transparent results',val1p:'Every result is tied to evidence and an audit log.',val2:'Full control',val2p:'Start and stop whenever you choose.',val3:'No profit promises',val3p:'No guaranteed or fixed rates.',companyTitle:'Company details',coName:'Name',coLic:'License number',coAuth:'Licensing authority',coAddr:'Address',supportEyebrow:'Support',supportTitle:'How can we help?',supportIntro:'Send us a message and we will reply as soon as possible.',supName:'Name',supEmail:'Email',supMsg:'Your message',supSend:'Send',supOk:'Your message was received. Thank you.',supNeed:'Fill in name, email and message.',supWA:'WhatsApp',supTG:'Telegram',supMail:'Support email',joinEyebrow:'Friend invitation',joinTitle:'Join with an invitation',joinText:'You were invited to join VESTORA. Create your account and the invitation code is applied automatically.',joinCode:'Invitation code',joinBtn:'Create your account',joinNone:'No invitation code in this link. You can still create a normal account.',trTitle:'Subscribers in trading',trNote:'Subscribers who currently have funds in trading.',trTotal:'Total',trEmpty:'No subscribers are in trading.',trUse:'Select',distTitle:'Distribute a result to all subscribers',distNote:'Enter the result percentage (profit positive, loss negative). It is applied to each subscriber\'s funds in trading. Evidence is required.',distPct:'Percentage',distBtn:'Distribute result',distPreview:'Expected total effect',distDone:'Distributed to (subscribers):',distNeed:'Enter date, percentage and evidence.',tkTitle:'Support messages'});
+let tradersTotal = 0;
+function renderStatic() {
+  const ref = getRef();
+  if ($('join-code')) { $('join-code').textContent = ref || ''; $('join-code').classList.toggle('hidden', !ref); $('join-none').classList.toggle('hidden', Boolean(ref)); }
+  const links = [[SUPPORT.whatsapp,'supWA'],[SUPPORT.telegram,'supTG'],[SUPPORT.email ? 'mailto:' + SUPPORT.email : '','supMail']].filter(x => x[0]);
+  $('support-links').innerHTML = links.map(([href,key]) => `<a class="btn btn-outline" target="_blank" rel="noopener" href="${escapeHtml(href)}">${escapeHtml(t(key))}</a>`).join('');
+  const rows = [['coName',COMPANY.name],['coLic',COMPANY.license],['coAuth',COMPANY.authority],['coAddr',COMPANY.address]].filter(x => x[1]);
+  $('company-box').classList.toggle('hidden', !rows.length);
+  $('company-rows').innerHTML = rows.map(([k,v]) => `<div class="activity-item"><small>${escapeHtml(t(k))}</small><strong>${escapeHtml(v)}</strong></div>`).join('');
+  const pct = Number($('dist-pct')?.value);
+  if ($('dist-preview')) $('dist-preview').textContent = `${t('distPreview')}: ${money(tradersTotal * (Number.isFinite(pct) ? pct : 0) / 100)}`;
+}
+const _applyLanguageBase = applyLanguage;
+applyLanguage = function(code) { _applyLanguageBase(code); renderStatic(); };
+document.querySelectorAll('[data-action="signup"]').forEach(el => el.addEventListener('click', () => { signupMode = true; setAuthMode(); openAuth(); }));
+$('join-start').addEventListener('click', () => { signupMode = true; setAuthMode(); openAuth(); });
+$('dist-pct').addEventListener('input', renderStatic);
+$('sup-send').addEventListener('click', async () => {
+  const name = $('sup-name').value.trim(), email = $('sup-email').value.trim(), msg = $('sup-msg').value.trim();
+  if (!name || !email || msg.length < 3) return toast(t('supNeed'));
+  setBusy($('sup-send'), true);
+  try {
+    const {error} = await sb.rpc('submit_support', {p_name:name, p_email:email, p_message:msg});
+    if (error) throw error;
+    $('sup-msg').value = ''; toast(t('supOk'));
+  } catch (error) { toast(friendlyError(error)); }
+  finally { setBusy($('sup-send'), false); }
+});
+async function loadTraders() {
+  try {
+    const {data, error} = await sb.rpc('admin_active_traders');
+    if (error) throw error;
+    const list = data || [];
+    tradersTotal = list.reduce((s, r) => s + Number(r.amount), 0);
+    $('traders-total').textContent = `${t('trTotal')}: ${money(tradersTotal)}`;
+    $('traders-body').innerHTML = list.length ? list.map(r => `<tr><td dir="ltr">${escapeHtml(r.email)}<br><small>${escapeHtml(r.user_id)}</small></td><td>${escapeHtml(money(r.amount))}</td><td>${escapeHtml(dateText(r.since))}</td><td><button class="btn btn-small btn-outline" type="button" data-uid="${escapeHtml(r.user_id)}">${escapeHtml(t('trUse'))}</button></td></tr>`).join('') : `<tr><td colspan="4">${escapeHtml(t('trEmpty'))}</td></tr>`;
+    renderStatic();
+  } catch (e) { console.warn('Traders load:', e.message); }
+}
+async function loadTickets() {
+  try {
+    const {data, error} = await sb.from('support_tickets').select('created_at,name,email,message').order('created_at',{ascending:false}).limit(30);
+    if (error) throw error;
+    $('tickets-body').innerHTML = (data || []).map(r => `<tr><td>${escapeHtml(dateText(r.created_at))}</td><td>${escapeHtml(r.name)}<br><small dir="ltr">${escapeHtml(r.email)}</small></td><td>${escapeHtml(r.message)}</td></tr>`).join('');
+  } catch (e) { console.warn('Tickets load:', e.message); }
+}
+$('traders-body').addEventListener('click', ev => { const id = ev.target?.dataset?.uid; if (id) { $('res-user').value = id; toast(t('msgSaved')); } });
+$('dist-submit').addEventListener('click', async () => {
+  if (!isAdmin || busy) return toast(t('msgAdminOnly'));
+  const date = $('dist-date').value, pct = Number($('dist-pct').value), ev = $('dist-evidence').value.trim();
+  if (!date || !pct || !ev) return toast(t('distNeed'));
+  setBusy($('dist-submit'), true);
+  try {
+    const {data, error} = await sb.rpc('admin_distribute_result', {p_date:date, p_pct:pct, p_evidence:ev});
+    if (error) throw error;
+    $('dist-pct').value = ''; $('dist-evidence').value = '';
+    toast(`${t('distDone')} ${data}`); await loadAdmin();
+  } catch (error) { toast(friendlyError(error)); }
+  finally { setBusy($('dist-submit'), false); }
+});
+const _loadAdminBase2 = loadAdmin;
+loadAdmin = async function() { await _loadAdminBase2(); await Promise.all([loadTraders(), loadTickets()]); };
+if (new URLSearchParams(location.search).get('ref')) setTimeout(() => setView('join'), 0);
+// ===== end v6 =====
+
 const _loadAdminBase = loadAdmin;
 loadAdmin = async function() {
   await _loadAdminBase();
@@ -853,5 +928,4 @@ applyLanguage(lang);
 showNetworkHint();
 
 </script>
-</body>
-</html>
+</body></html>
