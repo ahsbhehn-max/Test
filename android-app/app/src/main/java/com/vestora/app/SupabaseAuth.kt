@@ -20,13 +20,14 @@ object SupabaseAuth {
 
     data class Session(val email: String, val userId: String)
 
-    fun currentSession(): Session? {
+    fun accessToken(): String? = accessToken
+\n    fun currentSession(): Session? {
         val token = accessToken ?: return null
         val email = currentEmail ?: return null
         return Session(email, "")
     }
 
-    fun signIn(email: String, password: String): Session {
+    fun signUp(email: String, password: String): Session {\n        val response = request(\n            path = "/auth/v1/signup",\n            method = "POST",\n            body = JSONObject().put("email", email.trim()).put("password", password)\n        )\n        val user = response.optJSONObject("user") ?: response\n        val token = response.optString("access_token")\n        val userEmail = user.optString("email", email.trim())\n        if (token.isNotBlank()) { accessToken = token; currentEmail = userEmail }\n        else throw IllegalStateException("تم إنشاء الحساب. افحص بريدك الإلكتروني لتأكيده ثم سجّل الدخول.")\n        return Session(userEmail, user.optString("id"))\n    }\n\n    fun signIn(email: String, password: String): Session {
         val body = JSONObject()
             .put("email", email.trim())
             .put("password", password)
