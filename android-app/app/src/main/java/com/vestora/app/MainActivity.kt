@@ -32,6 +32,7 @@ private val Canvas = Color(0xFFF3F6F7)
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        SupabaseAuth.initialize(applicationContext)
         window.statusBarColor = android.graphics.Color.rgb(243,246,247)
         window.navigationBarColor = android.graphics.Color.rgb(243,246,247)
         window.decorView.systemUiVisibility = android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
