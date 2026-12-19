@@ -48,6 +48,8 @@ private fun VestoraApp() {
     var message by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+    var fullName by remember { mutableStateOf("") }
+    var referralCode by remember { mutableStateOf("") }
     var signup by remember { mutableStateOf(false) }
     var balance by remember { mutableStateOf("—") }
     var deposits by remember { mutableStateOf("0") }
@@ -134,10 +136,14 @@ private fun VestoraApp() {
                         "auth" -> {
                             CardBlock {
                                 Text(if(signup)"إنشاء حساب جديد" else "تسجيل الدخول",fontSize=22.sp,fontWeight=FontWeight.Bold,color=Ink)
+                                if(signup) {
+                                    Field("الاسم الكامل",fullName,{fullName=it})
+                                    Field("رمز الإحالة (اختياري)",referralCode,{referralCode=it})
+                                }
                                 Field("البريد الإلكتروني",email,{email=it})
                                 Field("كلمة المرور",password,{password=it},secret=true)
                                 Button(enabled=!busy,onClick={runTask {
-                                    val s=if(signup) SupabaseAuth.signUp(email,password) else SupabaseAuth.signIn(email,password)
+                                    val s=if(signup) SupabaseAuth.signUp(email,password,fullName,referralCode) else SupabaseAuth.signIn(email,password)
                                     session=s; page="dashboard"; "تم تسجيل الدخول بنجاح"
                                 }},modifier=Modifier.fillMaxWidth()) { Text(if(busy)"يرجى الانتظار..." else if(signup)"إنشاء الحساب" else "دخول") }
                                 TextButton(onClick={signup=!signup}) { Text(if(signup)"لدي حساب، تسجيل الدخول" else "إنشاء حساب جديد") }
