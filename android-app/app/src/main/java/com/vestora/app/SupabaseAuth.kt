@@ -1,5 +1,7 @@
 package com.vestora.app
 
+import android.content.Context
+import android.content.SharedPreferences
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
@@ -11,10 +13,57 @@ object SupabaseAuth {
     @Volatile private var accessToken: String? = null
     @Volatile private var currentEmail: String? = null
     @Volatile private var currentUserId: String? = null
+    @Volatile private var refreshToken: String? = null
+    @Volatile private var expiresAt: Long = 0L
+    @Volatile private var preferences: SharedPreferences? = null
 
     data class Session(val email: String, val userId: String)
 
-    fun accessToken(): String? = accessToken
+    fun initialize(context: Context) {
+        preferences = context.applicationContext.getSharedPreferences("vestora_auth", Context.MODE_PRIVATE)
+        val p = preferences ?: return
+        accessToken = p.getString("access_token", null)
+        refreshToken = p.getString("refresh_token", null)
+        currentEmail = p.getString("email", null)
+        currentUserId = p.getString("user_id", null)
+        expiresAt = p.getLong("expires_at", 0L)
+    }
+
+    fun accessToken(): String? {
+        if (accessToken.isNullOrBlank()) return null
+        if (expiresAt > 0L && expiresAt <= System.currentTimeMillis() / 1000L + 60L) refreshSession()
+        return accessToken
+    }
+
+    @Synchronized private fun saveSession(response: JSONObject, email: String, userId: String) {
+        accessToken = response.optString("access_token").takeIf { it.isNotBlank() }
+        refreshToken = response.optString("refresh_token").takeIf { it.isNotBlank() } ?: refreshToken
+        currentEmail = email
+        currentUserId = userId
+        val expiresIn = response.optLong("expires_in", 3600L)
+        expiresAt = response.optLong("expires_at", System.currentTimeMillis() / 1000L + expiresIn)
+        preferences?.edit()?.putString("access_token", accessToken)
+            ?.putString("refresh_token", refreshToken)?.putString("email", email)
+            ?.putString("user_id", userId)?.putLong("expires_at", expiresAt)?.apply()
+    }
+
+    @Synchronized private fun refreshSession() {
+        val refresh = refreshToken ?: return
+        try {
+            val response = request(
+                path = "/auth/v1/token?grant_type=refresh_token",
+                method = "POST",
+                body = JSONObject().put("refresh_token", refresh)
+            )
+            val user = response.optJSONObject("user")
+            val email = user?.optString("email")?.takeIf { it.isNotBlank() } ?: currentEmail ?: return
+            val id = user?.optString("id")?.takeIf { it.isNotBlank() } ?: currentUserId ?: return
+            saveSession(response, email, id)
+        } catch (_: Exception) {
+            accessToken = null
+            preferences?.edit()?.clear()?.apply()
+        }
+    }
 
     fun currentSession(): Session? {
         val token = accessToken ?: return null
@@ -39,9 +88,7 @@ object SupabaseAuth {
         if (token.isBlank() || userId.isBlank()) {
             throw IllegalStateException("تم إنشاء الحساب. افحص بريدك الإلكتروني لتأكيده ثم سجّل الدخول.")
         }
-        accessToken = token
-        currentEmail = userEmail
-        currentUserId = userId
+        saveSession(response, userEmail, userId)
         return Session(userEmail, userId)
     }
 
@@ -73,8 +120,11 @@ object SupabaseAuth {
             }
         } finally {
             accessToken = null
+            refreshToken = null
             currentEmail = null
             currentUserId = null
+            expiresAt = 0L
+            preferences?.edit()?.clear()?.apply()
         }
     }
 
