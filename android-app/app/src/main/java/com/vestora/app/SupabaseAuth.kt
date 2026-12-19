@@ -23,11 +23,14 @@ object SupabaseAuth {
         return Session(email, id)
     }
 
-    fun signUp(email: String, password: String): Session {
+    fun signUp(email: String, password: String, fullName: String = "", referralCode: String = ""): Session {
         val response = request(
             path = "/auth/v1/signup",
             method = "POST",
-            body = JSONObject().put("email", email.trim()).put("password", password)
+            body = JSONObject()
+                .put("email", email.trim())
+                .put("password", password)
+                .put("data", JSONObject().put("full_name", fullName.trim()).put("referral_code", referralCode.trim()))
         )
         val user = response.optJSONObject("user") ?: response
         val token = response.optString("access_token")
