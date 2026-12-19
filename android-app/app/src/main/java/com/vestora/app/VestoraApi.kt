@@ -50,9 +50,24 @@ object VestoraApi {
             if(x.optString("status")=="pending")reserved+=x.optDouble("amount",0.0)
         }
         val profile=rows("/rest/v1/profiles?select=referral_code&user_id=eq.$uid&limit=1")
-        val stats=try{JSONArray(call("/rest/v1/rpc/my_referral_stats","POST",JSONObject()))}catch(_:Exception){JSONArray()}
+        val allocations=try{rows("/rest/v1/trading_allocations?select=id,amount,started_at,lock_until,status&user_id=eq.$uid&status=eq.active&order=started_at.desc")}catch(_:Exception){JSONArray()}
+        var trading=0.0
+        for(i in 0 until allocations.length()) {
+            val a=allocations.getJSONObject(i)
+            val until=a.optString("lock_until")
+            if(until.isBlank() || runCatching { java.time.Instant.parse(until).isAfter(java.time.Instant.now()) }.getOrDefault(false)) trading+=a.optDouble("amount",0.0)
+        }
+        val stats=try {
+            val a=JSONArray(call("/rest/v1/rpc/my_referral_stats","POST",JSONObject()))
+            if(a.length()>0)a.optJSONObject(0) ?: JSONObject() else JSONObject()
+        } catch(_:Exception){JSONObject()}
         val ref=if(profile.length()>0)profile.getJSONObject(0).optString("referral_code","—") else "—"
-        return JSONObject().put("balance",money(total-reserved)).put("deposits",deposits.length()).put("withdrawals",withdrawals.length()).put("referral",ref).put("referralStats",stats)
+        val base=total-reserved
+        return JSONObject().put("balance",money(base-trading)).put("total",money(base)).put("trading",money(trading))
+            .put("deposits",deposits.length()).put("withdrawals",withdrawals.length()).put("referral",ref)
+            .put("referralTotal",money(stats.optDouble("unclaimed",0.0)+stats.optDouble("claimed",0.0)))
+            .put("referralUnclaimed",money(stats.optDouble("unclaimed",0.0))).put("referralCount",stats.optInt("referred_count",0))
+            .put("allocations",allocations)
     }
 
     fun submitDeposit(amountText:String,network:String,tx:String) {
@@ -73,6 +88,27 @@ object VestoraApi {
         call("/rest/v1/rpc/submit_withdrawal","POST",JSONObject().put("p_amount",amount).put("p_network",network).put("p_wallet_address",wallet.trim()))
     }
 
+    fun referralTeam(): JSONArray = JSONArray(call("/rest/v1/rpc/my_referrals","POST",JSONObject()))
+
+    fun claimReferralEarnings(): String {
+        val result=call("/rest/v1/rpc/claim_referral_earnings","POST",JSONObject())
+        return try { JSONArray(result).optString(0) } catch(_:Exception) { result.trim().trim(34.toChar()) }
+    }
+
+    fun startTrading(amountText:String) {
+        val amount=amountText.toDoubleOrNull() ?: throw IllegalArgumentException("أدخل مبلغاً صحيحاً")
+        if(amount<=0)throw IllegalArgumentException("المبلغ يجب أن يكون أكبر من صفر")
+        call("/rest/v1/rpc/start_trading","POST",JSONObject().put("p_amount",amount))
+    }
+
+    fun stopTrading(allocationId:String) {
+        call("/rest/v1/rpc/stop_trading","POST",JSONObject().put("p_allocation_id",allocationId))
+    }
+
+    fun accountResults(): JSONArray {
+        val uid=SupabaseAuth.currentSession()?.userId ?: throw IllegalStateException("يرجى تسجيل الدخول")
+        return rows("/rest/v1/account_results?select=result_date,pnl_amount,evidence&user_id=eq.$uid&order=result_date.desc")
+    }
     fun submitSupport(name:String,email:String,message:String) {
         if(name.isBlank()||email.isBlank()||message.trim().length<3)throw IllegalArgumentException("أكمل بيانات رسالة الدعم")
         call("/rest/v1/rpc/submit_support","POST",JSONObject().put("p_name",name.trim()).put("p_email",email.trim()).put("p_message",message.trim()))
