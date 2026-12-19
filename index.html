@@ -159,6 +159,25 @@ textarea.field{resize:vertical;min-height:110px;font-family:inherit}
 .lock-timer{font-variant-numeric:tabular-nums;color:var(--teal);font-weight:800}
 .activity-item>div{display:grid;gap:2px}
 
+/* trading cycle with timer line */
+.cycle{background:var(--bg);border-radius:16px;padding:16px;display:grid;gap:10px;margin-top:12px}
+.cycle-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.cycle-top strong{font-size:1.25rem}.cycle-top small{color:var(--muted)}
+.lock-bar{height:10px;background:#dfe5ea;border-radius:999px;overflow:hidden}
+.lock-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1fc99f,#2fe3b8);border-radius:999px;transition:width 1s linear}
+html[dir=rtl] .lock-bar i{margin-inline-start:0}
+.cycle-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:.88rem;font-weight:600}
+.cycle-foot .lock-timer{font-size:1rem}
+/* referral tiles */
+.ref-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.ref-tile{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i l" "i v";align-items:center;column-gap:12px;background:#232323;border-radius:16px;padding:14px}
+.ref-tile svg{grid-area:i;width:40px;height:40px;padding:9px;border-radius:12px;background:rgba(47,227,184,.16);stroke:var(--mint);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ref-tile small{grid-area:l;color:#aab2bd;font-size:.8rem}.ref-tile b{grid-area:v;color:#fff;font-size:1.15rem;font-weight:800;line-height:1.3}
+.ref-card .ref-tile{background:var(--bg)}.ref-card .ref-tile small{color:var(--muted)}.ref-card .ref-tile b{color:var(--ink)}
+.referral-panel .btn-outline{background:transparent;color:#fff;border:1px solid #4a4a4a}
+.ref-card .btn-outline{background:var(--bg);color:var(--ink)}
+.referral-panel>.btn{margin-top:10px}.ref-card>.btn-outline{margin-top:-4px}
+#team-dialog .table-wrap table{min-width:0}#team-dialog th,#team-dialog td{padding:10px 6px;font-size:.88rem}
+
 </style>
 </head>
 <body>
@@ -187,7 +206,8 @@ textarea.field{resize:vertical;min-height:110px;font-family:inherit}
     <div class="account-total"><small data-i18n="homeTotal"></small><b id="home-total">0.00 USDT</b></div>
     <div class="account-split"><div><small data-i18n="homeAvail"></small><b id="home-avail">0.00 USDT</b></div><div><small data-i18n="inTrading"></small><b id="home-trading">0.00 USDT</b></div></div>
     <div class="hero-actions"><button class="btn btn-gold" data-view="deposit" data-i18n="navDeposit"></button><button class="btn btn-light" data-view="withdraw" data-i18n="navWithdraw"></button></div></div>
-  <div class="ref-card"><div class="ref-stats"><div><small data-i18n="refCount"></small><b id="home-ref-count">0</b></div><div><small data-i18n="referralEarnings"></small><b id="home-ref-earn">0.00 USDT</b></div></div>
+  <div class="ref-card"><div class="ref-tiles"><div class="ref-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 10c0-1 1-1.6 2.5-1.6s2.5.6 2.5 1.6-1 1.4-2.5 1.6S9.5 13 9.5 14s1 1.6 2.5 1.6 2.5-.6 2.5-1.6"/></svg><small data-i18n="referralEarnings"></small><b id="home-ref-earn">0.00 USDT</b></div><div class="ref-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7"/><path d="M16 5.6a3 3 0 0 1 0 5.8M17.5 14.6c1.8.5 3 2 3.4 4.4"/></svg><small data-i18n="refCount"></small><b id="home-ref-count">0</b></div></div>
+    <button class="btn btn-outline btn-full" data-action="team" type="button" data-i18n="teamBtn"></button>
     <button class="btn btn-gold btn-full" data-action="claim" data-i18n="claimBtn"></button></div>
   <div class="feature-grid"><article class="feature-card"><h3 data-i18n="navDashboard"></h3><p data-i18n="featureOneText"></p><button class="btn btn-small btn-outline" data-view="dashboard" data-i18n="navDashboard"></button></article></div>
 </div>
@@ -253,8 +273,8 @@ textarea.field{resize:vertical;min-height:110px;font-family:inherit}
           <article class="referral-rate-card"><span data-i18n="referralLevel1"></span><strong>10%</strong></article>
           </div>
         <label class="referral-link-label"><span data-i18n="referralLink"></span><div class="referral-link-row"><input id="referral-link" class="field" type="text" readonly dir="ltr"><button id="copy-referral" class="btn btn-outline" type="button" data-i18n="copyReferral"></button></div></label>
-        <div class="referral-total"><span data-i18n="referralEarnings"></span><strong id="referral-earnings">0.00 USDT</strong></div>
-        <div class="referral-total"><span data-i18n="refCount"></span><strong id="ref-count">0</strong></div>
+        <div class="ref-tiles"><div class="ref-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 10c0-1 1-1.6 2.5-1.6s2.5.6 2.5 1.6-1 1.4-2.5 1.6S9.5 13 9.5 14s1 1.6 2.5 1.6 2.5-.6 2.5-1.6"/></svg><small data-i18n="referralEarnings"></small><b id="referral-earnings">0.00 USDT</b></div><div class="ref-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7"/><path d="M16 5.6a3 3 0 0 1 0 5.8M17.5 14.6c1.8.5 3 2 3.4 4.4"/></svg><small data-i18n="refCount"></small><b id="ref-count">0</b></div></div>
+        <button class="btn btn-outline btn-full" data-action="team" type="button" data-i18n="teamBtn"></button>
         <button class="btn btn-gold btn-full" data-action="claim" type="button" data-i18n="claimBtn"></button>
         <p class="calc-disclaimer" data-i18n="referralNote"></p>
       </section>
@@ -319,7 +339,12 @@ textarea.field{resize:vertical;min-height:110px;font-family:inherit}
 </main>
 <footer><b>VESTORA</b><span data-i18n="footerText"></span><span class="foot-links"><button class="text-button" data-view="about" data-i18n="navAbout"></button><button class="text-button" data-view="support" data-i18n="navSupport"></button></span></footer>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-<dialog id="auth-dialog" class="auth-dialog">
+<dialog id="team-dialog" class="auth-dialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <div class="eyebrow" data-i18n="referralTitle"></div><h2 data-i18n="teamTitle"></h2><p data-i18n="teamNote"></p>
+    <div class="table-wrap"><table><thead><tr><th data-i18n="colName"></th><th data-i18n="colMail"></th><th data-i18n="colEarn"></th></tr></thead><tbody id="team-body"></tbody></table></div>
+  </dialog>
+  <dialog id="auth-dialog" class="auth-dialog">
     <form method="dialog" class="dialog-close"><button aria-label="Close" data-i18n-aria="close">×</button></form>
     <div class="eyebrow">VESTORA ACCOUNT</div>
     <h2 id="auth-heading" data-i18n="login"></h2>
@@ -792,7 +817,7 @@ async function loadDashboard() {
 let lastAvail = 0;
 async function loadAllocations() {
   try {
-    const {data, error} = await sb.from('trading_allocations').select('id,amount,started_at,lock_until').eq('status','active').eq('user_id',currentUser.id).order('started_at',{ascending:false});
+    const {data, error} = await sb.from('trading_allocations').select('id,amount,started_at,lock_until').eq('status','active').eq('user_id',currentUser.id).gt('lock_until', new Date().toISOString()).order('started_at',{ascending:false});
     if (error) throw error;
     const list = data || [];
     const total = list.reduce((s, r) => s + Number(r.amount), 0);
@@ -801,23 +826,37 @@ async function loadAllocations() {
     $('home-total').textContent = money(lastAvail);
     $('home-avail').textContent = money(lastAvail - total);
     $('home-trading').textContent = money(total);
-    $('alloc-list').innerHTML = list.length ? list.map(r => { const lock = r.lock_until ? new Date(r.lock_until).getTime() : 0; return `<div class="activity-item"><div><strong>${escapeHtml(money(r.amount))}</strong><small>${escapeHtml(dateText(r.started_at))}</small><small>${escapeHtml(t('allocLockLeft'))} <span class="lock-timer" data-lock="${lock}"></span></small></div><button class="btn btn-small btn-outline" type="button" data-stop="${escapeHtml(r.id)}" disabled>${escapeHtml(t('allocStop'))}</button></div>`; }).join('') : `<p>${escapeHtml(t('allocNone'))}</p>`;
+    $('alloc-list').innerHTML = list.length ? list.map(r => { const lock = r.lock_until ? new Date(r.lock_until).getTime() : 0, start = new Date(r.started_at).getTime(); return `<div class="cycle"><div class="cycle-top"><strong>${escapeHtml(money(r.amount))}</strong><small>${escapeHtml(dateText(r.started_at))}</small></div><div class="lock-bar"><i data-bar></i></div><div class="cycle-foot"><span>${escapeHtml(t('allocLockLeft'))}</span><span class="lock-timer" data-lock="${lock}" data-start="${start}"></span></div></div>`; }).join('') : `<p>${escapeHtml(t('allocNone'))}</p>`;
     tickLocks();
   } catch (e) { console.warn('Allocations load:', e.message); }
   loadReferralStats();
 }
 function tickLocks() {
   document.querySelectorAll('.lock-timer').forEach(el => {
-    const ms = Number(el.dataset.lock) - Date.now();
-    const btn = el.closest('.activity-item')?.querySelector('button');
+    const lock = Number(el.dataset.lock), start = Number(el.dataset.start), now = Date.now(), ms = lock - now;
+    const bar = el.closest('.cycle')?.querySelector('[data-bar]');
+    if (bar) bar.style.width = Math.max(0, Math.min(100, (now - start) / Math.max(1, lock - start) * 100)).toFixed(2) + '%';
     if (ms > 0) {
       const s = Math.floor(ms / 1000), p = n => String(n).padStart(2, '0');
       el.textContent = `${p(Math.floor(s / 3600))}:${p(Math.floor(s % 3600 / 60))}:${p(s % 60)}`;
-      if (btn) btn.disabled = true;
-    } else { el.textContent = t('allocUnlocked'); if (btn) btn.disabled = false; }
+    } else {
+      el.textContent = t('allocUnlocked');
+      if (!el.dataset.done) { el.dataset.done = '1'; if (currentUser) loadDashboard(); }
+    }
   });
 }
 setInterval(tickLocks, 1000);
+document.querySelectorAll('[data-action="team"]').forEach(b => b.addEventListener('click', async () => {
+  if (!currentUser) return;
+  $('team-body').innerHTML = `<tr><td colspan="3">…</td></tr>`;
+  $('team-dialog').showModal();
+  try {
+    const {data, error} = await sb.rpc('my_referrals');
+    if (error) throw error;
+    const rows = data || [];
+    $('team-body').innerHTML = rows.length ? rows.map(r => `<tr><td dir="auto">${escapeHtml(r.display_name)}</td><td dir="ltr">${escapeHtml(r.masked_email)}</td><td class="positive">${escapeHtml(money(r.earned))}</td></tr>`).join('') : `<tr><td colspan="3">${escapeHtml(t('teamEmpty'))}</td></tr>`;
+  } catch (error) { $('team-body').innerHTML = ''; $('team-dialog').close(); toast(friendlyError(error)); }
+}));
 async function loadReferralStats() {
   try {
     const {data, error} = await sb.rpc('my_referral_stats');
@@ -935,6 +974,12 @@ Object.assign(I18N.ar,{navAbout:'من نحن',navSupport:'الدعم',ctaOpen:'�
 Object.assign(I18N.en,{navAbout:'About',navSupport:'Support',ctaOpen:'Open an account',aboutEyebrow:'About us',aboutTitle:'A platform to run your funds and follow results transparently',aboutP1:'VESTORA lets you deposit USDT, choose how much to run, stop at any time, and follow your documented daily account results.',aboutP2:'We do not promise fixed profits. Every result, profit or loss, is recorded with a statement reference, and the audit log keeps who recorded it and when.',aboutP3:'Trading involves risk and you may lose some or all of your capital. Only deposit what you can afford to lose.',aboutValues:'What we commit to',val1:'Transparent results',val1p:'Every result is tied to evidence and an audit log.',val2:'Full control',val2p:'Start and stop whenever you choose.',val3:'No profit promises',val3p:'No guaranteed or fixed rates.',companyTitle:'Company details',coName:'Name',coLic:'License number',coAuth:'Licensing authority',coAddr:'Address',supportEyebrow:'Support',supportTitle:'How can we help?',supportIntro:'Send us a message and we will reply as soon as possible.',supName:'Name',supEmail:'Email',supMsg:'Your message',supSend:'Send',supOk:'Your message was received. Thank you.',supNeed:'Fill in name, email and message.',supWA:'WhatsApp',supTG:'Telegram',supMail:'Support email',joinEyebrow:'Friend invitation',joinTitle:'Join with an invitation',joinText:'You were invited to join VESTORA. Create your account and the invitation code is applied automatically.',joinCode:'Invitation code',joinBtn:'Create your account',joinNone:'No invitation code in this link. You can still create a normal account.',trTitle:'Subscribers in trading',trNote:'Subscribers who currently have funds in trading.',trTotal:'Total',trEmpty:'No subscribers are in trading.',trUse:'Select',distTitle:'Distribute a result to all subscribers',distNote:'Enter the result percentage (profit positive, loss negative). It is applied to each subscriber\'s funds in trading. Evidence is required.',distPct:'Percentage',distBtn:'Distribute result',distPreview:'Expected total effect',distDone:'Distributed to (subscribers):',distNeed:'Enter date, percentage and evidence.',tkTitle:'Support messages'});
 Object.assign(I18N.ar,{evidenceLabel:'ملاحظات',referralLevel1:'نسبة الربح عند الإحالة',resAccNote:'كل نتيجة (ربح أو خسارة) تُسجَّل مع ملاحظات الإدارة.',recResNote:'نتيجة واحدة لكل مستخدم يوميًا، والملاحظات مطلوبة. الخسارة بقيمة سالبة.',distNote:'أدخل نسبة النتيجة (ربح موجب أو خسارة سالبة)، وتُطبَّق على المبلغ المشغّل لكل مشترك. الملاحظات مطلوبة.',aboutP2:'لا نعد بأرباح ثابتة. كل نتيجة، ربحًا كانت أم خسارة، تُسجَّل مع ملاحظات ويحتفظ سجل التدقيق بمن سجّلها ومتى.',val1p:'كل نتيجة مسجّلة مع ملاحظات وسجل تدقيق.',allocNote:'يُحجز المبلغ المشغّل لمدة 24 ساعة، ويمكنك إيقاف التشغيل بعد انتهاء العداد. السحب من الرصيد غير المشغّل. التشغيل لا يضمن ربحًا وقد تحدث خسائر.',allocConfirm:'إيقاف هذا التشغيل وإعادة المبلغ إلى رصيدك المتاح؟',allocLockLeft:'متبقي على فتح الحجز:',allocUnlocked:'يمكنك الإيقاف الآن',allocLocked:'المبلغ محجوز لمدة 24 ساعة من بدء التشغيل.',refLabel:'رمز المُحيل (اختياري)',homeGreet:'أهلًا بك',homeTotal:'إجمالي رصيد الحساب',homeAvail:'الرصيد المتاح',refCount:'عدد من أحلتهم',claimBtn:'سحب أرباح الإحالة إلى رصيد الحساب',claimDone:'أُضيف إلى رصيدك:',claimNone:'لا توجد أرباح إحالة للسحب حاليًا.',joinWhy:'لماذا VESTORA',joinWhyT:'ميزات تحصل عليها عند انضمامك',jb1t:'تحكم كامل بأموالك',jb1p:'تبدأ التشغيل بالمبلغ الذي تختاره، وتوقفه بعد انتهاء فترة الحجز.',jb2t:'نتائج واضحة',jb2p:'تتابع نتائج حسابك اليومية، ربحًا كانت أم خسارة، مع ملاحظات الإدارة.',jb3t:'دعوة مُسجَّلة تلقائيًا',jb3p:'رمز من دعاك يُضاف لحسابك عند التسجيل دون أي خطوة إضافية.',joinTitle:'صديقك دعاك إلى VESTORA',joinText:'أنشئ حسابك الآن وتابع تشغيل أموالك بشفافية. التداول ينطوي على مخاطر.'});
 Object.assign(I18N.en,{evidenceLabel:'Notes',referralLevel1:'Referral profit share',resAccNote:'Every result (profit or loss) is recorded with the administrator\'s notes.',recResNote:'One result per user per day, notes required. Enter a loss as a negative number.',distNote:'Enter the result percentage (profit positive, loss negative). It is applied to each subscriber\'s funds in trading. Notes are required.',aboutP2:'We do not promise fixed profits. Every result, profit or loss, is recorded with notes, and the audit log keeps who recorded it and when.',val1p:'Every result is recorded with notes and an audit log.',allocNote:'Funds you run are locked for 24 hours; you can stop after the timer ends. Withdrawals come from funds not in trading. Trading does not guarantee profit and losses can occur.',allocConfirm:'Stop this allocation and return the amount to your available balance?',allocLockLeft:'Time left until unlock:',allocUnlocked:'You can stop now',allocLocked:'Funds are locked for 24 hours after starting.',refLabel:'Referrer code (optional)',homeGreet:'Welcome',homeTotal:'Total account balance',homeAvail:'Available balance',refCount:'People you referred',claimBtn:'Add referral earnings to account balance',claimDone:'Added to your balance:',claimNone:'No referral earnings to claim right now.',joinWhy:'Why VESTORA',joinWhyT:'What you get when you join',jb1t:'Full control of your funds',jb1p:'Start with the amount you choose and stop after the lock period ends.',jb2t:'Clear results',jb2p:'Follow your documented daily results, profit or loss, with administrator notes.',jb3t:'Invitation applied automatically',jb3p:'Your inviter\'s code is added to your account at signup with no extra step.',joinTitle:'A friend invited you to VESTORA',joinText:'Create your account now and follow your funds transparently. Trading involves risk.'});
+Object.assign(I18N.ar,{teamBtn:'عرض فريقك',teamTitle:'فريقك',teamNote:'تظهر بيانات الأعضاء جزئيًا فقط لحماية خصوصيتهم.',teamEmpty:'لا يوجد أعضاء في فريقك بعد.',colName:'الاسم',colMail:'البريد',colEarn:'ربحتَ منه',referralEarnings:'أرباح الإحالة',refCount:'فريقك',allocNote:'يُحجز المبلغ المشغّل لدورة تداول مدتها 24 ساعة، ويظهر العداد أدناه، وبانتهائه يعود المبلغ تلقائيًا إلى رصيدك المتاح. السحب من الرصيد غير المشغّل. التشغيل لا يضمن ربحًا وقد تحدث خسائر.',allocLockLeft:'ينتهي بعد',allocUnlocked:'انتهت الدورة',footerText:'VESTORA، شريكك لمتابعة أموالك بوضوح وثقة. حسابك بين يديك ونتائجك أمامك يومًا بيوم.'});
+Object.assign(I18N.en,{teamBtn:'View your team',teamTitle:'Your team',teamNote:'Member details are partly hidden to protect their privacy.',teamEmpty:'Your team has no members yet.',colName:'Name',colMail:'Email',colEarn:'You earned from them',referralEarnings:'Referral earnings',refCount:'Your team',allocNote:'Funds you run are locked for a 24-hour trading cycle. The timer below shows the time left, and when it ends the amount returns to your available balance automatically. Withdrawals come from funds not in trading. Trading does not guarantee profit and losses can occur.',allocLockLeft:'Ends in',allocUnlocked:'Cycle ended',footerText:'VESTORA, your partner for following your funds with clarity and confidence. Your account in your hands, your results in front of you every day.'});
+Object.assign(I18N.fr,{footerText:'VESTORA, votre partenaire pour suivre vos fonds en toute clarté et confiance. Votre compte entre vos mains, vos résultats sous vos yeux chaque jour.'});
+Object.assign(I18N.es,{footerText:'VESTORA, tu aliado para seguir tus fondos con claridad y confianza. Tu cuenta en tus manos y tus resultados ante ti cada día.'});
+Object.assign(I18N.it,{footerText:'VESTORA, il tuo partner per seguire i tuoi fondi con chiarezza e fiducia. Il tuo conto nelle tue mani, i risultati davanti a te ogni giorno.'});
+Object.assign(I18N.ru,{footerText:'VESTORA — ваш партнёр для прозрачного и уверенного контроля средств. Ваш счёт в ваших руках, результаты перед вами каждый день.'});
 let tradersTotal = 0;
 function renderStatic() {
   const ref = getRef();
