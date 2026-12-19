@@ -654,6 +654,16 @@ function friendlyError(error) {
   if (/ALLOCATION_LOCKED/.test(message)) return t('allocLocked');
   if (/NO_REFERRAL_EARNINGS/.test(message)) return t('claimNone');
   if (/MIN_WITHDRAWAL/.test(message)) return t('msgMinWithdraw');
+  if (/account_results/.test(message) && /duplicate key/i.test(message)) return t('errDupResult');
+  if (/deposits_tx_hash_unique|duplicate key value/i.test(message)) return t('errDupTx');
+  if (/Insufficient available balance/i.test(message)) return t('errBalance');
+  if (/address format|Invalid (TRC20|EVM)/i.test(message)) return t('errAddress');
+  if (/Unsupported network/i.test(message)) return t('errNetworkName');
+  if (/Invalid (withdrawal )?amount/i.test(message)) return t('errAmount');
+  if (/must be signed in/i.test(message)) return t('errSignin');
+  if (/Not authorized/i.test(message)) return t('errNotAuth');
+  if (/no active trading allocation/i.test(message)) return t('errNoAlloc');
+  if (/loss cannot exceed/i.test(message)) return t('errLoss');
   if (/row-level security/i.test(message)) return t('msgMinDeposit');
   if (/function .* does not exist|could not find the function|schema cache/i.test(message)) return `${t('msgDbSetup')} (${message})`;
   if (/fetch|network|failed to/i.test(message)) return t('msgNetwork');
@@ -988,6 +998,8 @@ Object.assign(I18N.fr,{footerText:'VESTORA, votre partenaire pour suivre vos fon
 Object.assign(I18N.es,{footerText:'VESTORA, tu aliado para seguir tus fondos con claridad y confianza. Tu cuenta en tus manos y tus resultados ante ti cada día.'});
 Object.assign(I18N.it,{footerText:'VESTORA, il tuo partner per seguire i tuoi fondi con chiarezza e fiducia. Il tuo conto nelle tue mani, i risultati davanti a te ogni giorno.'});
 Object.assign(I18N.ru,{footerText:'VESTORA — ваш партнёр для прозрачного и уверенного контроля средств. Ваш счёт в ваших руках, результаты перед вами каждый день.'});
+Object.assign(I18N.ar,{errDupTx:'رقم المعاملة (TxID) هذا مسجّل مسبقًا. تأكد من الرقم، ولا تعد إرسال طلب إيداع سبق إرساله.',errBalance:'رصيدك المتاح غير كافٍ لهذا المبلغ. المبلغ المشغّل في دورة تداول يعود تلقائيًا إلى رصيدك عند انتهاء العداد.',errAddress:'عنوان المحفظة غير صحيح لهذه الشبكة. تحقق منه وأعد المحاولة.',errNetworkName:'الشبكة غير مدعومة.',errAmount:'المبلغ غير صحيح.',errSignin:'سجّل الدخول أولًا.',errNotAuth:'ليست لديك صلاحية لهذا الإجراء.',errNoAlloc:'لا يوجد مبلغ قيد التشغيل لهذا المستخدم.',errLoss:'الخسارة لا يمكن أن تتجاوز المبلغ المشغّل.',errDupResult:'تم تسجيل نتيجة لهذا المستخدم في هذا التاريخ مسبقًا.'});
+Object.assign(I18N.en,{errDupTx:'This transaction ID is already registered. Check the ID and do not resubmit a deposit request you already sent.',errBalance:'Your available balance is not enough for this amount. Funds in a trading cycle return to your balance automatically when the timer ends.',errAddress:'The wallet address is not valid for this network. Check it and try again.',errNetworkName:'This network is not supported.',errAmount:'The amount is not valid.',errSignin:'Please log in first.',errNotAuth:'You do not have permission for this action.',errNoAlloc:'This user has no funds in trading.',errLoss:'A loss cannot exceed the amount in trading.',errDupResult:'A result is already recorded for this user on this date.'});
 const MIN_DEPOSIT = 50, MIN_WITHDRAW = 25;
 Object.assign(I18N.ar,{referralEarnings:'إجمالي أرباح الإحالة',refRemaining:'الأرباح المتبقية',msgMinDeposit:'الحد الأدنى للإيداع 50 دولار (USDT).',msgMinWithdraw:'الحد الأدنى للسحب 25 دولار (USDT).',minDepositHint:'الحد الأدنى للإيداع 50 دولار (USDT).',minWithdrawHint:'الحد الأدنى للسحب 25 دولار (USDT).'});
 Object.assign(I18N.en,{referralEarnings:'Total referral earnings',refRemaining:'Remaining earnings',msgMinDeposit:'The minimum deposit is 50 USDT.',msgMinWithdraw:'The minimum withdrawal is 25 USDT.',minDepositHint:'The minimum deposit is 50 USDT.',minWithdrawHint:'The minimum withdrawal is 25 USDT.'});
