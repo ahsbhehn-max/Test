@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="VESTORA account dashboard with documented account results">
+  <title>VESTORA | Invest Smart. Grow Beyond.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root{--bg:#07101d;--bg2:#0b1728;--panel:#101f34;--panel2:#0c192b;--gold:#d5b35a;--gold2:#f2dfad;--text:#f3f5fa;--muted:#9aa9bd;--line:rgba(213,179,90,.19);--green:#5dd6a4;--red:#ff7d86;--blue:#8eadd4;--shadow:0 18px 55px rgba(0,0,0,.24)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 50% -20%,#1b3150 0,transparent 53%),linear-gradient(180deg,#081321,var(--bg) 45%,#07101d);font-family:Inter,Arial,sans-serif}html[dir=rtl] body{font-family:Cairo,Arial,sans-serif}button,input,select{font:inherit}button{touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.hidden{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.topbar{height:78px;position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 max(4vw,18px);background:rgba(7,16,29,.9);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;min-width:max-content;color:inherit;text-decoration:none}.brand-mark{width:43px;height:43px;border:1px solid #9c813d;background:linear-gradient(145deg,#d5b35a2c,#d5b35a08);border-radius:13px;display:grid;place-items:center;color:var(--gold2);font-weight:800;font-size:23px;box-shadow:inset 0 0 20px #d5b35a0c}.brand-copy b{display:block;letter-spacing:3px;color:var(--gold2);font-size:16px}.brand-copy small{display:block;margin-top:3px;font-size:8px;letter-spacing:1.15px;color:var(--muted)}.desktop-nav,.top-actions{display:flex;align-items:center;gap:6px}.desktop-nav button,.mobile-nav button{border:0;background:transparent;color:#bdc8d8;padding:10px 11px;border-radius:9px;cursor:pointer;font-size:13px;white-space:nowrap;transition:.2s}.desktop-nav button:hover,.mobile-nav button:hover,.desktop-nav button.active,.mobile-nav button.active{color:var(--gold2);background:#d5b35a12}.top-actions{gap:9px}.language-wrap select{background:#111f33;color:var(--text);border:1px solid #34445c;border-radius:10px;padding:9px 10px;min-width:112px;cursor:pointer}.btn{border:0;border-radius:11px;padding:12px 18px;font-weight:700;cursor:pointer;transition:transform .18s,filter .18s,opacity .18s;display:inline-flex;justify-content:center;align-items:center;gap:7px;text-decoration:none}.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}.btn:disabled{opacity:.55;cursor:wait;transform:none}.btn-gold{background:linear-gradient(135deg,#f3dfa6,#c49a3c);color:#172032;box-shadow:0 7px 22px #c49a3c20}.btn-outline{background:rgba(255,255,255,.015);border:1px solid #967c3f;color:var(--gold2)}.btn-danger{background:#462332;border:1px solid #8c4357;color:#ffc1c8}.btn-small{padding:8px 11px;border-radius:9px;font-size:11px}.btn-full{width:100%}.menu-toggle{display:none;background:#101f34;color:var(--gold2);border:1px solid var(--line);padding:8px 12px;border-radius:9px;font-size:19px}.mobile-nav{display:none;background:#0c192b;border-bottom:1px solid var(--line);padding:8px 4vw}.mobile-nav.open{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.container{width:min(1160px,92vw);margin:0 auto;min-height:calc(100vh - 180px)}.view{padding:48px 0 38px}.hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;max-width:930px;margin:0 auto;padding:78px 26px 64px}.hero-orbit{position:absolute;z-index:-1;pointer-events:none;border:1px solid #d5b35a12;border-radius:50%;left:50%;top:45%;transform:translate(-50%,-50%)}.orbit-one{width:540px;height:540px}.orbit-two{width:740px;height:740px;border-color:#d5b35a09}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:800;text-transform:uppercase}.hero h1{font-size:clamp(43px,7vw,78px);line-height:1.16;letter-spacing:-2px;margin:20px 0 14px}.hero h1>span{display:block;background:linear-gradient(115deg,#a77d29,#fff1c4 48%,#c49a3c);background-clip:text;color:transparent;letter-spacing:9px}.hero h1 em{display:block;margin-top:12px;color:#f4f6fb;font-size:clamp(19px,3vw,27px);font-style:normal;letter-spacing:0;font-weight:600}.hero>p{max-width:660px;margin:0 auto;color:var(--muted);line-height:1.95;font-size:14px}.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:28px 0 30px}.trust-note{display:flex;align-items:flex-start;gap:12px;max-width:740px;margin:28px auto 0;text-align:start;padding:15px 17px;border:1px solid #b994442f;border-radius:14px;background:linear-gradient(110deg,#c39b3410,#101f342b);color:#d5c79e;font-size:11px;line-height:1.75}.trust-note b,.trust-note span{display:block}.trust-note b{color:var(--gold2);margin-bottom:3px}.trust-icon{font-size:19px;color:var(--gold2);line-height:1.2}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:25px 0 18px}.section-heading h2,.page-heading h1{margin:7px 0 0;font-size:clamp(24px,4vw,35px)}.section-heading p{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.7}.text-button{border:0;background:none;color:var(--gold2);padding:9px 0;cursor:pointer;font-size:12px;white-space:nowrap}
+.plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.plan-grid-wide{grid-template-columns:repeat(3,minmax(0,1fr))}.plan-card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-width:0;padding:22px;border:1px solid #d5b35a29;border-radius:18px;background:linear-gradient(145deg,rgba(20,36,58,.98),rgba(11,24,42,.98));box-shadow:0 12px 35px #0002;transition:transform .2s,border-color .2s}.plan-card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#d5b35a8c,transparent);opacity:.55}.plan-card:hover{transform:translateY(-3px);border-color:#d5b35a75}.plan-card.featured{border-color:#d5b35a99;box-shadow:0 14px 40px #0004,0 0 0 1px #d5b35a15}.plan-top{display:flex;align-items:center;justify-content:space-between}.plan-rank{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:#d5b35a17;color:var(--gold2);font-size:11px;font-weight:800}.plan-name{color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:2px}.plan-kicker{margin:18px 0 6px;color:var(--muted);font-size:11px}.plan-amount{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;font-size:clamp(17px,2vw,23px);font-weight:800;line-height:1.5;overflow-wrap:anywhere}.plan-amount span{color:var(--gold);font-size:16px}.plan-divider{height:1px;background:#ffffff12;margin:16px 0 9px}.plan-detail{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;font-size:11px;color:var(--muted)}.plan-detail b{color:#e2e7ef;font-size:11px;text-align:end}.plan-period{margin-top:auto;padding-top:11px}.plan-button{width:100%;margin-top:16px;font-size:12px}.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:35px 0 10px}.feature-card{padding:23px;border:1px solid #d5b35a20;border-radius:16px;background:linear-gradient(145deg,#13243b,#0c192b)}.feature-icon{color:var(--gold2);font-size:25px}.feature-card h3{font-size:15px;margin:12px 0 7px}.feature-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+.page-heading{text-align:center;margin:8px 0 32px}.page-heading>p{max-width:720px;margin:9px auto 0;color:var(--muted);font-size:13px;line-height:1.85}.info-panel{margin:20px 0 5px;padding:18px 20px;border:1px solid #d5b35a25;border-radius:14px;background:#d5b35a0a;color:#d8d1bd;font-size:12px;line-height:1.8}.info-panel b{color:var(--gold2)}.info-panel p{margin:5px 0 0}
+.panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(18,33,54,.98),rgba(11,23,40,.98));box-shadow:var(--shadow)}.calculator{display:grid;grid-template-columns:minmax(260px,.88fr) minmax(0,1.12fr);gap:22px;padding:24px;max-width:980px;margin:0 auto}.calc-inputs{display:grid;gap:15px;align-content:start}.calc-inputs label,.form-panel label,.auth-dialog label{display:grid;gap:8px;color:#c6d0df;font-size:12px;font-weight:600}.field{width:100%;min-width:0;min-height:46px;background:#081525;border:1px solid #34465f;color:var(--text);border-radius:11px;padding:11px 13px;outline:none;transition:border-color .18s,box-shadow .18s}.field:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d5b35a16}.field::placeholder{color:#718097}.input-suffix{position:relative;display:flex;align-items:center}.input-suffix .field{padding-inline-end:65px}.input-suffix>span{position:absolute;inset-inline-end:13px;color:var(--gold2);font-size:11px;pointer-events:none}.calc-hint{display:flex;gap:10px;padding:12px 13px;border:1px solid #8b743d38;background:#d5b35a0a;border-radius:12px;color:#cfc39f;font-size:11px;line-height:1.7}.calc-hint>span{color:var(--gold2);font-size:17px}.calc-hint p{margin:0}.calc-results{padding:20px;border:1px solid #2a3b54;border-radius:15px;background:linear-gradient(155deg,#0a1729,#0c1b2e);display:flex;flex-direction:column;justify-content:center}.results-heading{margin-bottom:16px}.results-heading h2{font-size:20px;margin:6px 0 0}.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.result{min-width:0;padding:16px 14px;border:1px solid #ffffff0b;border-radius:12px;background:#152640}.result span{display:block;min-height:32px;color:var(--muted);font-size:11px;line-height:1.55}.result strong{display:block;margin-top:8px;color:var(--gold2);font-size:clamp(15px,2vw,20px);font-weight:800;overflow-wrap:anywhere;direction:ltr;text-align:start}.result strong.negative{color:var(--red)}.result strong.positive{color:var(--green)}.result-total{grid-column:1/-1;background:linear-gradient(110deg,#d5b35a13,#142841);border-color:#d5b35a35}.calc-disclaimer{margin:15px 0 0;padding-top:13px;border-top:1px solid #ffffff13;color:#8f9eb3;font-size:10px;line-height:1.8}
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.stat-card{padding:20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#13243b,#0d1b2e)}.stat-card span{display:block;color:var(--muted);font-size:12px}.stat-card strong{display:block;margin-top:10px;color:var(--gold2);font-size:clamp(20px,3vw,27px);font-weight:800;overflow-wrap:anywhere;direction:ltr;text-align:start}.stat-card small{display:block;margin-top:7px;color:#73839b;font-size:10px;line-height:1.6}.table-panel{margin-top:17px;padding:20px}.table-title-row{margin:0 0 15px}.table-title-row h2{margin:5px 0 0;font-size:18px}.table-actions,.action-group{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.table-wrap{width:100%;overflow-x:auto;border:1px solid #ffffff0c;border-radius:12px}table{width:100%;border-collapse:collapse;min-width:620px;font-size:11px}th,td{text-align:start;padding:13px 11px;border-bottom:1px solid #ffffff10;vertical-align:middle}th{color:#aebbd0;font-weight:700;background:#ffffff05;white-space:nowrap}td{color:#dce3ee}tr:last-child td{border-bottom:0}.empty-cell{text-align:center;color:var(--muted);padding:24px}.status{display:inline-flex;padding:5px 8px;border-radius:7px;font-size:10px;white-space:nowrap}.status-pending{background:#d5a84319;color:#e8ca80}.status-approved,.status-paid{background:#3cbb881c;color:#77dfb3}.status-rejected{background:#e45b6b1c;color:#ff9aa3}.hash-cell{max-width:180px;overflow-wrap:anywhere;font-size:10px;color:#aebbd0}.form-panel{max-width:650px;margin:0 auto;padding:24px;display:grid;gap:17px}.wallet-box{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px;border:1px solid #d5b35a38;border-radius:13px;background:linear-gradient(120deg,#d5b35a0e,#0a1729)}.wallet-box>div{min-width:0;display:grid;gap:6px}.wallet-label{color:var(--muted);font-size:11px}.wallet-box small{color:var(--gold);font-size:10px}.wallet-box code{display:block;max-width:100%;overflow-wrap:anywhere;color:#f5e5b8;font-family:ui-monospace,monospace;font-size:12px;line-height:1.6}.warning-note{display:grid;gap:5px;padding:13px 14px;border:1px solid #d6a34738;background:#d6a3470c;border-radius:12px;color:#cbbf9d;font-size:11px;line-height:1.75}.warning-note b{color:#f1d995}.form-panel>.btn{margin-top:2px}
+.auth-dialog{width:min(440px,92vw);max-height:90vh;overflow:auto;padding:25px;border:1px solid #d5b35a55;border-radius:19px;background:linear-gradient(150deg,#15263e,#0b1728);color:var(--text);box-shadow:0 25px 100px #000b}.auth-dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}.auth-dialog h2{margin:9px 0;font-size:23px}.auth-dialog>p{margin:0 0 19px;color:var(--muted);font-size:12px;line-height:1.7}.dialog-close{display:flex;justify-content:end;margin-bottom:8px}.dialog-close button{border:0;background:transparent;color:#cbd5e1;font-size:24px;cursor:pointer}.auth-dialog form#auth-form{display:grid;gap:14px}.dialog-actions{display:flex;gap:9px;margin-top:6px}.dialog-actions button{flex:1}.auth-dialog>#auth-logout{margin-top:12px}
+footer{display:flex;justify-content:center;align-items:center;gap:15px;flex-wrap:wrap;text-align:center;padding:25px 5vw;border-top:1px solid #ffffff12;color:#7f8da2;font-size:10px;line-height:1.7}footer b{color:var(--gold2);letter-spacing:2px}.toast{position:fixed;left:50%;bottom:22px;z-index:100;transform:translateX(-50%);max-width:min(92vw,650px);padding:13px 18px;border:1px solid #d5b35a45;border-radius:12px;background:#172841;color:#f4e5b7;box-shadow:0 12px 45px #0009;text-align:center;font-size:12px;line-height:1.6}.is-loading{opacity:.65}
+@media(min-width:1100px){.plan-grid:not(.plan-grid-wide){grid-template-columns:repeat(3,minmax(0,1fr))}.plan-grid-wide{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){.desktop-nav{gap:1px}.desktop-nav button{padding:9px 7px;font-size:11px}.topbar{gap:10px}.brand-copy small{letter-spacing:.65px}.plan-grid,.plan-grid-wide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.topbar{height:68px;padding:0 4vw}.desktop-nav{display:none}.menu-toggle{display:block}.brand-mark{width:39px;height:39px}.brand-copy b{font-size:14px}.brand-copy small{font-size:7px}.top-actions{gap:6px}.top-actions>.btn{padding:9px 11px;font-size:11px}.language-wrap select{min-width:83px;padding:8px 7px;font-size:11px}.mobile-nav.open{grid-template-columns:repeat(3,minmax(0,1fr))}.mobile-nav button{padding:11px 5px;font-size:12px}.container{width:92vw}.view{padding:27px 0 30px}.hero{padding:47px 5px 43px}.hero h1{letter-spacing:-1px}.hero h1>span{letter-spacing:6px}.hero>p{font-size:13px}.section-heading{align-items:center}.section-heading h2{font-size:22px}.section-heading p{max-width:440px}.feature-grid{grid-template-columns:1fr}.feature-card{padding:19px}.page-heading{margin-bottom:24px}.page-heading h1{font-size:27px}.page-heading>p{font-size:12px}.calculator{grid-template-columns:1fr;padding:15px;gap:14px}.calc-results{padding:15px}.result{padding:13px}.result span{min-height:31px}.stats-grid{grid-template-columns:1fr}.stat-card{padding:16px}.table-panel{padding:14px}.table-title-row{align-items:flex-start}.wallet-box{align-items:flex-start;flex-direction:column}.wallet-box .btn{width:100%}.form-panel{padding:17px}.plan-card{padding:19px}}
+@media(max-width:430px){.brand{gap:8px}.brand-mark{width:35px;height:35px}.brand-copy b{font-size:12px;letter-spacing:2px}.brand-copy small{font-size:6px}.top-actions>.btn{font-size:10px;padding:8px 9px}.language-wrap select{min-width:72px;font-size:10px}.plan-grid,.plan-grid-wide{grid-template-columns:1fr}.hero h1>span{letter-spacing:4px}.hero-actions .btn{width:100%}.result-grid{gap:8px}.result{padding:11px}.result strong{font-size:14px}.table-actions .btn{padding:7px 9px}.section-heading{gap:8px}.text-button{font-size:10px}}
+
+.referral-panel{margin-top:18px}.referral-label{display:grid;gap:8px;color:#c6d0df;font-size:12px}.referral-copy{display:flex;gap:9px}.referral-copy .field{flex:1;min-width:0}.referral-rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}.referral-rates>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px;border:1px solid #d5b35a25;border-radius:12px;background:#d5b35a09}.referral-rates b{font-size:11px;color:var(--muted)}.referral-rates strong{font-size:20px;color:var(--gold2)}@media(max-width:560px){.referral-copy{flex-direction:column}.referral-rates{grid-template-columns:1fr}.referral-rates>div{padding:11px 13px}}
+
+
+/* Referral program */
+.referral-panel{margin:22px 0;padding:24px}.referral-rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.referral-rate-card{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:14px;background:rgba(255,255,255,.025)}.referral-rate-card span{color:var(--muted,#a9a9a9);font-size:.9rem}.referral-rate-card strong{font-size:1.8rem;color:var(--gold,#d7b56d)}.referral-link-label{display:block;margin-top:18px}.referral-link-row{display:flex;gap:10px;margin-top:8px}.referral-link-row .field{flex:1;min-width:0}.referral-total{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding:14px 0;border-top:1px solid var(--line,rgba(255,255,255,.12))}.referral-total strong{color:var(--gold,#d7b56d);font-size:1.2rem}@media(max-width:620px){.referral-rates{grid-template-columns:1fr}.referral-link-row{flex-direction:column}.referral-total{align-items:flex-start;flex-direction:column}}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" data-view="home" aria-label="VESTORA home">
+      <span class="brand-mark">V</span>
+      <span class="brand-copy"><b>VESTORA</b><small>INVEST SMART. GROW BEYOND.</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <button data-view="home" class="active" data-i18n="navHome"></button>
+      <button data-view="dashboard" data-i18n="navDashboard"></button>
+      <button data-view="deposit" data-i18n="navDeposit"></button>
+      <button data-view="withdraw" data-i18n="navWithdraw"></button>
+      <button id="admin-nav" data-view="admin" class="hidden" data-i18n="navAdmin"></button>
+    </nav>
+    <div class="top-actions">
+      <label class="language-wrap" aria-label="Language">
+        <span class="sr-only" data-i18n="languageLabel"></span>
+        <select id="language">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="it">Italiano</option>
+          <option value="ru">Русский</option>
+        </select>
+      </label>
+      <button id="auth-open" class="btn btn-gold" data-i18n="login"></button>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+    <button data-view="home" class="active" data-i18n="navHome"></button>
+    <button data-view="dashboard" data-i18n="navDashboard"></button>
+    <button data-view="deposit" data-i18n="navDeposit"></button>
+    <button data-view="withdraw" data-i18n="navWithdraw"></button>
+    <button id="admin-nav-mobile" data-view="admin" class="hidden" data-i18n="navAdmin"></button>
+  </nav>
+
+  <main class="container">
+    <!-- HOME -->
+    <section id="view-home" class="view">
+      <div class="hero">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <span class="eyebrow" data-i18n="heroEyebrow"></span>
+        <h1><span>VESTORA</span><em data-i18n="heroTitle"></em></h1>
+        <p data-i18n="heroText"></p>
+        <div class="hero-actions">
+          <button class="btn btn-gold" data-view="dashboard" data-i18n="navDashboard"></button>
+          <button class="btn btn-outline" data-view="deposit" data-i18n="navDeposit"></button>
+        </div>
+        <div class="trust-note"><span class="trust-icon">ⓘ</span><div><b data-i18n="noticeTitle"></b><span data-i18n="noticeText"></span></div></div>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-icon">◈</span><h3 data-i18n="featureOneTitle"></h3><p data-i18n="featureOneText"></p></article>
+        <article class="feature-card"><span class="feature-icon">⌁</span><h3 data-i18n="featureTwoTitle"></h3><p data-i18n="featureTwoText"></p></article>
+        <article class="feature-card"><span class="feature-icon">◎</span><h3 data-i18n="featureThreeTitle"></h3><p data-i18n="featureThreeText"></p></article>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="view-dashboard" class="view hidden">
+      <div class="page-heading"><span class="eyebrow" data-i18n="accountEyebrow"></span><h1 data-i18n="dashboardTitle"></h1><p id="account-label" data-i18n="loginRequired"></p></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span data-i18n="availableBalance"></span><strong id="stat-balance">0.00 USDT</strong><small data-i18n="balanceCaption"></small></article>
+        <article class="stat-card"><span data-i18n="inTrading"></span><strong id="stat-trading">0.00 USDT</strong><small data-i18n="inTradingCap"></small></article>
+        <article class="stat-card"><span data-i18n="depositRequests"></span><strong id="stat-deposits">0</strong><small data-i18n="requestsCaption"></small></article>
+        <article class="stat-card"><span data-i18n="withdrawRequests"></span><strong id="stat-withdrawals">0</strong><small data-i18n="requestsCaption"></small></article>
+      </div>
+      <div class="panel form-panel"><div class="section-heading"><div><span class="eyebrow" data-i18n="accountActivity"></span><h2 data-i18n="allocTitle"></h2><p data-i18n="allocNote"></p></div></div>
+<label><span data-i18n="amountCol"></span><div class="input-suffix"><input id="alloc-amount" class="field" type="number" min="0" step="0.01" inputmode="decimal"><span>USDT</span></div></label>
+<button id="alloc-start" class="btn btn-gold btn-full" type="button" data-i18n="allocStart"></button>
+<div id="alloc-list" class="activity-list"></div></div>
+<div class="panel table-panel"><div class="section-heading table-title-row"><div><span class="eyebrow" data-i18n="accountActivity"></span><h2 data-i18n="resAccTitle"></h2><p data-i18n="resAccNote"></p></div></div>
+<div class="table-wrap"><table><thead><tr><th data-i18n="dateCol"></th><th data-i18n="amountCol"></th><th data-i18n="evidenceLabel"></th></tr></thead><tbody id="results-body"><tr><td colspan="3" data-i18n="loginRequired"></td></tr></tbody></table></div></div>
+<section class="panel referral-panel" aria-labelledby="referral-heading">
+        <div class="section-heading"><div><span class="eyebrow" data-i18n="referralTitle"></span><h2 id="referral-heading" data-i18n="referralTitle"></h2><p data-i18n="referralIntro"></p></div></div>
+        <div class="referral-rates">
+          <article class="referral-rate-card"><span data-i18n="referralLevel1"></span><strong>10%</strong></article>
+          </div>
+        <label class="referral-link-label"><span data-i18n="referralLink"></span><div class="referral-link-row"><input id="referral-link" class="field" type="text" readonly dir="ltr"><button id="copy-referral" class="btn btn-outline" type="button" data-i18n="copyReferral"></button></div></label>
+        <div class="referral-total"><span data-i18n="referralEarnings"></span><strong id="referral-earnings">0.00 USDT</strong></div>
+        <p class="calc-disclaimer" data-i18n="referralNote"></p>
+      </section>
+      <div class="panel table-panel"><div class="section-heading table-title-row"><div><span class="eyebrow" data-i18n="accountActivity"></span><h2 data-i18n="recentRequests"></h2></div><div class="table-actions"><button class="btn btn-outline btn-small" data-view="deposit" data-i18n="navDeposit"></button><button class="btn btn-outline btn-small" data-view="withdraw" data-i18n="navWithdraw"></button></div></div>
+        <div class="table-wrap"><table><thead><tr><th data-i18n="dateCol"></th><th data-i18n="typeCol"></th><th data-i18n="amountCol"></th><th data-i18n="statusCol"></th></tr></thead><tbody id="activity-body"><tr><td colspan="4" data-i18n="loginRequired"></td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- DEPOSIT -->
+    <section id="view-deposit" class="view hidden">
+      <div class="page-heading"><span class="eyebrow" data-i18n="depositEyebrow"></span><h1 data-i18n="depositTitle"></h1><p data-i18n="depositIntro"></p></div>
+      <div class="panel form-panel">
+        <label><span data-i18n="networkLabel"></span><select id="deposit-network" class="field"><option value="TRC20">USDT · TRC20</option><option value="ERC20">USDT · ERC20</option><option value="BEP20">USDT · BEP20</option></select></label>
+        <div class="wallet-box"><div><span class="wallet-label" data-i18n="depositAddress"></span><small id="network-hint"></small><code id="deposit-address" dir="ltr">TXvFrtjz3zBYbYpC6UNti3QE3Ld4BLzoRB</code></div><button id="copy-address" class="btn btn-outline btn-small" type="button" data-i18n="copyAddress"></button></div>
+        <label><span data-i18n="amountLabel"></span><div class="input-suffix"><input id="deposit-amount" class="field" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="100"><span>USDT</span></div></label>
+        <label><span data-i18n="txHashLabel"></span><input id="deposit-tx" class="field" type="text" autocomplete="off" placeholder="Transaction hash / TxID" dir="ltr"></label>
+        <div class="warning-note"><b data-i18n="depositWarningTitle"></b><span data-i18n="depositWarningText"></span></div>
+        <button id="deposit-submit" class="btn btn-gold btn-full" type="button" data-i18n="sendDeposit"></button>
+      </div>
+    </section>
+
+    <!-- WITHDRAW -->
+    <section id="view-withdraw" class="view hidden">
+      <div class="page-heading"><span class="eyebrow" data-i18n="withdrawEyebrow"></span><h1 data-i18n="withdrawTitle"></h1><p data-i18n="withdrawIntro"></p></div>
+      <div class="panel form-panel">
+        <label><span data-i18n="amountLabel"></span><div class="input-suffix"><input id="withdraw-amount" class="field" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="25"><span>USDT</span></div></label>
+        <label><span data-i18n="networkLabel"></span><select id="withdraw-network" class="field"><option value="TRC20">USDT · TRC20</option><option value="ERC20">USDT · ERC20</option><option value="BEP20">USDT · BEP20</option></select></label>
+        <label><span data-i18n="withdrawWalletLabel"></span><input id="withdraw-address" class="field" type="text" dir="ltr" autocomplete="off" placeholder="Wallet address"></label>
+        <div class="warning-note"><b data-i18n="withdrawWarningTitle"></b><span data-i18n="withdrawWarningText"></span></div>
+        <button id="withdraw-submit" class="btn btn-gold btn-full" type="button" data-i18n="sendWithdrawal"></button>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="view-admin" class="view hidden">
+      <div class="page-heading"><span class="eyebrow" data-i18n="adminEyebrow"></span><h1 data-i18n="adminTitle"></h1><p data-i18n="adminIntro"></p></div>
+      <div class="admin-stats stats-grid">
+        <article class="stat-card"><span data-i18n="pendingDeposits"></span><strong id="admin-pending-deposits">0</strong></article>
+        <article class="stat-card"><span data-i18n="pendingWithdrawals"></span><strong id="admin-pending-withdrawals">0</strong></article>
+        <article class="stat-card"><span data-i18n="totalRequests"></span><strong id="admin-total-requests">0</strong></article>
+      </div>
+      <div class="panel table-panel"><div class="section-heading table-title-row"><div><span class="eyebrow" data-i18n="adminReview"></span><h2 data-i18n="depositRequestsTitle"></h2></div><button class="btn btn-outline btn-small" id="refresh-admin" type="button" data-i18n="refresh"></button></div><div class="table-wrap"><table><thead><tr><th data-i18n="userCol"></th><th data-i18n="dateCol"></th><th data-i18n="amountCol"></th><th data-i18n="networkCol"></th><th>TxID</th><th data-i18n="statusCol"></th><th data-i18n="actionCol"></th></tr></thead><tbody id="admin-deposits"></tbody></table></div></div>
+      <div class="panel table-panel"><div class="section-heading table-title-row"><div><span class="eyebrow" data-i18n="adminReview"></span><h2 data-i18n="withdrawRequestsTitle"></h2></div></div><div class="table-wrap"><table><thead><tr><th data-i18n="userCol"></th><th data-i18n="dateCol"></th><th data-i18n="amountCol"></th><th data-i18n="networkCol"></th><th data-i18n="walletCol"></th><th data-i18n="statusCol"></th><th data-i18n="actionCol"></th></tr></thead><tbody id="admin-withdrawals"></tbody></table></div></div>
+      <div class="panel form-panel"><div class="section-heading"><div><span class="eyebrow" data-i18n="adminReview"></span><h2 data-i18n="recResTitle"></h2><p data-i18n="recResNote"></p></div></div>
+        <label><span data-i18n="userCol"></span><input id="res-user" class="field" type="text" dir="ltr" placeholder="UUID"></label>
+        <label><span data-i18n="dateCol"></span><input id="res-date" class="field" type="date"></label>
+        <label><span data-i18n="resPnl"></span><input id="res-pnl" class="field" type="number" step="0.01" inputmode="decimal" placeholder="-25 / 40"></label>
+        <label><span data-i18n="evidenceLabel"></span><input id="res-evidence" class="field" type="text" dir="ltr" autocomplete="off"></label>
+        <button id="res-submit" class="btn btn-gold btn-full" type="button" data-i18n="recResBtn"></button></div>
+      <div class="panel table-panel"><div class="section-heading"><div><h2 data-i18n="auditTitle"></h2></div></div><div class="table-wrap"><table><thead><tr><th data-i18n="dateCol"></th><th data-i18n="userCol"></th><th>Action</th><th>Details</th></tr></thead><tbody id="audit-body"></tbody></table></div></div>
+    </section>
+  </main>
+
+  <footer><b>VESTORA</b><span data-i18n="footerText"></span></footer>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <dialog id="auth-dialog" class="auth-dialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Close" data-i18n-aria="close">×</button></form>
+    <div class="eyebrow">VESTORA ACCOUNT</div>
+    <h2 id="auth-heading" data-i18n="login"></h2>
+    <p id="auth-note" data-i18n="authIntro"></p>
+    <form id="auth-form">
+      <label><span data-i18n="emailLabel"></span><input id="auth-email" class="field" type="email" autocomplete="email" required></label>
+      <label><span data-i18n="passwordLabel"></span><input id="auth-password" class="field" type="password" autocomplete="current-password" minlength="8" required></label>
+      <label id="auth-name-wrap" class="hidden"><span data-i18n="nameLabel"></span><input id="auth-name" class="field" type="text" maxlength="80" autocomplete="name"></label>
+      <div class="dialog-actions"><button id="auth-submit" class="btn btn-gold" type="submit" data-i18n="login"></button><button id="auth-toggle" class="btn btn-outline" type="button" data-i18n="createAccount"></button></div>
+    </form>
+    <button id="auth-logout" class="btn btn-danger btn-full hidden" type="button" data-i18n="logout"></button>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script>
+/* VESTORA v3 - Supabase-backed account/request portal. Public publishable key only. */
+'use strict';
+
+const SUPABASE_URL = 'https://ntfhhziksxcnmuqypkuw.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_DtPFAS_L_1M2AThC4m4pgw_pBvV_yyn';
+const WALLETS = Object.freeze({
+  TRC20: 'TXvFrtjz3zBYbYpC6UNti3QE3Ld4BLzoRB',
+  ERC20: '0x07B5B37A66BDA42C11C6bFb8CD3CB951E1e3dF9E',
+  BEP20: '0x07B5B37A66BDA42C11C6bFb8CD3CB951E1e3dF9E'
+});
+
+const I18N = {
+  ar: {
+    navHome:'الرئيسية',navPlans:'الخطط',navCalculator:'الحاسبة',navDashboard:'حسابي',navDeposit:'إيداع',navWithdraw:'سحب',navAdmin:'الإدارة',languageLabel:'اللغة',login:'تسجيل الدخول',logout:'تسجيل الخروج',createAccount:'إنشاء حساب',
+    heroEyebrow:'منصة متابعة الحسابات والأصول الرقمية',heroTitle:'استثمر بوعي. وانطلق أبعد.',heroText:'تابع حسابك وطلباتك، واستكشف أمثلة حسابية واضحة قبل اتخاذ أي قرار مالي.',explorePlans:'استعراض المستويات',openCalculator:'افتح الحاسبة',noticeTitle:'تنبيه مهم',noticeText:'المستويات والحاسبة أدوات توضيحية فقط وليست عرضًا استثماريًا أو وعدًا بالربح. لا ترسل أموالًا قبل التحقق من الترخيص والجهة وشروط الخدمة.',overview:'نظرة عامة',accountLevels:'مستويات الحساب',levelsSub:'اختر المستوى بحسب نطاق المبلغ، ثم استخدم الحاسبة لمحاكاة سيناريو افتراضي.',viewAll:'عرض جميع المستويات ←',
+    featureOneTitle:'متابعة واضحة',featureOneText:'اعرف حالة طلبات الإيداع والسحب وسجل حركات حسابك.',featureTwoTitle:'حسابات مفهومة',featureTwoText:'غيّر المبلغ والنسبة الافتراضية والمدة وشاهد طريقة احتساب النتيجة.',featureThreeTitle:'مراجعة بشرية',featureThreeText:'لا يُعتمد طلب الإيداع أو السحب تلقائيًا؛ تتم مراجعته من الإدارة.',
+    plansEyebrow:'مستويات الحساب',plansTitle:'اختر مستوى الحساب',plansIntro:'ثلاثة مستويات حسابية بمدة افتراضية قدرها 7 أيام. النسب المعروضة افتراضات حسابية وليست عوائد مضمونة.',plansNoteTitle:'كيف أختار المستوى؟',plansNoteText:'تُحدد الخطة حسب مبلغ الإدخال. النسب اليومية مرتفعة ومحفوفة بالمخاطر ولا تمثل وعدًا بتحقيق أرباح أو صرفها.',levelLabel:'نطاق المبلغ',minLabel:'الحد الأدنى',maxLabel:'الحد الأعلى',presetPeriod:'النسبة اليومية' ,daysUnit:'يوم',useLevel:'استخدم هذا المستوى',unlimited:'مفتوح',lessThan:'أقل من',
+    calcEyebrow:'حاسبة الخطط',calcTitle:'احسب نتيجة 7 أيام',calcIntro:'أدخل مبلغ الاشتراك وستُحدد الخطة والنسبة تلقائيًا.',calcPlanLabel:'الخطة المحددة تلقائيًا',calcAmountLabel:'مبلغ الاشتراك',calcRateLabel:'الربح اليومي',calcDaysLabel:'مدة الخطة',calcHint:'حساب خطي افتراضي دون تركيب الأرباح. النسب غير مضمونة ولا تثبت وجود أرباح فعلية أو قدرة على صرفها.',resultsEyebrow:'نتيجة حسابية افتراضية',resultsTitle:'ملخص الخطة',dailyChange:'الربح اليومي الافتراضي',weeklyChange:'ربح 7 أيام',periodChange:'إجمالي الربح',endingValue:'الإجمالي بعد 7 أيام',calcFormula:'الحساب = مبلغ الاشتراك × النسبة اليومية × 7. لا تُعد هذه النتيجة وعدًا بعائد أو إثباتًا لأرباح محققة.',customLevel:'أدخل مبلغًا لتحديد الخطة',referralTitle:'برنامج الإحالة',referralIntro:'شارك رابطك الشخصي. تُحسب العمولات من الأرباح الفعلية التي تم التحقق منها فقط.',referralLink:'رابط الإحالة الخاص بك',copyReferral:'نسخ الرابط',referralLevel1:'إحالات مباشرة فقط',referralLevel2:'المستوى الثاني',referralLevel3:'المستوى الثالث',referralCommission:'نسبة العمولة',referralEarnings:'عمولات الإحالة المسجلة',referralNote:'مكافأة الإحالة 10% لمستوى واحد فقط، وتُسجَّل بعد اعتماد الإدارة لربح فعلي موثّق بكشف حساب. هي مكافأة تسويقية وليست ضمان ربح، ولا تُحتسب من الإيداعات أو الحاسبة.',
+    accountEyebrow:'منطقة الحساب',dashboardTitle:'لوحة حسابك',loginRequired:'سجّل الدخول لعرض بيانات حسابك.',availableBalance:'الرصيد المتاح',balanceCaption:'الرصيد الدفتري بعد حجز طلبات السحب المعلقة',depositRequests:'طلبات الإيداع',withdrawRequests:'طلبات السحب',requestsCaption:'جميع الحالات',accountActivity:'نشاط الحساب',recentRequests:'أحدث الطلبات',dateCol:'التاريخ',typeCol:'النوع',amountCol:'المبلغ',statusCol:'الحالة',emptyRequests:'لا توجد طلبات حتى الآن.',
+    depositEyebrow:'إضافة رصيد',depositTitle:'طلب إيداع USDT',depositIntro:'اختر الشبكة بعناية، وتأكد أن شبكة التحويل تطابق الشبكة المختارة هنا تمامًا.',networkLabel:'شبكة التحويل',depositAddress:'عنوان الاستقبال',copyAddress:'نسخ العنوان',amountLabel:'المبلغ',txHashLabel:'رقم المعاملة (TxID / Hash)',depositWarningTitle:'قبل التحويل',depositWarningText:'تحقق من العنوان والشبكة بنفسك. إرسال الطلب أو إدخال رقم المعاملة لا يعني وصول الأموال. لن يضاف الرصيد قبل التحقق المستقل من المعاملة واعتماد الإدارة.',sendDeposit:'إرسال طلب الإيداع',
+    withdrawEyebrow:'إرسال رصيد',withdrawTitle:'طلب سحب USDT',withdrawIntro:'أدخل المبلغ وعنوان محفظتك، ثم اختر شبكة الاستلام المطابقة لعنوانك.',withdrawWalletLabel:'عنوان محفظة الاستلام',withdrawWarningTitle:'مراجعة السحب',withdrawWarningText:'المدة التقديرية لمعالجة طلب السحب من ساعة إلى ساعتين بعد تأكيده. قد تختلف المدة حسب ظروف المعالجة، ولا يُعد الطلب مدفوعًا إلا بعد تنفيذ التحويل فعليًا.',sendWithdrawal:'إرسال طلب السحب',
+    adminEyebrow:'إدارة المنصة',adminTitle:'لوحة الإدارة',adminIntro:'راجع الطلبات يدويًا. اعتماد الإيداع يضيفه إلى سجل الرصيد مرة واحدة، وتحديد السحب كمدفوع يخصم قيمته من السجل.',pendingDeposits:'إيداعات معلّقة',pendingWithdrawals:'سحوبات معلّقة',totalRequests:'إجمالي الطلبات',adminReview:'مراجعة يدوية',depositRequestsTitle:'طلبات الإيداع',withdrawRequestsTitle:'طلبات السحب',refresh:'تحديث',userCol:'معرّف المستخدم',networkCol:'الشبكة',walletCol:'عنوان الاستلام',actionCol:'الإجراء',approve:'اعتماد',reject:'رفض',markPaid:'تم التحويل',
+    footerText:'VESTORA أداة متابعة وطلبات. لا يوجد عائد مضمون. تحقّق من التراخيص والمتطلبات القانونية والأمنية قبل استقبال أو تحويل أموال حقيقية.',authIntro:'استخدم بريدك الإلكتروني وكلمة المرور للدخول إلى حسابك.',emailLabel:'البريد الإلكتروني',passwordLabel:'كلمة المرور (8 أحرف على الأقل)',nameLabel:'الاسم الكامل',
+    statusPending:'قيد المراجعة',statusApproved:'تم الاعتماد',statusRejected:'مرفوض',statusPaid:'تم التحويل',typeDeposit:'إيداع',typeWithdrawal:'سحب',
+    msgLoginFirst:'سجّل الدخول أولًا لإرسال الطلب.',msgAuthFields:'أدخل بريدًا إلكترونيًا صحيحًا وكلمة مرور من 8 أحرف على الأقل.',msgInvalidAmount:'أدخل مبلغًا صحيحًا أكبر من صفر.',msgInvalidTx:'أدخل رقم المعاملة (TxID) بشكل صحيح.',msgInvalidAddress:'عنوان المحفظة لا يطابق صيغة الشبكة المختارة.',msgSentDeposit:'تم إرسال طلب الإيداع للمراجعة. لم يُضف الرصيد بعد.',msgSentWithdrawal:'تم إرسال طلب السحب وحجز المبلغ المتاح مؤقتًا.',msgCopied:'تم نسخ العنوان. تأكد من الشبكة قبل التحويل.',msgCopyManual:'تعذر النسخ تلقائيًا. اضغط مطولًا على العنوان لنسخه.',msgAdminOnly:'هذه الصفحة مخصصة للإدارة فقط.',msgNeedLogin:'سجّل الدخول أولًا لفتح هذه الصفحة.',msgSignupConfirm:'تم إنشاء الحساب. قد تحتاج إلى تأكيد بريدك الإلكتروني قبل تسجيل الدخول.',msgLoginSuccess:'تم تسجيل الدخول بنجاح.',msgLogout:'تم تسجيل الخروج.',msgNoSession:'لا توجد جلسة دخول نشطة.',msgDbSetup:'بعض وظائف قاعدة البيانات لم تُجهّز بعد. نفّذ ملف supabase_functions.sql من الحزمة.',msgNetwork:'تعذر الاتصال بالخادم. تحقق من الإنترنت وحاول مجددًا.',msgSaved:'تم تحديث الطلب بنجاح.',msgConfirmApprove:'هل تحققت من وصول الإيداع على الشبكة الصحيحة وتريد اعتماده؟',msgConfirmPaid:'هل أرسلت USDT فعلًا إلى عنوان العميل وتريد تسجيل السحب كمدفوع؟',msgConfirmReject:'هل تريد رفض هذا الطلب؟',msgNoData:'لا توجد بيانات لعرضها.',msgAccountError:'تعذر تحميل بيانات الحساب.',
+    networkTRC:'شبكة TRON · TRC20',networkERC:'شبكة Ethereum · ERC20',networkBEP:'شبكة BNB Smart Chain · BEP20',close:'إغلاق',loading:'جارٍ التنفيذ…'
+  },
+  en: {
+    navHome:'Home',navPlans:'Levels',navCalculator:'Calculator',navDashboard:'My account',navDeposit:'Deposit',navWithdraw:'Withdraw',navAdmin:'Admin',languageLabel:'Language',login:'Log in',logout:'Log out',createAccount:'Create account',
+    heroEyebrow:'ACCOUNT AND DIGITAL ASSET TRACKING',heroTitle:'Invest with clarity. Move beyond.',heroText:'Track your account and requests, and explore clear example calculations before making a financial decision.',explorePlans:'Explore levels',openCalculator:'Open calculator',noticeTitle:'Important notice',noticeText:'Levels and calculator are illustrative tools only. They are not an investment offer or a promise of profit. Verify licensing, the operator and service terms before sending funds.',overview:'OVERVIEW',accountLevels:'Account levels',levelsSub:'Choose a level by amount range, then use the calculator to model a hypothetical scenario.',viewAll:'View all levels →',
+    featureOneTitle:'Clear tracking',featureOneText:'See deposit and withdrawal request statuses and your account activity.',featureTwoTitle:'Understandable calculations',featureTwoText:'Change the amount, hypothetical rate and duration to see how the result is calculated.',featureThreeTitle:'Human review',featureThreeText:'Deposit and withdrawal requests are reviewed by an administrator, not approved automatically.',
+    plansEyebrow:'ACCOUNT LEVELS',plansTitle:'Choose an account level',plansIntro:'Three calculation tiers with a 7-day illustrative duration. Displayed rates are hypothetical and are not guaranteed returns.',plansNoteTitle:'How should I choose?',plansNoteText:'The plan is selected from the entered amount. These high daily rates are risky assumptions, not a promise of profit or payment.',levelLabel:'Amount range',minLabel:'Minimum',maxLabel:'Maximum',presetPeriod:'Daily rate',daysUnit:'days',useLevel:'Use this level',unlimited:'No limit',lessThan:'Less than',
+    calcEyebrow:'PLAN CALCULATOR',calcTitle:'Calculate the 7-day result',calcIntro:'Enter a subscription amount and the plan and rate will be selected automatically.',calcPlanLabel:'Automatically selected plan',calcAmountLabel:'Subscription amount',calcRateLabel:'Daily rate',calcDaysLabel:'Plan duration',calcHint:'Simple illustrative calculation without compounding. Rates are not guaranteed and do not prove that actual profits exist or can be paid.',resultsEyebrow:'HYPOTHETICAL CALCULATION',resultsTitle:'Plan summary',dailyChange:'Illustrative daily profit',weeklyChange:'7-day profit',periodChange:'Total profit',endingValue:'Total after 7 days',calcFormula:'Calculation = subscription amount × daily rate × 7. This is not a promise of returns or proof of realized profit.',customLevel:'Enter amount to select a plan',referralTitle:'Referral program',referralIntro:'Share your personal link. Commissions are calculated only on actual, verified profits.',referralLink:'Your referral link',copyReferral:'Copy link',referralLevel1:'Direct referrals only',referralLevel2:'Level 2',referralLevel3:'Level 3',referralCommission:'Commission rate',referralEarnings:'Recorded referral commissions',referralNote:'The referral reward is 10%, one level only, recorded after an administrator confirms a real profit backed by an account statement. It is a marketing reward, not a profit guarantee, and is not based on deposits or the calculator.',
+    accountEyebrow:'ACCOUNT AREA',dashboardTitle:'Your dashboard',loginRequired:'Log in to view your account information.',availableBalance:'Available balance',balanceCaption:'Ledger balance after reserving pending withdrawals',depositRequests:'Deposit requests',withdrawRequests:'Withdrawal requests',requestsCaption:'All statuses',accountActivity:'ACCOUNT ACTIVITY',recentRequests:'Recent requests',dateCol:'Date',typeCol:'Type',amountCol:'Amount',statusCol:'Status',emptyRequests:'No requests yet.',
+    depositEyebrow:'ADD FUNDS',depositTitle:'USDT deposit request',depositIntro:'Choose the network carefully. The transfer network must exactly match the network selected here.',networkLabel:'Transfer network',depositAddress:'Receiving address',copyAddress:'Copy address',amountLabel:'Amount',txHashLabel:'Transaction ID (TxID / Hash)',depositWarningTitle:'Before transferring',depositWarningText:'Verify the address and network independently. Submitting a request or entering a transaction ID does not confirm receipt. Funds are not credited until the transaction is independently verified and approved by an administrator.',sendDeposit:'Submit deposit request',
+    withdrawEyebrow:'SEND FUNDS',withdrawTitle:'USDT withdrawal request',withdrawIntro:'Enter the amount and your wallet address, then choose the network that matches your receiving address.',withdrawWalletLabel:'Receiving wallet address',withdrawWarningTitle:'Withdrawal review',withdrawWarningText:'Estimated withdrawal processing time is 1–2 hours after confirmation. Timing may vary, and a request is not paid until the transfer has actually been sent.',sendWithdrawal:'Submit withdrawal request',
+    adminEyebrow:'PLATFORM ADMINISTRATION',adminTitle:'Admin dashboard',adminIntro:'Review requests manually. Approving a deposit credits the ledger once. Marking a withdrawal as paid debits the ledger.',pendingDeposits:'Pending deposits',pendingWithdrawals:'Pending withdrawals',totalRequests:'Total requests',adminReview:'MANUAL REVIEW',depositRequestsTitle:'Deposit requests',withdrawRequestsTitle:'Withdrawal requests',refresh:'Refresh',userCol:'User ID',networkCol:'Network',walletCol:'Receiving address',actionCol:'Action',approve:'Approve',reject:'Reject',markPaid:'Mark as paid',
+    footerText:'VESTORA is a request-tracking tool. No return is guaranteed. Verify licensing and legal and security requirements before accepting or transferring real funds.',authIntro:'Use your email address and password to access your account.',emailLabel:'Email address',passwordLabel:'Password (at least 8 characters)',nameLabel:'Full name',
+    statusPending:'Pending review',statusApproved:'Approved',statusRejected:'Rejected',statusPaid:'Paid',typeDeposit:'Deposit',typeWithdrawal:'Withdrawal',
+    msgLoginFirst:'Log in first to submit a request.',msgAuthFields:'Enter a valid email and a password of at least 8 characters.',msgInvalidAmount:'Enter a valid amount greater than zero.',msgInvalidTx:'Enter a valid transaction ID (TxID).',msgInvalidAddress:'The wallet address format does not match the selected network.',msgSentDeposit:'Deposit request submitted for review. No balance has been credited.',msgSentWithdrawal:'Withdrawal request submitted and available funds temporarily reserved.',msgCopied:'Address copied. Check the network before transferring.',msgCopyManual:'Automatic copying failed. Long-press the address to copy it.',msgAdminOnly:'This page is restricted to administrators.',msgNeedLogin:'Log in first to open this page.',msgSignupConfirm:'Account created. You may need to confirm your email before logging in.',msgLoginSuccess:'You are now logged in.',msgLogout:'You have been logged out.',msgNoSession:'There is no active login session.',msgDbSetup:'Some database functions are not set up yet. Run supabase_functions.sql from the package.',msgNetwork:'Could not connect to the server. Check your internet connection and try again.',msgSaved:'Request updated successfully.',msgConfirmApprove:'Have you independently verified receipt of this deposit on the correct network and do you want to approve it?',msgConfirmPaid:'Have you actually sent USDT to the customer address and do you want to mark this withdrawal as paid?',msgConfirmReject:'Do you want to reject this request?',msgNoData:'There is no data to display.',msgAccountError:'Could not load account data.',
+    networkTRC:'TRON network · TRC20',networkERC:'Ethereum network · ERC20',networkBEP:'BNB Smart Chain · BEP20',close:'Close',loading:'Processing…'
+  },
+  fr: {
+    navHome:'Accueil',navPlans:'Niveaux',navCalculator:'Calculatrice',navDashboard:'Mon compte',navDeposit:'Dépôt',navWithdraw:'Retrait',navAdmin:'Admin',languageLabel:'Langue',login:'Connexion',logout:'Déconnexion',createAccount:'Créer un compte',
+    heroEyebrow:'SUIVI DU COMPTE ET DES ACTIFS NUMÉRIQUES',heroTitle:'Investissez avec clarté. Allez plus loin.',heroText:'Suivez votre compte et vos demandes, et consultez des exemples de calcul avant toute décision financière.',explorePlans:'Voir les niveaux',openCalculator:'Ouvrir la calculatrice',noticeTitle:'Avis important',noticeText:'Les niveaux et la calculatrice sont uniquement illustratifs. Ils ne constituent ni une offre d’investissement ni une promesse de gain. Vérifiez les licences, l’opérateur et les conditions avant tout transfert.',overview:'APERÇU',accountLevels:'Niveaux de compte',levelsSub:'Choisissez un niveau selon le montant, puis utilisez la calculatrice pour simuler un scénario hypothétique.',viewAll:'Voir tous les niveaux →',
+    featureOneTitle:'Suivi clair',featureOneText:'Consultez le statut des dépôts, des retraits et l’activité de votre compte.',featureTwoTitle:'Calculs compréhensibles',featureTwoText:'Modifiez le montant, le taux hypothétique et la durée pour comprendre le calcul.',featureThreeTitle:'Vérification humaine',featureThreeText:'Les demandes sont vérifiées par un administrateur et non approuvées automatiquement.',
+    plansEyebrow:'NIVEAUX DE COMPTE',plansTitle:'Choisir un niveau',plansIntro:'Ces niveaux classent uniquement les montants. Ce ne sont pas des produits d’investissement et ils ne définissent aucun rendement garanti.',plansNoteTitle:'Comment choisir ?',plansNoteText:'Comparez les montants minimum et maximum. La durée affichée est un préréglage de calcul, pas une période de blocage ni un engagement contractuel.',levelLabel:'Fourchette',minLabel:'Minimum',maxLabel:'Maximum',presetPeriod:'Préréglage de calcul',daysUnit:'jours',useLevel:'Utiliser ce niveau',unlimited:'Sans limite',
+    calcEyebrow:'OUTIL ILLUSTRATIF',calcTitle:'Calculateur de scénario hypothétique',calcIntro:'Saisissez un montant, un taux annuel hypothétique et une durée. Un taux négatif permet de simuler une baisse.',calcPlanLabel:'Niveau de compte',calcAmountLabel:'Montant initial',calcRateLabel:'Variation annuelle hypothétique',calcDaysLabel:'Durée',calcHint:'Simulation mathématique uniquement, pas une prévision du marché ni un rendement réel. Le taux est saisi par vous et n’est lié à aucun niveau.',resultsEyebrow:'RÉSULTAT DE SIMULATION',resultsTitle:'Valeurs indicatives',dailyChange:'Variation approximative par jour',weeklyChange:'Variation approximative sur 7 jours',periodChange:'Variation sur toute la période',endingValue:'Valeur finale hypothétique',calcFormula:'Méthode : croissance composée hypothétique selon le taux annuel saisi. Hors frais, impôts, transactions exécutées et volatilité réelle. Le résultat peut être négatif.',customLevel:'Montant personnalisé',
+    accountEyebrow:'ESPACE COMPTE',dashboardTitle:'Votre tableau de bord',loginRequired:'Connectez-vous pour consulter vos informations.',availableBalance:'Solde disponible',balanceCaption:'Solde comptable après réservation des retraits en attente',depositRequests:'Demandes de dépôt',withdrawRequests:'Demandes de retrait',requestsCaption:'Tous les statuts',accountActivity:'ACTIVITÉ DU COMPTE',recentRequests:'Demandes récentes',dateCol:'Date',typeCol:'Type',amountCol:'Montant',statusCol:'Statut',emptyRequests:'Aucune demande pour le moment.',
+    depositEyebrow:'AJOUTER DES FONDS',depositTitle:'Demande de dépôt USDT',depositIntro:'Choisissez soigneusement le réseau. Le réseau de transfert doit correspondre exactement à celui sélectionné ici.',networkLabel:'Réseau de transfert',depositAddress:'Adresse de réception',copyAddress:'Copier l’adresse',amountLabel:'Montant',txHashLabel:'Identifiant de transaction (TxID / Hash)',depositWarningTitle:'Avant le transfert',depositWarningText:'Vérifiez vous-même l’adresse et le réseau. Une demande ou un identifiant ne confirme pas la réception. Le solde ne sera crédité qu’après vérification indépendante et approbation.',sendDeposit:'Envoyer la demande de dépôt',
+    withdrawEyebrow:'ENVOYER DES FONDS',withdrawTitle:'Demande de retrait USDT',withdrawIntro:'Saisissez le montant et votre adresse, puis choisissez le réseau correspondant à votre portefeuille.',withdrawWalletLabel:'Adresse du portefeuille de réception',withdrawWarningTitle:'Vérification du retrait',withdrawWarningText:'Le montant est réservé lors de la demande si le solde disponible est suffisant. L’administrateur effectue le transfert manuellement. La demande n’est payée que lorsque le statut indique « Payé ».',sendWithdrawal:'Envoyer la demande de retrait',
+    adminEyebrow:'ADMINISTRATION',adminTitle:'Tableau de bord admin',adminIntro:'Vérifiez les demandes manuellement. L’approbation d’un dépôt crédite le registre une seule fois. Le paiement d’un retrait débite le registre.',pendingDeposits:'Dépôts en attente',pendingWithdrawals:'Retraits en attente',totalRequests:'Total des demandes',adminReview:'VÉRIFICATION MANUELLE',depositRequestsTitle:'Demandes de dépôt',withdrawRequestsTitle:'Demandes de retrait',refresh:'Actualiser',userCol:'ID utilisateur',networkCol:'Réseau',walletCol:'Adresse de réception',actionCol:'Action',approve:'Approuver',reject:'Refuser',markPaid:'Marquer payé',
+    footerText:'VESTORA est un outil de suivi des demandes. Aucun rendement n’est garanti. Vérifiez les exigences légales et de sécurité avant tout transfert réel.',authIntro:'Utilisez votre adresse e-mail et votre mot de passe.',emailLabel:'Adresse e-mail',passwordLabel:'Mot de passe (8 caractères minimum)',nameLabel:'Nom complet',
+    statusPending:'En attente',statusApproved:'Approuvé',statusRejected:'Refusé',statusPaid:'Payé',typeDeposit:'Dépôt',typeWithdrawal:'Retrait',
+    msgLoginFirst:'Connectez-vous pour envoyer une demande.',msgAuthFields:'Saisissez un e-mail valide et un mot de passe d’au moins 8 caractères.',msgInvalidAmount:'Saisissez un montant valide supérieur à zéro.',msgInvalidTx:'Saisissez un identifiant de transaction valide.',msgInvalidAddress:'Le format de l’adresse ne correspond pas au réseau choisi.',msgSentDeposit:'Demande de dépôt envoyée. Aucun solde n’a été crédité.',msgSentWithdrawal:'Demande de retrait envoyée et montant disponible temporairement réservé.',msgCopied:'Adresse copiée. Vérifiez le réseau avant le transfert.',msgCopyManual:'Copie automatique impossible. Maintenez l’adresse appuyée pour la copier.',msgAdminOnly:'Cette page est réservée aux administrateurs.',msgNeedLogin:'Connectez-vous pour ouvrir cette page.',msgSignupConfirm:'Compte créé. Vous devrez peut-être confirmer votre e-mail avant la connexion.',msgLoginSuccess:'Connexion réussie.',msgLogout:'Vous êtes déconnecté.',msgNoSession:'Aucune session active.',msgDbSetup:'Certaines fonctions de base de données ne sont pas installées. Exécutez supabase_functions.sql.',msgNetwork:'Connexion au serveur impossible. Vérifiez Internet puis réessayez.',msgSaved:'Demande mise à jour.',msgConfirmApprove:'Avez-vous vérifié la réception du dépôt sur le bon réseau et souhaitez-vous l’approuver ?',msgConfirmPaid:'Avez-vous réellement envoyé les USDT à cette adresse et souhaitez-vous marquer le retrait comme payé ?',msgConfirmReject:'Voulez-vous refuser cette demande ?',msgNoData:'Aucune donnée à afficher.',msgAccountError:'Impossible de charger les données du compte.',
+    networkTRC:'Réseau TRON · TRC20',networkERC:'Réseau Ethereum · ERC20',networkBEP:'BNB Smart Chain · BEP20',close:'Fermer',loading:'Traitement…'
+  },
+  es: {
+    navHome:'Inicio',navPlans:'Niveles',navCalculator:'Calculadora',navDashboard:'Mi cuenta',navDeposit:'Depósito',navWithdraw:'Retiro',navAdmin:'Administración',languageLabel:'Idioma',login:'Iniciar sesión',logout:'Cerrar sesión',createAccount:'Crear cuenta',
+    heroEyebrow:'SEGUIMIENTO DE CUENTAS Y ACTIVOS DIGITALES',heroTitle:'Invierte con claridad. Ve más lejos.',heroText:'Consulta tu cuenta y solicitudes, y explora cálculos de ejemplo antes de tomar una decisión financiera.',explorePlans:'Ver niveles',openCalculator:'Abrir calculadora',noticeTitle:'Aviso importante',noticeText:'Los niveles y la calculadora son herramientas ilustrativas. No son una oferta de inversión ni una promesa de ganancias. Verifica licencias, operador y condiciones antes de enviar fondos.',overview:'RESUMEN',accountLevels:'Niveles de cuenta',levelsSub:'Elige un nivel según el rango del importe y usa la calculadora para simular un escenario hipotético.',viewAll:'Ver todos los niveles →',
+    featureOneTitle:'Seguimiento claro',featureOneText:'Consulta el estado de depósitos, retiros y la actividad de tu cuenta.',featureTwoTitle:'Cálculos comprensibles',featureTwoText:'Cambia el importe, la tasa hipotética y el plazo para ver cómo se calcula el resultado.',featureThreeTitle:'Revisión humana',featureThreeText:'Las solicitudes son revisadas por un administrador y no se aprueban automáticamente.',
+    plansEyebrow:'NIVELES DE CUENTA',plansTitle:'Elige un nivel',plansIntro:'Estos niveles solo clasifican rangos de importes. No son productos de inversión ni garantizan rendimientos.',plansNoteTitle:'¿Cómo elegir?',plansNoteText:'Compara los importes mínimo y máximo. El plazo mostrado es un ajuste de la calculadora, no un bloqueo de fondos ni un compromiso contractual.',levelLabel:'Rango del importe',minLabel:'Mínimo',maxLabel:'Máximo',presetPeriod:'Periodo predefinido',daysUnit:'días',useLevel:'Usar este nivel',unlimited:'Sin límite',
+    calcEyebrow:'HERRAMIENTA ILUSTRATIVA',calcTitle:'Calculadora de escenario hipotético',calcIntro:'Introduce un importe, una tasa anual hipotética y un plazo. Una tasa negativa permite simular una caída.',calcPlanLabel:'Nivel de cuenta',calcAmountLabel:'Importe inicial',calcRateLabel:'Variación anual hipotética',calcDaysLabel:'Duración',calcHint:'Es una simulación matemática, no una previsión de mercado ni un rendimiento real. Tú introduces la tasa y no está vinculada a ningún nivel.',resultsEyebrow:'RESULTADO DE SIMULACIÓN',resultsTitle:'Valores ilustrativos',dailyChange:'Cambio aproximado por día',weeklyChange:'Cambio aproximado en 7 días',periodChange:'Cambio durante todo el periodo',endingValue:'Valor final hipotético',calcFormula:'Método: crecimiento compuesto hipotético con la tasa anual introducida. No incluye comisiones, impuestos, operaciones ejecutadas ni volatilidad real. El resultado puede ser negativo.',customLevel:'Importe personalizado',
+    accountEyebrow:'ÁREA DE CUENTA',dashboardTitle:'Tu panel',loginRequired:'Inicia sesión para ver los datos de tu cuenta.',availableBalance:'Saldo disponible',balanceCaption:'Saldo contable tras reservar retiros pendientes',depositRequests:'Solicitudes de depósito',withdrawRequests:'Solicitudes de retiro',requestsCaption:'Todos los estados',accountActivity:'ACTIVIDAD DE LA CUENTA',recentRequests:'Solicitudes recientes',dateCol:'Fecha',typeCol:'Tipo',amountCol:'Importe',statusCol:'Estado',emptyRequests:'Todavía no hay solicitudes.',
+    depositEyebrow:'AÑADIR FONDOS',depositTitle:'Solicitud de depósito USDT',depositIntro:'Elige la red con cuidado. La red de transferencia debe coincidir exactamente con la seleccionada aquí.',networkLabel:'Red de transferencia',depositAddress:'Dirección receptora',copyAddress:'Copiar dirección',amountLabel:'Importe',txHashLabel:'ID de transacción (TxID / Hash)',depositWarningTitle:'Antes de transferir',depositWarningText:'Verifica la dirección y la red por tu cuenta. Enviar una solicitud o introducir un ID no confirma la recepción. El saldo solo se acredita tras verificar la transacción y aprobarla.',sendDeposit:'Enviar solicitud de depósito',
+    withdrawEyebrow:'ENVIAR FONDOS',withdrawTitle:'Solicitud de retiro USDT',withdrawIntro:'Introduce el importe y la dirección de tu cartera; después elige la red correspondiente.',withdrawWalletLabel:'Dirección de la cartera receptora',withdrawWarningTitle:'Revisión del retiro',withdrawWarningText:'El importe queda reservado al enviar la solicitud si hay saldo suficiente. El administrador realiza la transferencia manualmente. No se considera pagada hasta que el estado indique «Pagado».',sendWithdrawal:'Enviar solicitud de retiro',
+    adminEyebrow:'ADMINISTRACIÓN',adminTitle:'Panel de administración',adminIntro:'Revisa las solicitudes manualmente. Aprobar un depósito lo acredita una sola vez. Marcar un retiro como pagado lo descuenta del registro.',pendingDeposits:'Depósitos pendientes',pendingWithdrawals:'Retiros pendientes',totalRequests:'Solicitudes totales',adminReview:'REVISIÓN MANUAL',depositRequestsTitle:'Solicitudes de depósito',withdrawRequestsTitle:'Solicitudes de retiro',refresh:'Actualizar',userCol:'ID de usuario',networkCol:'Red',walletCol:'Dirección receptora',actionCol:'Acción',approve:'Aprobar',reject:'Rechazar',markPaid:'Marcar pagado',
+    footerText:'VESTORA es una herramienta de seguimiento de solicitudes. No se garantiza ningún rendimiento. Verifica los requisitos legales y de seguridad antes de mover fondos reales.',authIntro:'Usa tu correo electrónico y contraseña para acceder a tu cuenta.',emailLabel:'Correo electrónico',passwordLabel:'Contraseña (mínimo 8 caracteres)',nameLabel:'Nombre completo',
+    statusPending:'Pendiente de revisión',statusApproved:'Aprobado',statusRejected:'Rechazado',statusPaid:'Pagado',typeDeposit:'Depósito',typeWithdrawal:'Retiro',
+    msgLoginFirst:'Inicia sesión para enviar una solicitud.',msgAuthFields:'Introduce un correo válido y una contraseña de al menos 8 caracteres.',msgInvalidAmount:'Introduce un importe válido mayor que cero.',msgInvalidTx:'Introduce un ID de transacción válido.',msgInvalidAddress:'El formato de la dirección no coincide con la red elegida.',msgSentDeposit:'Solicitud de depósito enviada. No se ha acreditado saldo.',msgSentWithdrawal:'Solicitud de retiro enviada y saldo disponible reservado temporalmente.',msgCopied:'Dirección copiada. Comprueba la red antes de transferir.',msgCopyManual:'No se pudo copiar automáticamente. Mantén pulsada la dirección para copiarla.',msgAdminOnly:'Esta página es solo para administradores.',msgNeedLogin:'Inicia sesión para abrir esta página.',msgSignupConfirm:'Cuenta creada. Puede que debas confirmar el correo antes de iniciar sesión.',msgLoginSuccess:'Has iniciado sesión.',msgLogout:'Has cerrado sesión.',msgNoSession:'No hay una sesión activa.',msgDbSetup:'Faltan funciones de base de datos. Ejecuta supabase_functions.sql.',msgNetwork:'No se pudo conectar con el servidor. Comprueba Internet e inténtalo de nuevo.',msgSaved:'Solicitud actualizada correctamente.',msgConfirmApprove:'¿Has verificado la recepción del depósito en la red correcta y quieres aprobarlo?',msgConfirmPaid:'¿Has enviado realmente los USDT a la dirección del cliente y quieres marcar el retiro como pagado?',msgConfirmReject:'¿Quieres rechazar esta solicitud?',msgNoData:'No hay datos para mostrar.',msgAccountError:'No se pudieron cargar los datos de la cuenta.',
+    networkTRC:'Red TRON · TRC20',networkERC:'Red Ethereum · ERC20',networkBEP:'BNB Smart Chain · BEP20',close:'Cerrar',loading:'Procesando…'
+  },
+  it: {
+    navHome:'Home',navPlans:'Livelli',navCalculator:'Calcolatore',navDashboard:'Il mio account',navDeposit:'Deposito',navWithdraw:'Prelievo',navAdmin:'Amministrazione',languageLabel:'Lingua',login:'Accedi',logout:'Esci',createAccount:'Crea account',
+    heroEyebrow:'MONITORAGGIO ACCOUNT E ASSET DIGITALI',heroTitle:'Investi con chiarezza. Guarda oltre.',heroText:'Controlla il tuo account e le richieste ed esplora esempi di calcolo prima di prendere decisioni finanziarie.',explorePlans:'Esplora i livelli',openCalculator:'Apri il calcolatore',noticeTitle:'Avviso importante',noticeText:'Livelli e calcolatore sono strumenti illustrativi. Non sono un’offerta d’investimento né una promessa di profitto. Verifica licenze, gestore e condizioni prima di inviare fondi.',overview:'PANORAMICA',accountLevels:'Livelli account',levelsSub:'Scegli un livello in base all’importo e usa il calcolatore per simulare uno scenario ipotetico.',viewAll:'Mostra tutti i livelli →',
+    featureOneTitle:'Monitoraggio chiaro',featureOneText:'Consulta lo stato delle richieste di deposito e prelievo e l’attività del tuo account.',featureTwoTitle:'Calcoli comprensibili',featureTwoText:'Modifica importo, tasso ipotetico e durata per capire il calcolo.',featureThreeTitle:'Verifica umana',featureThreeText:'Le richieste sono esaminate da un amministratore, non approvate automaticamente.',
+    plansEyebrow:'LIVELLI ACCOUNT',plansTitle:'Scegli un livello',plansIntro:'I livelli classificano solo gli intervalli di importo. Non sono prodotti d’investimento e non garantiscono rendimenti.',plansNoteTitle:'Come scegliere?',plansNoteText:'Confronta gli importi minimo e massimo. Il periodo mostrato è un’impostazione del calcolatore, non un vincolo o impegno contrattuale.',levelLabel:'Intervallo importo',minLabel:'Minimo',maxLabel:'Massimo',presetPeriod:'Periodo preimpostato',daysUnit:'giorni',useLevel:'Usa questo livello',unlimited:'Senza limite',
+    calcEyebrow:'STRUMENTO ILLUSTRATIVO',calcTitle:'Calcolatore di scenario ipotetico',calcIntro:'Inserisci importo, tasso annuo ipotetico e durata. Un tasso negativo simula una diminuzione del valore.',calcPlanLabel:'Livello account',calcAmountLabel:'Importo iniziale',calcRateLabel:'Variazione annua ipotetica',calcDaysLabel:'Durata',calcHint:'È una simulazione matematica, non una previsione di mercato né un rendimento reale. Il tasso è inserito da te e non è collegato ai livelli.',resultsEyebrow:'RISULTATO SIMULAZIONE',resultsTitle:'Valori indicativi',dailyChange:'Variazione approssimativa giornaliera',weeklyChange:'Variazione approssimativa in 7 giorni',periodChange:'Variazione dell’intero periodo',endingValue:'Valore finale ipotetico',calcFormula:'Metodo: crescita composta ipotetica con il tasso annuo inserito. Esclude commissioni, imposte, operazioni eseguite e volatilità reale. Il risultato può essere negativo.',customLevel:'Importo personalizzato',
+    accountEyebrow:'AREA ACCOUNT',dashboardTitle:'La tua dashboard',loginRequired:'Accedi per visualizzare i dati del tuo account.',availableBalance:'Saldo disponibile',balanceCaption:'Saldo contabile dopo la riserva dei prelievi in attesa',depositRequests:'Richieste di deposito',withdrawRequests:'Richieste di prelievo',requestsCaption:'Tutti gli stati',accountActivity:'ATTIVITÀ ACCOUNT',recentRequests:'Richieste recenti',dateCol:'Data',typeCol:'Tipo',amountCol:'Importo',statusCol:'Stato',emptyRequests:'Nessuna richiesta al momento.',
+    depositEyebrow:'AGGIUNGI FONDI',depositTitle:'Richiesta deposito USDT',depositIntro:'Scegli attentamente la rete. La rete di trasferimento deve corrispondere esattamente a quella selezionata qui.',networkLabel:'Rete di trasferimento',depositAddress:'Indirizzo di ricezione',copyAddress:'Copia indirizzo',amountLabel:'Importo',txHashLabel:'ID transazione (TxID / Hash)',depositWarningTitle:'Prima del trasferimento',depositWarningText:'Verifica autonomamente indirizzo e rete. L’invio di una richiesta o di un ID non conferma la ricezione. Il saldo viene accreditato solo dopo la verifica indipendente e l’approvazione.',sendDeposit:'Invia richiesta di deposito',
+    withdrawEyebrow:'INVIA FONDI',withdrawTitle:'Richiesta prelievo USDT',withdrawIntro:'Inserisci importo e indirizzo del wallet, poi scegli la rete corrispondente.',withdrawWalletLabel:'Indirizzo wallet di ricezione',withdrawWarningTitle:'Verifica del prelievo',withdrawWarningText:'L’importo viene riservato all’invio della richiesta se il saldo è sufficiente. L’amministratore esegue manualmente il trasferimento. La richiesta è pagata solo quando lo stato indica «Pagato».',sendWithdrawal:'Invia richiesta di prelievo',
+    adminEyebrow:'AMMINISTRAZIONE PIATTAFORMA',adminTitle:'Dashboard amministratore',adminIntro:'Esamina manualmente le richieste. L’approvazione di un deposito accredita il registro una sola volta. La conferma di un prelievo pagato addebita il registro.',pendingDeposits:'Depositi in attesa',pendingWithdrawals:'Prelievi in attesa',totalRequests:'Richieste totali',adminReview:'VERIFICA MANUALE',depositRequestsTitle:'Richieste di deposito',withdrawRequestsTitle:'Richieste di prelievo',refresh:'Aggiorna',userCol:'ID utente',networkCol:'Rete',walletCol:'Indirizzo ricevente',actionCol:'Azione',approve:'Approva',reject:'Rifiuta',markPaid:'Segna pagato',
+    footerText:'VESTORA è uno strumento per seguire le richieste. Nessun rendimento è garantito. Verifica i requisiti legali e di sicurezza prima di trasferire fondi reali.',authIntro:'Usa e-mail e password per accedere al tuo account.',emailLabel:'Indirizzo e-mail',passwordLabel:'Password (almeno 8 caratteri)',nameLabel:'Nome completo',
+    statusPending:'In revisione',statusApproved:'Approvato',statusRejected:'Rifiutato',statusPaid:'Pagato',typeDeposit:'Deposito',typeWithdrawal:'Prelievo',
+    msgLoginFirst:'Accedi prima di inviare una richiesta.',msgAuthFields:'Inserisci un’e-mail valida e una password di almeno 8 caratteri.',msgInvalidAmount:'Inserisci un importo valido maggiore di zero.',msgInvalidTx:'Inserisci un ID transazione valido.',msgInvalidAddress:'Il formato dell’indirizzo non corrisponde alla rete selezionata.',msgSentDeposit:'Richiesta di deposito inviata. Nessun saldo è stato accreditato.',msgSentWithdrawal:'Richiesta di prelievo inviata e fondi disponibili temporaneamente riservati.',msgCopied:'Indirizzo copiato. Controlla la rete prima del trasferimento.',msgCopyManual:'Copia automatica non riuscita. Tieni premuto l’indirizzo per copiarlo.',msgAdminOnly:'Questa pagina è riservata agli amministratori.',msgNeedLogin:'Accedi prima di aprire questa pagina.',msgSignupConfirm:'Account creato. Potrebbe essere necessario confermare l’e-mail prima di accedere.',msgLoginSuccess:'Accesso riuscito.',msgLogout:'Disconnessione effettuata.',msgNoSession:'Nessuna sessione di accesso attiva.',msgDbSetup:'Mancano alcune funzioni del database. Esegui supabase_functions.sql.',msgNetwork:'Impossibile connettersi al server. Controlla Internet e riprova.',msgSaved:'Richiesta aggiornata.',msgConfirmApprove:'Hai verificato la ricezione del deposito sulla rete corretta e vuoi approvarlo?',msgConfirmPaid:'Hai effettivamente inviato USDT all’indirizzo del cliente e vuoi segnare il prelievo come pagato?',msgConfirmReject:'Vuoi rifiutare questa richiesta?',msgNoData:'Nessun dato da mostrare.',msgAccountError:'Impossibile caricare i dati dell’account.',
+    networkTRC:'Rete TRON · TRC20',networkERC:'Rete Ethereum · ERC20',networkBEP:'BNB Smart Chain · BEP20',close:'Chiudi',loading:'Elaborazione…'
+  },
+  ru: {
+    navHome:'Главная',navPlans:'Уровни',navCalculator:'Калькулятор',navDashboard:'Мой аккаунт',navDeposit:'Пополнение',navWithdraw:'Вывод',navAdmin:'Админ',languageLabel:'Язык',login:'Войти',logout:'Выйти',createAccount:'Создать аккаунт',
+    heroEyebrow:'УЧЁТ АККАУНТА И ЦИФРОВЫХ АКТИВОВ',heroTitle:'Инвестируйте осознанно. Двигайтесь дальше.',heroText:'Отслеживайте аккаунт и заявки, изучайте понятные примеры расчётов перед финансовыми решениями.',explorePlans:'Уровни аккаунта',openCalculator:'Открыть калькулятор',noticeTitle:'Важное уведомление',noticeText:'Уровни и калькулятор носят исключительно иллюстративный характер. Это не инвестиционное предложение и не обещание прибыли. Перед переводом средств проверьте лицензии, оператора и условия.',overview:'ОБЗОР',accountLevels:'Уровни аккаунта',levelsSub:'Выберите уровень по диапазону суммы и используйте калькулятор для моделирования условного сценария.',viewAll:'Все уровни →',
+    featureOneTitle:'Понятный учёт',featureOneText:'Проверяйте статусы заявок на пополнение и вывод, а также историю аккаунта.',featureTwoTitle:'Понятные расчёты',featureTwoText:'Изменяйте сумму, условную ставку и срок, чтобы увидеть принцип расчёта.',featureThreeTitle:'Ручная проверка',featureThreeText:'Заявки проверяются администратором и не одобряются автоматически.',
+    plansEyebrow:'УРОВНИ АККАУНТА',plansTitle:'Выберите уровень',plansIntro:'Уровни ниже только классифицируют диапазоны сумм. Это не инвестиционные продукты и не гарантия доходности.',plansNoteTitle:'Как выбрать?',plansNoteText:'Сравните минимальную и максимальную сумму. Показанный срок является настройкой калькулятора, а не блокировкой средств или договорным обязательством.',levelLabel:'Диапазон суммы',minLabel:'Минимум',maxLabel:'Максимум',presetPeriod:'Период калькулятора',daysUnit:'дней',useLevel:'Выбрать уровень',unlimited:'Без ограничения',
+    calcEyebrow:'ИЛЛЮСТРАТИВНЫЙ ИНСТРУМЕНТ',calcTitle:'Калькулятор условного сценария',calcIntro:'Введите сумму, условную годовую ставку и срок. Отрицательная ставка позволяет смоделировать снижение стоимости.',calcPlanLabel:'Уровень аккаунта',calcAmountLabel:'Начальная сумма',calcRateLabel:'Условное годовое изменение',calcDaysLabel:'Срок',calcHint:'Это математическая симуляция, а не прогноз рынка или фактическая доходность. Ставку вводите вы сами; она не связана с уровнями.',resultsEyebrow:'РЕЗУЛЬТАТ МОДЕЛИРОВАНИЯ',resultsTitle:'Иллюстративные значения',dailyChange:'Примерное изменение за день',weeklyChange:'Примерное изменение за 7 дней',periodChange:'Изменение за весь период',endingValue:'Условная итоговая стоимость',calcFormula:'Метод: условный сложный рост по введённой годовой ставке. Не учитываются комиссии, налоги, реальные сделки и рыночная волатильность. Результат может быть отрицательным.',customLevel:'Своя сумма',
+    accountEyebrow:'ЛИЧНЫЙ КАБИНЕТ',dashboardTitle:'Панель аккаунта',loginRequired:'Войдите, чтобы увидеть данные аккаунта.',availableBalance:'Доступный баланс',balanceCaption:'Баланс за вычетом зарезервированных заявок на вывод',depositRequests:'Заявки на пополнение',withdrawRequests:'Заявки на вывод',requestsCaption:'Все статусы',accountActivity:'АКТИВНОСТЬ АККАУНТА',recentRequests:'Последние заявки',dateCol:'Дата',typeCol:'Тип',amountCol:'Сумма',statusCol:'Статус',emptyRequests:'Заявок пока нет.',
+    depositEyebrow:'ПОПОЛНЕНИЕ СРЕДСТВ',depositTitle:'Заявка на пополнение USDT',depositIntro:'Внимательно выберите сеть. Сеть перевода должна точно совпадать с выбранной здесь сетью.',networkLabel:'Сеть перевода',depositAddress:'Адрес получателя',copyAddress:'Скопировать адрес',amountLabel:'Сумма',txHashLabel:'ID транзакции (TxID / Hash)',depositWarningTitle:'Перед переводом',depositWarningText:'Самостоятельно проверьте адрес и сеть. Отправка заявки или ввод ID не подтверждает получение средств. Баланс будет пополнен только после независимой проверки транзакции и одобрения администратором.',sendDeposit:'Отправить заявку',
+    withdrawEyebrow:'ВЫВОД СРЕДСТВ',withdrawTitle:'Заявка на вывод USDT',withdrawIntro:'Введите сумму и адрес кошелька, затем выберите соответствующую сеть получения.',withdrawWalletLabel:'Адрес кошелька получателя',withdrawWarningTitle:'Проверка вывода',withdrawWarningText:'Сумма резервируется после отправки заявки, если доступного баланса достаточно. Администратор выполняет перевод вручную. Заявка считается оплаченной только при статусе «Оплачено».',sendWithdrawal:'Отправить заявку на вывод',
+    adminEyebrow:'УПРАВЛЕНИЕ ПЛАТФОРМОЙ',adminTitle:'Панель администратора',adminIntro:'Проверяйте заявки вручную. Одобрение пополнения зачисляет средства в учёт один раз. Отметка вывода как оплаченного списывает сумму.',pendingDeposits:'Ожидают пополнения',pendingWithdrawals:'Ожидают вывода',totalRequests:'Всего заявок',adminReview:'РУЧНАЯ ПРОВЕРКА',depositRequestsTitle:'Заявки на пополнение',withdrawRequestsTitle:'Заявки на вывод',refresh:'Обновить',userCol:'ID пользователя',networkCol:'Сеть',walletCol:'Адрес получателя',actionCol:'Действие',approve:'Одобрить',reject:'Отклонить',markPaid:'Отметить оплаченным',
+    footerText:'VESTORA — инструмент отслеживания заявок. Доходность не гарантируется. Проверьте юридические и требования безопасности перед переводом реальных средств.',authIntro:'Используйте электронную почту и пароль для входа.',emailLabel:'Электронная почта',passwordLabel:'Пароль (не менее 8 символов)',nameLabel:'Полное имя',
+    statusPending:'На проверке',statusApproved:'Одобрено',statusRejected:'Отклонено',statusPaid:'Оплачено',typeDeposit:'Пополнение',typeWithdrawal:'Вывод',
+    msgLoginFirst:'Сначала войдите, чтобы отправить заявку.',msgAuthFields:'Введите корректный адрес электронной почты и пароль не короче 8 символов.',msgInvalidAmount:'Введите корректную сумму больше нуля.',msgInvalidTx:'Введите корректный ID транзакции.',msgInvalidAddress:'Формат адреса не соответствует выбранной сети.',msgSentDeposit:'Заявка на пополнение отправлена. Баланс ещё не зачислен.',msgSentWithdrawal:'Заявка на вывод отправлена, доступные средства временно зарезервированы.',msgCopied:'Адрес скопирован. Проверьте сеть перед переводом.',msgCopyManual:'Не удалось скопировать автоматически. Нажмите и удерживайте адрес.',msgAdminOnly:'Эта страница доступна только администраторам.',msgNeedLogin:'Войдите, чтобы открыть эту страницу.',msgSignupConfirm:'Аккаунт создан. Перед входом может потребоваться подтверждение электронной почты.',msgLoginSuccess:'Вы вошли в систему.',msgLogout:'Вы вышли из системы.',msgNoSession:'Нет активной сессии входа.',msgDbSetup:'Не установлены некоторые функции базы данных. Выполните supabase_functions.sql.',msgNetwork:'Не удалось подключиться к серверу. Проверьте интернет и попробуйте снова.',msgSaved:'Заявка обновлена.',msgConfirmApprove:'Вы проверили получение пополнения в правильной сети и хотите одобрить его?',msgConfirmPaid:'Вы действительно отправили USDT на адрес клиента и хотите отметить вывод как оплаченный?',msgConfirmReject:'Отклонить эту заявку?',msgNoData:'Нет данных для отображения.',msgAccountError:'Не удалось загрузить данные аккаунта.',
+    networkTRC:'Сеть TRON · TRC20',networkERC:'Сеть Ethereum · ERC20',networkBEP:'BNB Smart Chain · BEP20',close:'Закрыть',loading:'Обработка…'
+  }
+};
+
+const $ = id => document.getElementById(id);
+const getLang = () => localStorage.getItem('vestora-language') || 'ar';
+let lang = I18N[getLang()] ? getLang() : 'ar';
+let sb = null;
+let currentUser = null;
+Object.assign(I18N.ar, {inTrading:'قيد التشغيل',inTradingCap:'مبلغ محجوز للتداول',allocTitle:'تشغيل الأموال',allocNote:'اختر المبلغ الذي تريد تشغيله وأوقفه متى شئت. السحب يكون من الرصيد غير المشغّل. التشغيل لا يضمن ربحًا وقد تحدث خسائر.',allocStart:'ابدأ التشغيل',allocStop:'إيقاف التشغيل',allocNone:'لا توجد مبالغ قيد التشغيل.',allocConfirm:'إيقاف هذا التشغيل وإعادة المبلغ إلى رصيدك المتاح؟',allocStarted:'بدأ التشغيل.',allocStopped:'تم إيقاف التشغيل.',heroText:'تابع حسابك وطلباتك ونتائج حسابك اليومية الموثّقة، سواء كانت ربحًا أو خسارة.',noticeTitle:'تنبيه مخاطر',noticeText:'التداول ينطوي على مخاطر وقد تخسر جزءًا من رأس المال أو كله. النتائج السابقة لا تضمن نتائج مستقبلية، ولا توجد نسب ربح ثابتة أو مضمونة. تحقق من الترخيص قبل أي إيداع.',resAccTitle:'نتائج الحساب',resAccNote:'كل نتيجة (ربح أو خسارة) موثّقة برقم كشف الحساب.',evidenceLabel:'الإثبات (رقم كشف الحساب / رابط)',recResTitle:'تسجيل نتيجة يومية',recResNote:'نتيجة واحدة لكل مستخدم يوميًا، ويلزم إثبات. الخسارة بقيمة سالبة.',resPnl:'النتيجة (ربح +، خسارة −)',recResBtn:'تسجيل النتيجة',auditTitle:'سجل التدقيق',msgResNeed:'أدخل المستخدم والتاريخ والنتيجة والإثبات.',msgBadCreds:'البريد أو كلمة المرور غير صحيحة.',msgNotConfirmed:'أكّد بريدك الإلكتروني أولًا ثم سجّل الدخول.',msgExists:'هذا البريد مسجّل مسبقًا. جرّب تسجيل الدخول.',msgRate:'محاولات كثيرة. انتظر قليلًا ثم أعد المحاولة.'});
+Object.assign(I18N.en, {inTrading:'In trading',inTradingCap:'Amount allocated to trading',allocTitle:'Run your funds',allocNote:'Choose the amount to run and stop it any time. Withdrawals come from funds not in trading. Trading does not guarantee profit and losses can occur.',allocStart:'Start trading',allocStop:'Stop trading',allocNone:'No funds in trading.',allocConfirm:'Stop this allocation and return the amount to your available balance?',allocStarted:'Trading started.',allocStopped:'Trading stopped.',heroText:'Track your account, your requests and your documented daily account results, whether profit or loss.',noticeTitle:'Risk notice',noticeText:'Trading involves risk and you may lose some or all of your capital. Past results do not guarantee future results, and there are no fixed or guaranteed profit rates. Verify licensing before any deposit.',resAccTitle:'Account results',resAccNote:'Every result (profit or loss) is backed by a statement reference.',evidenceLabel:'Evidence (statement ID / link)',recResTitle:'Record a daily result',recResNote:'One result per user per day, evidence required. Enter a loss as a negative number.',resPnl:'Result (profit +, loss −)',recResBtn:'Record result',auditTitle:'Audit log',msgResNeed:'Enter user, date, result and evidence.',msgBadCreds:'Incorrect email or password.',msgNotConfirmed:'Confirm your email first, then log in.',msgExists:'This email is already registered. Try logging in.',msgRate:'Too many attempts. Wait a moment and try again.'});
+let isAdmin = false;
+let signupMode = false;
+let busy = false;
+
+function t(key) { return I18N[lang]?.[key] ?? I18N.en[key] ?? key; }
+function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+function formatNumber(value, digits = 2) {
+  const n = Number(value);
+  return new Intl.NumberFormat(lang === 'ar' ? 'en-US' : lang, {minimumFractionDigits: digits, maximumFractionDigits: digits}).format(Number.isFinite(n) ? n : 0);
+}
+function money(value) { return `${formatNumber(value)} USDT`; }
+function toast(message) {
+  const el = $('toast');
+  el.textContent = message;
+  el.classList.remove('hidden');
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => el.classList.add('hidden'), 3600);
+}
+function translateStatus(status) {
+  return ({pending:t('statusPending'), approved:t('statusApproved'), rejected:t('statusRejected'), paid:t('statusPaid')})[status] || status;
+}
+function translateType(type) { return type === 'deposit' ? t('typeDeposit') : t('typeWithdrawal'); }
+function dateText(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '—';
+  const locale = ({ar:'ar',en:'en-GB',fr:'fr-FR',es:'es-ES',it:'it-IT',ru:'ru-RU'})[lang] || 'en-GB';
+  return new Intl.DateTimeFormat(locale, {dateStyle:'medium', timeStyle:'short'}).format(date);
+}
+function applyLanguage(next) {
+  lang = I18N[next] ? next : 'ar';
+  localStorage.setItem('vestora-language', lang);
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  $('language').value = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const value = t(el.dataset.i18n);
+    if (value !== undefined) el.textContent = value;
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+  if (currentUser) loadDashboard();
+  if (isAdmin && !$('view-admin').classList.contains('hidden')) loadAdmin();
+  updateAuthUI();
+}
+
+function setView(name) {
+  const view = $(`view-${name}`);
+  if (!view) return;
+  if ((name === 'dashboard' || name === 'deposit' || name === 'withdraw') && !currentUser) {
+    toast(t('msgNeedLogin'));
+    openAuth();
+    return;
+  }
+  if (name === 'admin' && !isAdmin) {
+    toast(t('msgAdminOnly'));
+    return;
+  }
+  document.querySelectorAll('.view').forEach(el => el.classList.add('hidden'));
+  view.classList.remove('hidden');
+  document.querySelectorAll('[data-view]').forEach(el => el.classList.toggle('active', el.dataset.view === name));
+  $('mobile-nav').classList.remove('open');
+  $('menu-toggle').setAttribute('aria-expanded', 'false');
+  window.scrollTo({top:0, behavior:'smooth'});
+  if (name === 'dashboard') loadDashboard();
+  if (name === 'admin') loadAdmin();
+}
+
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-view]');
+  if (button) {
+    event.preventDefault();
+    setView(button.dataset.view);
+  }
+});
+
+function updateAuthUI() {
+  const loggedIn = Boolean(currentUser);
+  $('auth-open').textContent = loggedIn ? (currentUser.email || t('navDashboard')) : t('login');
+  $('auth-logout').classList.toggle('hidden', !loggedIn);
+  $('auth-form').classList.toggle('hidden', loggedIn);
+  $('auth-note').classList.toggle('hidden', loggedIn);
+  $('admin-nav').classList.toggle('hidden', !isAdmin);
+  $('admin-nav-mobile').classList.toggle('hidden', !isAdmin);
+  if (loggedIn) $('auth-heading').textContent = currentUser.email || t('navDashboard');
+  else $('auth-heading').textContent = signupMode ? t('createAccount') : t('login');
+}
+function setAuthMode() {
+  $('auth-heading').textContent = signupMode ? t('createAccount') : t('login');
+  $('auth-submit').textContent = signupMode ? t('createAccount') : t('login');
+  $('auth-toggle').textContent = signupMode ? t('login') : t('createAccount');
+  $('auth-name-wrap').classList.toggle('hidden', !signupMode);
+  $('auth-password').autocomplete = signupMode ? 'new-password' : 'current-password';
+  $('auth-note').textContent = t('authIntro');
+}
+function openAuth() {
+  $('auth-email').value = currentUser?.email || '';
+  $('auth-password').value = '';
+  $('auth-name').value = '';
+  signupMode = false;
+  setAuthMode();
+  updateAuthUI();
+  if (!$('auth-dialog').open) $('auth-dialog').showModal();
+}
+$('auth-open').addEventListener('click', openAuth);
+$('auth-toggle').addEventListener('click', () => { signupMode = !signupMode; setAuthMode(); });
+$('auth-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (busy) return;
+  const email = $('auth-email').value.trim();
+  const password = $('auth-password').value;
+  const fullName = $('auth-name').value.trim();
+  if (!email || password.length < 8) return toast(t('msgAuthFields'));
+  setBusy($('auth-submit'), true);
+  try {
+    let result;
+    if (signupMode) {
+      result = await sb.auth.signUp({email, password, options:{data:{full_name:fullName,referral_code:getRef()}}});
+      if (result.error) throw result.error;
+      if (result.data.session) {
+        $('auth-dialog').close();
+        await refreshSession();
+        toast(t('msgLoginSuccess'));
+        setView('dashboard');
+      } else {
+        toast(t('msgSignupConfirm'));
+      }
+    } else {
+      result = await sb.auth.signInWithPassword({email, password});
+      if (result.error) throw result.error;
+      $('auth-dialog').close();
+      await refreshSession();
+      toast(t('msgLoginSuccess'));
+      setView('dashboard');
+    }
+  } catch (error) { toast(friendlyError(error)); }
+  finally { setBusy($('auth-submit'), false); }
+});
+$('auth-logout').addEventListener('click', async () => {
+  try {
+    const {error} = await sb.auth.signOut();
+    if (error) throw error;
+    $('auth-dialog').close();
+    currentUser = null; isAdmin = false;
+    updateAuthUI();
+    toast(t('msgLogout'));
+    setView('home');
+  } catch (error) { toast(friendlyError(error)); }
+});
+
+function setBusy(button, state) {
+  busy = state;
+  if (!button) return;
+  button.disabled = state;
+  button.classList.toggle('is-loading', state);
+}
+function getRef() { try { return new URLSearchParams(location.search).get('ref') || sessionStorage.getItem('vestora_ref') || null; } catch { return null; } }
+try { const r = new URLSearchParams(location.search).get('ref'); if (r) sessionStorage.setItem('vestora_ref', r); } catch {}
+function friendlyError(error) {
+  const message = String(error?.message || '');
+  if (/invalid login credentials/i.test(message)) return t('msgBadCreds');
+  if (/email not confirmed/i.test(message)) return t('msgNotConfirmed');
+  if (/already registered|already been registered/i.test(message)) return t('msgExists');
+  if (/rate limit|too many/i.test(message)) return t('msgRate');
+  if (/function .* does not exist|could not find the function|schema cache/i.test(message)) return `${t('msgDbSetup')} (${message})`;
+  if (/fetch|network|failed to/i.test(message)) return t('msgNetwork');
+  return message || t('msgNetwork');
+}
+
+async function refreshSession() {
+  try {
+    const {data, error} = await sb.auth.getSession();
+    if (error) throw error;
+    currentUser = data.session?.user || null;
+    isAdmin = false;
+    if (currentUser) {
+      const {data: adminRow, error: adminError} = await sb.from('admin_users').select('user_id').eq('user_id', currentUser.id).maybeSingle();
+      if (adminError) console.warn('Admin check:', adminError.message);
+      isAdmin = Boolean(adminRow && !adminError);
+    }
+    updateAuthUI();
+    if (currentUser) await loadDashboard();
+  } catch (error) {
+    console.error('Session refresh failed:', error);
+    updateAuthUI();
+  }
+}
+sbAuthInit();
+function sbAuthInit() {
+  if (!window.supabase?.createClient) {
+    toast(t('msgNetwork'));
+    return;
+  }
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    auth: {persistSession:true, autoRefreshToken:true, detectSessionInUrl:true}
+  });
+  sb.auth.onAuthStateChange((event, session) => {
+    if (event === 'INITIAL_SESSION') return;
+    // Defer network calls so they do not run inside the auth state callback lock.
+    queueMicrotask(() => refreshSession());
+  });
+  refreshSession();
+}
+
+function requireLogin() {
+  if (currentUser) return true;
+  toast(t('msgLoginFirst'));
+  openAuth();
+  return false;
+}
+function validWallet(address, network) {
+  const value = address.trim();
+  if (network === 'TRC20') return /^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(value);
+  return /^0x[a-fA-F0-9]{40}$/.test(value);
+}
+function showNetworkHint() {
+  const key = ({TRC20:'networkTRC',ERC20:'networkERC',BEP20:'networkBEP'})[$('deposit-network').value];
+  $('network-hint').textContent = t(key);
+  $('deposit-address').textContent = WALLETS[$('deposit-network').value];
+}
+$('deposit-network').addEventListener('change', showNetworkHint);
+$('copy-address').addEventListener('click', async () => {
+  const address = WALLETS[$('deposit-network').value];
+  try {
+    if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(address);
+    else throw new Error('Clipboard unavailable');
+    toast(t('msgCopied'));
+  } catch { toast(t('msgCopyManual')); }
+});
+$('deposit-submit').addEventListener('click', async () => {
+  if (!requireLogin() || busy) return;
+  const amount = Number($('deposit-amount').value);
+  const network = $('deposit-network').value;
+  const txHash = $('deposit-tx').value.trim();
+  if (!(amount > 0) || !Number.isFinite(amount)) return toast(t('msgInvalidAmount'));
+  if (txHash.length < 20 || txHash.length > 200) return toast(t('msgInvalidTx'));
+  setBusy($('deposit-submit'), true);
+  try {
+    const {error} = await sb.from('deposits').insert({user_id:currentUser.id, amount, network, tx_hash:txHash, status:'pending'});
+    if (error) throw error;
+    $('deposit-amount').value = '';
+    $('deposit-tx').value = '';
+    toast(t('msgSentDeposit'));
+    await loadDashboard();
+    setView('dashboard');
+  } catch (error) { toast(friendlyError(error)); }
+  finally { setBusy($('deposit-submit'), false); }
+});
+$('withdraw-submit').addEventListener('click', async () => {
+  if (!requireLogin() || busy) return;
+  const amount = Number($('withdraw-amount').value);
+  const network = $('withdraw-network').value;
+  const wallet = $('withdraw-address').value.trim();
+  if (!(amount > 0) || !Number.isFinite(amount)) return toast(t('msgInvalidAmount'));
+  if (!validWallet(wallet, network)) return toast(t('msgInvalidAddress'));
+  setBusy($('withdraw-submit'), true);
+  try {
+    const {error} = await sb.rpc('submit_withdrawal', {p_amount:amount,p_network:network,p_wallet_address:wallet});
+    if (error) throw error;
+    $('withdraw-amount').value = '';
+    $('withdraw-address').value = '';
+    toast(t('msgSentWithdrawal'));
+    await loadDashboard();
+    setView('dashboard');
+  } catch (error) { toast(friendlyError(error)); }
+  finally { setBusy($('withdraw-submit'), false); }
+});
+
+$('copy-referral').addEventListener('click', async () => {
+  const value = $('referral-link').value;
+  if (!value || value === 'Referral code not available') return toast(t('msgAccountError'));
+  try { await navigator.clipboard.writeText(value); toast(t('msgCopied')); }
+  catch { $('referral-link').select(); toast(t('msgCopyManual')); }
+});
+
+async function loadDashboard() {
+  if (!currentUser) {
+    $('account-label').textContent = t('loginRequired');
+    $('stat-balance').textContent = money(0);
+    $('stat-trading').textContent = money(0);
+    $('alloc-list').innerHTML = '';
+    $('stat-deposits').textContent = '0';
+    $('stat-withdrawals').textContent = '0';
+    $('activity-body').innerHTML = `<tr><td colspan="4">${escapeHtml(t('loginRequired'))}</td></tr>`;
+    return;
+  }
+  $('account-label').textContent = currentUser.email || currentUser.id;
+  try {
+    const [deposits, withdrawals, ledger, profile, commissions] = await Promise.all([
+      sb.from('deposits').select('id,amount,status,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}),
+      sb.from('withdrawals').select('id,amount,status,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}),
+      sb.from('transactions').select('amount,transaction_type,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}),
+      sb.from('profiles').select('referral_code').eq('user_id',currentUser.id).maybeSingle(),
+      sb.from('referral_commissions').select('commission_amount').eq('beneficiary_user_id',currentUser.id)
+    ]);
+    loadResults();
+    const problem = deposits.error || withdrawals.error || ledger.error || profile.error || commissions.error;
+    if (problem) throw problem;
+    const ledgerBalance = (ledger.data || []).reduce((sum,row) => sum + Number(row.amount), 0);
+    const reserved = (withdrawals.data || []).filter(row => row.status === 'pending').reduce((sum,row) => sum + Number(row.amount), 0);
+    lastAvail = ledgerBalance - reserved;
+    $('stat-balance').textContent = money(lastAvail);
+    loadAllocations();
+    const referralCode = profile.data?.referral_code || '';
+    $('referral-link').value = referralCode ? `${window.location.origin}${window.location.pathname}?ref=${encodeURIComponent(referralCode)}` : 'Referral code not available';
+    const referralTotal = (commissions.data || []).reduce((sum,row) => sum + Number(row.commission_amount || 0), 0);
+    $('referral-earnings').textContent = money(referralTotal);
+    $('stat-deposits').textContent = String((deposits.data || []).length);
+    $('stat-withdrawals').textContent = String((withdrawals.data || []).length);
+    const rows = [
+      ...(deposits.data || []).map(row => ({...row, type:'deposit'})),
+      ...(withdrawals.data || []).map(row => ({...row, type:'withdrawal'}))
+    ].sort((a,b) => new Date(b.created_at) - new Date(a.created_at));
+    $('activity-body').innerHTML = rows.length ? rows.map(row => `<tr><td>${escapeHtml(dateText(row.created_at))}</td><td>${escapeHtml(translateType(row.type))}</td><td>${escapeHtml(money(row.amount))}</td><td><span class="status status-${escapeHtml(row.status)}">${escapeHtml(translateStatus(row.status))}</span></td></tr>`).join('') : `<tr><td colspan="4">${escapeHtml(t('emptyRequests'))}</td></tr>`;
+  } catch (error) {
+    console.error('Dashboard load failed:', error);
+    toast(friendlyError(error) || t('msgAccountError'));
+  }
+}
+
+let lastAvail = 0;
+async function loadAllocations() {
+  try {
+    const {data, error} = await sb.from('trading_allocations').select('id,amount,started_at').eq('status','active').eq('user_id',currentUser.id).order('started_at',{ascending:false});
+    if (error) throw error;
+    const list = data || [];
+    const total = list.reduce((s, r) => s + Number(r.amount), 0);
+    $('stat-trading').textContent = money(total);
+    $('stat-balance').textContent = money(lastAvail - total);
+    $('alloc-list').innerHTML = list.length ? list.map(r => `<div class="activity-item"><div><strong>${escapeHtml(money(r.amount))}</strong><small>${escapeHtml(dateText(r.started_at))}</small></div><button class="btn btn-ghost" type="button" data-stop="${escapeHtml(r.id)}">${escapeHtml(t('allocStop'))}</button></div>`).join('') : `<p>${escapeHtml(t('allocNone'))}</p>`;
+  } catch (e) { console.warn('Allocations load:', e.message); }
+}
+$('alloc-list').addEventListener('click', async (ev) => {
+  const id = ev.target?.dataset?.stop;
+  if (!id || busy || !confirm(t('allocConfirm'))) return;
+  try {
+    const {error} = await sb.rpc('stop_trading', {p_allocation_id:id});
+    if (error) throw error;
+    toast(t('allocStopped')); await loadDashboard();
+  } catch (error) { toast(friendlyError(error)); }
+});
+$('alloc-start').addEventListener('click', async () => {
+  if (!currentUser) return toast(t('msgLoginFirst'));
+  const amount = Number($('alloc-amount').value);
+  if (!(amount > 0)) return toast(t('msgInvalidAmount'));
+  setBusy($('alloc-start'), true);
+  try {
+    const {error} = await sb.rpc('start_trading', {p_amount:amount});
+    if (error) throw error;
+    $('alloc-amount').value = ''; toast(t('allocStarted')); await loadDashboard();
+  } catch (error) { toast(friendlyError(error)); }
+  finally { setBusy($('alloc-start'), false); }
+});
+async function loadResults() {
+  try {
+    const {data, error} = await sb.from('account_results').select('result_date,pnl_amount,evidence').eq('user_id',currentUser.id).order('result_date',{ascending:false});
+    if (error) throw error;
+    $('results-body').innerHTML = (data||[]).length ? data.map(r => `<tr><td>${escapeHtml(r.result_date)}</td><td class="${Number(r.pnl_amount)<0?'negative':'positive'}">${escapeHtml(money(r.pnl_amount))}</td><td dir="ltr">${escapeHtml(r.evidence)}</td></tr>`).join('') : `<tr><td colspan="3">${escapeHtml(t('msgNoData'))}</td></tr>`;
+  } catch (e) { console.warn('Results load:', e.message); }
+}
+function emptyRow(colspan, message = t('msgNoData')) {
+  return `<tr><td colspan="${colspan}" class="empty-cell">${escapeHtml(message)}</td></tr>`;
+}
+async function loadAdmin() {
+  if (!isAdmin || !currentUser) return;
+  try {
+    const [deposits, withdrawals] = await Promise.all([
+      sb.from('deposits').select('*').order('created_at',{ascending:false}),
+      sb.from('withdrawals').select('*').order('created_at',{ascending:false})
+    ]);
+    const problem = deposits.error || withdrawals.error;
+    if (problem) throw problem;
+    const dRows = deposits.data || [];
+    const wRows = withdrawals.data || [];
+    $('admin-pending-deposits').textContent = String(dRows.filter(row => row.status === 'pending').length);
+    $('admin-pending-withdrawals').textContent = String(wRows.filter(row => row.status === 'pending').length);
+    $('admin-total-requests').textContent = String(dRows.length + wRows.length);
+    $('admin-deposits').innerHTML = dRows.length ? dRows.map(row => `<tr>
+      <td dir="ltr">${escapeHtml(row.user_id.slice(0,8))}…</td><td>${escapeHtml(dateText(row.created_at))}</td><td>${escapeHtml(money(row.amount))}</td><td>${escapeHtml(row.network)}</td><td class="hash-cell" dir="ltr">${escapeHtml(row.tx_hash)}</td><td><span class="status status-${escapeHtml(row.status)}">${escapeHtml(translateStatus(row.status))}</span></td>
+      <td>${row.status === 'pending' ? `<div class="action-group"><button class="btn btn-gold btn-small" data-review-deposit="${escapeHtml(row.id)}" data-approve="true">${escapeHtml(t('approve'))}</button><button class="btn btn-danger btn-small" data-review-deposit="${escapeHtml(row.id)}" data-approve="false">${escapeHtml(t('reject'))}</button></div>` : '—'}</td>
+    </tr>`).join('') : emptyRow(7);
+    $('admin-withdrawals').innerHTML = wRows.length ? wRows.map(row => `<tr>
+      <td dir="ltr">${escapeHtml(row.user_id.slice(0,8))}…</td><td>${escapeHtml(dateText(row.created_at))}</td><td>${escapeHtml(money(row.amount))}</td><td>${escapeHtml(row.network)}</td><td class="hash-cell" dir="ltr">${escapeHtml(row.wallet_address)}</td><td><span class="status status-${escapeHtml(row.status)}">${escapeHtml(translateStatus(row.status))}</span></td>
+      <td>${row.status === 'pending' ? `<div class="action-group"><button class="btn btn-gold btn-small" data-review-withdraw="${escapeHtml(row.id)}" data-action="paid">${escapeHtml(t('markPaid'))}</button><button class="btn btn-danger btn-small" data-review-withdraw="${escapeHtml(row.id)}" data-action="rejected">${escapeHtml(t('reject'))}</button></div>` : '—'}</td>
+    </tr>`).join('') : emptyRow(7);
+  } catch (error) {
+    console.error('Admin load failed:', error);
+    toast(friendlyError(error));
+  }
+}
+
+document.addEventListener('click', async event => {
+  const depositButton = event.target.closest('[data-review-deposit]');
+  const withdrawButton = event.target.closest('[data-review-withdraw]');
+  if (!depositButton && !withdrawButton) return;
+  if (!isAdmin || busy) return toast(t('msgAdminOnly'));
+  if (depositButton) {
+    const approve = depositButton.dataset.approve === 'true';
+    const confirmText = approve ? t('msgConfirmApprove') : t('msgConfirmReject');
+    if (!window.confirm(confirmText)) return;
+    setBusy(depositButton, true);
+    try {
+      const {error} = await sb.rpc('admin_review_deposit', {p_deposit_id:depositButton.dataset.reviewDeposit,p_approve:approve});
+      if (error) throw error;
+      toast(t('msgSaved'));
+      await loadAdmin();
+    } catch (error) { toast(friendlyError(error)); }
+    finally { setBusy(depositButton, false); }
+  } else {
+    const action = withdrawButton.dataset.action;
+    const confirmText = action === 'paid' ? t('msgConfirmPaid') : t('msgConfirmReject');
+    if (!window.confirm(confirmText)) return;
+    setBusy(withdrawButton, true);
+    try {
+      const {error} = await sb.rpc('admin_review_withdrawal', {p_withdrawal_id:withdrawButton.dataset.reviewWithdraw,p_action:action});
+      if (error) throw error;
+      toast(t('msgSaved'));
+      await loadAdmin();
+    } catch (error) { toast(friendlyError(error)); }
+    finally { setBusy(withdrawButton, false); }
+  }
+});
+
+const _loadAdminBase = loadAdmin;
+loadAdmin = async function() {
+  await _loadAdminBase();
+  try {
+    const {data, error} = await sb.from('admin_audit_log').select('created_at,admin_id,action,target_user_id,details').order('created_at',{ascending:false}).limit(50);
+    if (error) throw error;
+    $('audit-body').innerHTML = (data||[]).length ? data.map(r => `<tr><td>${escapeHtml(dateText(r.created_at))}</td><td dir="ltr">${escapeHtml(String(r.target_user_id||'').slice(0,8))}</td><td>${escapeHtml(r.action)}</td><td dir="ltr">${escapeHtml(JSON.stringify(r.details||{}))}</td></tr>`).join('') : emptyRow(4);
+  } catch (e) { console.warn('Audit load:', e.message); }
+};
+$('res-submit').addEventListener('click', async () => {
+  if (!isAdmin || busy) return toast(t('msgAdminOnly'));
+  const user = $('res-user').value.trim(), date = $('res-date').value, pnl = Number($('res-pnl').value), ev = $('res-evidence').value.trim();
+  if (!user || !date || !pnl || !ev) return toast(t('msgResNeed'));
+  setBusy($('res-submit'), true);
+  try {
+    const {error} = await sb.rpc('admin_record_result', {p_user_id:user,p_date:date,p_pnl:pnl,p_evidence:ev});
+    if (error) throw error;
+    ['res-user','res-pnl','res-evidence'].forEach(id => $(id).value = '');
+    toast(t('msgSaved')); await loadAdmin();
+  } catch (error) { toast(friendlyError(error)); }
+  finally { setBusy($('res-submit'), false); }
+});
+$('refresh-admin').addEventListener('click', loadAdmin);
+$('language').addEventListener('change', event => applyLanguage(event.target.value));
+$('menu-toggle').addEventListener('click', () => {
+  const open = $('mobile-nav').classList.toggle('open');
+  $('menu-toggle').setAttribute('aria-expanded', String(open));
+});
+
+// Initial UI and service setup.
+showNetworkHint();
+applyLanguage(lang);
+showNetworkHint();
+
+</script>
+</body>
+</html>
