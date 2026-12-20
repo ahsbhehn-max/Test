@@ -21,10 +21,10 @@ import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
+import java.util.Locale
 
 class MainActivity : ComponentActivity() {
     private lateinit var root: FrameLayout
@@ -32,6 +32,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var splashView: View
     private lateinit var offlineView: View
     private var loadFailed = false
+    private val supportedLanguages = setOf("ar", "en", "fr", "es", "it", "ru")
 
     private val navy = Color.rgb(13, 24, 34)
     private val mint = Color.rgb(47, 227, 184)
@@ -73,9 +74,20 @@ class MainActivity : ComponentActivity() {
                 override fun onPageFinished(view: WebView?, url: String?) {
                     super.onPageFinished(view, url)
                     if (loadFailed) return
-                    if (splashView.parent != null) root.removeView(splashView)
                     if (offlineView.parent != null) root.removeView(offlineView)
-                    webView.visibility = View.VISIBLE
+                    if (splashView.parent != null) {
+                        webView.alpha = 0f
+                        webView.scaleX = 0.985f
+                        webView.scaleY = 0.985f
+                        webView.visibility = View.VISIBLE
+                        webView.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(480).start()
+                        splashView.animate().alpha(0f).scaleX(1.035f).scaleY(1.035f)
+                            .setDuration(360)
+                            .withEndAction { if (splashView.parent != null) root.removeView(splashView) }
+                            .start()
+                    } else {
+                        webView.visibility = View.VISIBLE
+                    }
                 }
 
                 override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: WebResourceError?) {
@@ -157,7 +169,7 @@ class MainActivity : ComponentActivity() {
         ).apply { topMargin = dp(20) })
 
         val tagline = TextView(this).apply {
-            text = "منصتك لإدارة حسابك بكل سهولة"
+            text = localized("tagline")
             setTextColor(Color.rgb(190, 205, 211))
             textSize = 14f
             gravity = Gravity.CENTER
@@ -165,13 +177,6 @@ class MainActivity : ComponentActivity() {
         container.addView(tagline, LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
         ).apply { topMargin = dp(8) })
-
-        val progress = ProgressBar(this).apply {
-            indeterminateTintList = android.content.res.ColorStateList.valueOf(mint)
-        }
-        container.addView(progress, LinearLayout.LayoutParams(dp(34), dp(34)).apply {
-            topMargin = dp(34)
-        })
 
         val footer = TextView(this).apply {
             text = "الإصدار 3.5.1"
@@ -206,7 +211,7 @@ class MainActivity : ComponentActivity() {
         ))
 
         val title = TextView(this).apply {
-            text = "لا يوجد اتصال بالإنترنت"
+            text = localized("offline_title")
             setTextColor(Color.WHITE)
             textSize = 23f
             typeface = Typeface.create("sans-serif", Typeface.BOLD)
@@ -217,7 +222,7 @@ class MainActivity : ComponentActivity() {
         ).apply { topMargin = dp(18) })
 
         val detail = TextView(this).apply {
-            text = "يبدو أن الاتصال انقطع. تحقق من شبكة Wi-Fi أو بيانات الهاتف، ثم حاول الاتصال من جديد."
+            text = localized("offline_detail")
             setTextColor(Color.rgb(190, 205, 211))
             textSize = 15f
             gravity = Gravity.CENTER
@@ -228,7 +233,7 @@ class MainActivity : ComponentActivity() {
         ).apply { topMargin = dp(12) })
 
         val retry = Button(this).apply {
-            text = "إعادة المحاولة"
+            text = localized("retry")
             isAllCaps = false
             textSize = 15f
             setTextColor(navy)
@@ -244,7 +249,7 @@ class MainActivity : ComponentActivity() {
         })
 
         val brand = TextView(this).apply {
-            text = "VESTORA  •  3.5.1"
+            text = "VESTORA"
             setTextColor(Color.rgb(130, 151, 160))
             textSize = 12f
             gravity = Gravity.CENTER
@@ -254,6 +259,23 @@ class MainActivity : ComponentActivity() {
         ).apply { topMargin = dp(42) })
 
         return container
+    }
+
+
+    private fun deviceLanguage(): String {
+        val language = Locale.getDefault().language.lowercase(Locale.ROOT)
+        return if (language in supportedLanguages) language else "en"
+    }
+
+    private fun localized(key: String): String {
+        val language = deviceLanguage()
+        val strings = mapOf(
+            "tagline" to mapOf("ar" to "منصتك لإدارة حسابك بكل سهولة", "en" to "Your platform to manage your account with ease", "fr" to "Votre plateforme pour gérer votre compte facilement", "es" to "Tu plataforma para gestionar tu cuenta fácilmente", "it" to "La tua piattaforma per gestire il conto con facilità", "ru" to "Платформа для удобного управления вашим аккаунтом"),
+            "offline_title" to mapOf("ar" to "لا يوجد اتصال بالإنترنت", "en" to "No internet connection", "fr" to "Aucune connexion Internet", "es" to "Sin conexión a Internet", "it" to "Nessuna connessione Internet", "ru" to "Нет подключения к интернету"),
+            "offline_detail" to mapOf("ar" to "يبدو أن الاتصال انقطع. تحقق من شبكة Wi-Fi أو بيانات الهاتف، ثم حاول الاتصال من جديد.", "en" to "Your connection seems to be unavailable. Check your Wi-Fi or mobile data, then try again.", "fr" to "La connexion semble indisponible. Vérifiez le Wi-Fi ou les données mobiles, puis réessayez.", "es" to "Parece que no hay conexión. Comprueba el Wi-Fi o los datos móviles e inténtalo de nuevo.", "it" to "La connessione non è disponibile. Controlla il Wi-Fi o i dati mobili e riprova.", "ru" to "Похоже, соединение отсутствует. Проверьте Wi-Fi или мобильный интернет и повторите попытку."),
+            "retry" to mapOf("ar" to "إعادة المحاولة", "en" to "Try again", "fr" to "Réessayer", "es" to "Reintentar", "it" to "Riprova", "ru" to "Повторить")
+        )
+        return strings[key]?.get(language) ?: strings[key]?.get("en") ?: key
     }
 
     private fun showOffline() {
