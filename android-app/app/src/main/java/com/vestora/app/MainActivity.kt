@@ -1,57 +1,297 @@
 package com.vestora.app
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.graphics.Color
+import android.graphics.Typeface
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.net.http.SslError
 import android.os.Bundle
+import android.view.Gravity
 import android.view.View
+import android.view.ViewGroup
+import android.webkit.SslErrorHandler
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
+import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.Button
+import android.widget.FrameLayout
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.ProgressBar
+import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 
 class MainActivity : ComponentActivity() {
+    private lateinit var root: FrameLayout
     private lateinit var webView: WebView
+    private lateinit var splashView: View
+    private lateinit var offlineView: View
+
+    private val navy = Color.rgb(13, 24, 34)
+    private val mint = Color.rgb(47, 227, 184)
+    private val pageUrl = "https://ahsbhehn-max.github.io/Test/"
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Keep Android system bars outside the app content area.
-        window.statusBarColor = Color.rgb(243, 246, 247)
-        window.navigationBarColor = Color.rgb(243, 246, 247)
+        // Keep app content below the status bar and above navigation.
+        window.statusBarColor = navy
+        window.navigationBarColor = navy
         @Suppress("DEPRECATION")
-        window.decorView.systemUiVisibility =
-            View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or
-            View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+        window.decorView.systemUiVisibility = 0
+
+        root = FrameLayout(this).apply {
+            setBackgroundColor(navy)
+            fitsSystemWindows = true
+        }
 
         webView = WebView(this).apply {
-            // Respect the status and navigation bar insets. Do not draw edge-to-edge.
-            fitsSystemWindows = true
-            setBackgroundColor(Color.rgb(243, 246, 247))
+            setBackgroundColor(Color.WHITE)
             isVerticalScrollBarEnabled = false
             isHorizontalScrollBarEnabled = false
-
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
             settings.databaseEnabled = true
             settings.loadsImagesAutomatically = true
             settings.javaScriptCanOpenWindowsAutomatically = false
             settings.setSupportMultipleWindows(false)
-
-            webViewClient = WebViewClient()
             webChromeClient = WebChromeClient()
-            loadUrl("https://ahsbhehn-max.github.io/Test/")
+            webViewClient = object : WebViewClient() {
+                override fun onPageStarted(view: WebView?, url: String?, favicon: android.graphics.Bitmap?) {
+                    super.onPageStarted(view, url, favicon)
+                    if (offlineView.parent != null) root.removeView(offlineView)
+                }
+
+                override fun onPageFinished(view: WebView?, url: String?) {
+                    super.onPageFinished(view, url)
+                    if (splashView.parent != null) root.removeView(splashView)
+                    if (offlineView.parent != null) root.removeView(offlineView)
+                    webView.visibility = View.VISIBLE
+                }
+
+                override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: WebResourceError?) {
+                    super.onReceivedError(view, request, error)
+                    if (request?.isForMainFrame == true) showOffline()
+                }
+
+                @Suppress("DEPRECATION")
+                override fun onReceivedError(view: WebView?, errorCode: Int, description: String?, failingUrl: String?) {
+                    super.onReceivedError(view, errorCode, description, failingUrl)
+                    if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.M) showOffline()
+                }
+
+                override fun onReceivedSslError(view: WebView?, handler: SslErrorHandler?, error: SslError?) {
+                    handler?.cancel()
+                    showOffline()
+                }
+            }
         }
 
-        setContentView(webView)
+        root.addView(webView, FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.MATCH_PARENT
+        ))
+
+        splashView = createSplashView()
+        offlineView = createOfflineView()
+
+        if (hasInternet()) {
+            root.addView(splashView, FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            ))
+            webView.visibility = View.INVISIBLE
+            webView.loadUrl(pageUrl)
+        } else {
+            showOffline()
+        }
+
+        setContentView(root)
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (webView.canGoBack()) webView.goBack() else finish()
+                if (offlineView.parent != null) {
+                    if (hasInternet()) retryLoading() else finish()
+                } else if (webView.canGoBack()) {
+                    webView.goBack()
+                } else {
+                    finish()
+                }
             }
         })
     }
+
+    private fun createSplashView(): View {
+        val container = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setPadding(dp(28), dp(24), dp(28), dp(24))
+            setBackgroundColor(navy)
+        }
+
+        val logo = ImageView(this).apply {
+            setImageResource(R.drawable.ic_launcher)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+        }
+        container.addView(logo, LinearLayout.LayoutParams(dp(116), dp(116)))
+
+        val name = TextView(this).apply {
+            text = "VESTORA"
+            setTextColor(Color.WHITE)
+            textSize = 30f
+            letterSpacing = 0.18f
+            typeface = Typeface.create("sans-serif", Typeface.BOLD)
+            gravity = Gravity.CENTER
+        }
+        container.addView(name, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
+        ).apply { topMargin = dp(20) })
+
+        val tagline = TextView(this).apply {
+            text = "منصتك لإدارة حسابك بكل سهولة"
+            setTextColor(Color.rgb(190, 205, 211))
+            textSize = 14f
+            gravity = Gravity.CENTER
+        }
+        container.addView(tagline, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
+        ).apply { topMargin = dp(8) })
+
+        val progress = ProgressBar(this).apply {
+            indeterminateTintList = android.content.res.ColorStateList.valueOf(mint)
+        }
+        container.addView(progress, LinearLayout.LayoutParams(dp(34), dp(34)).apply {
+            topMargin = dp(34)
+        })
+
+        val footer = TextView(this).apply {
+            text = "الإصدار 3.5.1"
+            setTextColor(Color.rgb(130, 151, 160))
+            textSize = 12f
+            gravity = Gravity.CENTER
+        }
+        container.addView(footer, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
+        ).apply { topMargin = dp(46) })
+
+        return container
+    }
+
+    private fun createOfflineView(): View {
+        val container = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setPadding(dp(30), dp(28), dp(30), dp(28))
+            setBackgroundColor(navy)
+        }
+
+        val symbol = TextView(this).apply {
+            text = "⌁"
+            setTextColor(mint)
+            textSize = 72f
+            typeface = Typeface.create("sans-serif-light", Typeface.NORMAL)
+            gravity = Gravity.CENTER
+        }
+        container.addView(symbol, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, dp(100)
+        ))
+
+        val title = TextView(this).apply {
+            text = "لا يوجد اتصال بالإنترنت"
+            setTextColor(Color.WHITE)
+            textSize = 23f
+            typeface = Typeface.create("sans-serif", Typeface.BOLD)
+            gravity = Gravity.CENTER
+        }
+        container.addView(title, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+        ).apply { topMargin = dp(18) })
+
+        val detail = TextView(this).apply {
+            text = "يبدو أن الاتصال انقطع. تحقق من شبكة Wi-Fi أو بيانات الهاتف، ثم حاول الاتصال من جديد."
+            setTextColor(Color.rgb(190, 205, 211))
+            textSize = 15f
+            gravity = Gravity.CENTER
+            setLineSpacing(dp(5).toFloat(), 1f)
+        }
+        container.addView(detail, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+        ).apply { topMargin = dp(12) })
+
+        val retry = Button(this).apply {
+            text = "إعادة المحاولة"
+            isAllCaps = false
+            textSize = 15f
+            setTextColor(navy)
+            backgroundTintList = android.content.res.ColorStateList.valueOf(mint)
+            setOnClickListener { retryLoading() }
+        }
+        container.addView(retry, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, dp(52)
+        ).apply {
+            topMargin = dp(30)
+            leftMargin = dp(12)
+            rightMargin = dp(12)
+        })
+
+        val brand = TextView(this).apply {
+            text = "VESTORA  •  3.5.1"
+            setTextColor(Color.rgb(130, 151, 160))
+            textSize = 12f
+            gravity = Gravity.CENTER
+        }
+        container.addView(brand, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+        ).apply { topMargin = dp(42) })
+
+        return container
+    }
+
+    private fun showOffline() {
+        runOnUiThread {
+            if (!::root.isInitialized || !::offlineView.isInitialized) return@runOnUiThread
+            if (splashView.parent != null) root.removeView(splashView)
+            webView.visibility = View.GONE
+            if (offlineView.parent == null) {
+                root.addView(offlineView, FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT
+                ))
+            }
+        }
+    }
+
+    private fun retryLoading() {
+        if (!hasInternet()) {
+            showOffline()
+            return
+        }
+        if (offlineView.parent != null) root.removeView(offlineView)
+        if (splashView.parent == null) {
+            root.addView(splashView, FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            ))
+        }
+        webView.visibility = View.INVISIBLE
+        webView.loadUrl(pageUrl)
+    }
+
+    private fun hasInternet(): Boolean {
+        val manager = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val network = manager.activeNetwork ?: return false
+        val capabilities = manager.getNetworkCapabilities(network) ?: return false
+        return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+            capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+    }
+
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 
     override fun onDestroy() {
         if (::webView.isInitialized) {
