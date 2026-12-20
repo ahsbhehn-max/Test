@@ -22,18 +22,23 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.11.1"
-      - name: Prepare signing key
+      - name: Load signing configuration
         env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          VESTORA_SIGNING_CONFIG: ${{ secrets.VESTORA_SIGNING_CONFIG }}
         run: |
-          test -n "$ANDROID_KEYSTORE_BASE64" || (echo "Missing ANDROID_KEYSTORE_BASE64 repository secret" && exit 1)
+          test -n "$VESTORA_SIGNING_CONFIG" || (echo "Missing VESTORA_SIGNING_CONFIG repository secret" && exit 1)
+          while IFS='=' read -r key value; do
+            case "$key" in
+              ANDROID_KEYSTORE_BASE64|ANDROID_KEYSTORE_PASSWORD|ANDROID_KEY_ALIAS|ANDROID_KEY_PASSWORD)
+                printf '%s=%s\n' "$key" "$value" >> "$GITHUB_ENV"
+                ;;
+            esac
+          done <<< "$VESTORA_SIGNING_CONFIG"
+          test -n "$ANDROID_KEYSTORE_BASE64" || (echo "Signing config is incomplete" && exit 1)
           echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/vestora-release.jks"
       - name: Build signed release APK
         env:
           ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/vestora-release.jks
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: gradle -p android-app :app:assembleRelease
       - name: Upload signed APK
         uses: actions/upload-artifact@v4
