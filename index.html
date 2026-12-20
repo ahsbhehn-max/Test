@@ -206,6 +206,36 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .topbar{gap:8px}.top-actions{gap:6px}.top-actions>.btn{padding:8px 12px;font-size:13px}.language-wrap select{min-width:68px;padding:8px 8px}
 @media(max-width:380px){.brand-copy b{font-size:15px;letter-spacing:.05em}.logo-img{width:38px;height:38px}}
 
+/* OTP verification page */
+.vf-card{max-width:460px;margin:6px auto 0;background:var(--card);border-radius:24px;padding:28px 22px;display:grid;gap:14px;justify-items:stretch;box-shadow:0 8px 30px rgba(20,24,33,.06)}
+.vf-card>.logo-img{justify-self:center}.vf-card h1{font-size:1.7rem;text-align:center}.vf-card p{margin:0;color:var(--muted);text-align:center}
+.vf-card .eyebrow{text-align:center}.vf-panel{display:grid;gap:14px}.vf-panel.hidden{display:none}
+.vf-email{font-weight:800;color:var(--ink)!important;direction:ltr;word-break:break-all}
+.vf-panel label{display:grid;gap:7px;font-size:.9rem;font-weight:700}
+.otp{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:8px;margin:6px 0 2px;direction:ltr}
+.otp-box{width:100%;aspect-ratio:1/1.2;max-height:68px;text-align:center;font-size:1.6rem;font-weight:800;color:var(--ink);background:var(--bg);border:2px solid #d9dfe5;border-radius:16px;caret-color:var(--teal);padding:0;outline:0;transition:border-color .18s,box-shadow .18s,background .18s}
+.otp-box:focus{border-color:var(--mint-d);background:#fff;box-shadow:0 0 0 5px rgba(47,227,184,.28),0 6px 18px rgba(47,227,184,.18)}
+.otp-box.pop{animation:otpPop .22s ease-out}
+.otp.complete .otp-box,.otp.ok .otp-box{border-color:var(--mint-d);background:#effcf8;animation:otpOk .55s ease}
+.otp.complete .otp-box:nth-child(2),.otp.ok .otp-box:nth-child(2){animation-delay:.05s}.otp.complete .otp-box:nth-child(3),.otp.ok .otp-box:nth-child(3){animation-delay:.1s}.otp.complete .otp-box:nth-child(4),.otp.ok .otp-box:nth-child(4){animation-delay:.15s}.otp.complete .otp-box:nth-child(5),.otp.ok .otp-box:nth-child(5){animation-delay:.2s}.otp.complete .otp-box:nth-child(6),.otp.ok .otp-box:nth-child(6){animation-delay:.25s}
+.otp.err .otp-box{border-color:#e07a6f;background:#fff5f3}
+.otp.shake{animation:otpShake .45s}
+.vf-resend{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;font-weight:600}
+.vf-card .text-button{justify-self:center}.vf-card .btn:disabled{background:#e4e8ec;color:#8a94a1;cursor:not-allowed}
+.vf-done{text-align:center;justify-items:center}
+.check{width:92px;height:92px;justify-self:center}.check circle{fill:#effcf8;stroke:var(--mint-d);stroke-width:2.5;stroke-dasharray:151;stroke-dashoffset:151;animation:draw .6s ease forwards}
+.check path{fill:none;stroke:var(--teal);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .45s .45s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes otpPop{0%{transform:scale(.86)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes otpOk{0%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+@keyframes otpShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+/* withdrawal fee */
+.fee-line{display:block;margin-top:8px;padding:9px 12px;background:#f1f6f5;border-radius:10px;color:#0a6b58;font-size:.86rem;font-weight:700}
+.field-err{display:block;margin-top:8px;color:var(--neg);font-size:.9rem;font-weight:800}
+.field.invalid{border-color:#e07a6f;background:#fff5f3}
+#auth-forgot{justify-self:start;margin-top:4px}
+@media(prefers-reduced-motion:reduce){.otp-box,.otp-box.pop,.otp.shake,.check circle,.check path{animation:none!important;stroke-dashoffset:0!important}}
+
 </style>
 </head>
 <body>
@@ -282,6 +312,38 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   <p id="join-none" class="hidden" data-i18n="joinNone"></p>
   
 </section>
+<section id="view-verify" class="view hidden">
+  <div class="vf-card">
+    <span class="logo-img lg" aria-hidden="true"></span>
+    <div id="vf-forgot" class="vf-panel hidden">
+      <span class="eyebrow" data-i18n="vfForgotEy"></span><h1 data-i18n="vfForgotT"></h1><p data-i18n="vfForgotP"></p>
+      <div id="vf-forgot-msg" class="auth-msg hidden" role="alert"></div>
+      <label><span data-i18n="vfEmail"></span><input id="vf-forgot-email" class="field" type="email" dir="ltr" autocomplete="email"></label>
+      <button id="vf-forgot-send" class="btn btn-gold btn-full" type="button" data-i18n="vfSendCode"></button>
+      <button id="vf-back-login" class="text-button" type="button" data-i18n="vfBackLogin"></button>
+    </div>
+    <div id="vf-code" class="vf-panel hidden">
+      <span id="vf-eyebrow" class="eyebrow"></span><h1 id="vf-title"></h1><p id="vf-sub"></p><p id="vf-email" class="vf-email" dir="ltr"></p>
+      <div id="vf-msg" class="auth-msg hidden" role="alert"></div>
+      <div id="otp-boxes" class="otp" dir="ltr"></div>
+      <button id="vf-confirm" class="btn btn-gold btn-full" type="button" disabled></button>
+      <div class="vf-resend"><span id="vf-timer"></span><button id="vf-resend" class="text-button" type="button" disabled data-i18n="vfResend"></button></div>
+      <button id="vf-edit" class="text-button" type="button" data-i18n="vfEditEmail"></button>
+    </div>
+    <div id="vf-newpass" class="vf-panel hidden">
+      <span class="eyebrow" data-i18n="vfEyeReset"></span><h1 data-i18n="vfNewT"></h1><p data-i18n="vfNewP"></p>
+      <div id="vf-newpass-msg" class="auth-msg hidden" role="alert"></div>
+      <label><span data-i18n="vfPass1"></span><input id="vf-pass1" class="field" type="password" autocomplete="new-password"></label>
+      <label><span data-i18n="vfPass2"></span><input id="vf-pass2" class="field" type="password" autocomplete="new-password"></label>
+      <button id="vf-newpass-save" class="btn btn-gold btn-full" type="button" data-i18n="vfSavePass"></button>
+    </div>
+    <div id="vf-done" class="vf-panel hidden vf-done">
+      <svg class="check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg>
+      <h1 data-i18n="vfDoneT"></h1><p data-i18n="vfDoneP"></p>
+      <button id="vf-enter" class="btn btn-gold btn-full" type="button" data-i18n="vfEnter"></button>
+    </div>
+  </div>
+</section>
 <section id="view-dashboard" class="view hidden">
       <div class="page-heading"><span class="eyebrow" data-i18n="accountEyebrow"></span><h1 data-i18n="dashboardTitle"></h1><p id="account-label" data-i18n="loginRequired"></p></div>
       <div class="stats-grid">
@@ -329,7 +391,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 <section id="view-withdraw" class="view hidden">
       <div class="page-heading"><span class="eyebrow" data-i18n="withdrawEyebrow"></span><h1 data-i18n="withdrawTitle"></h1><p data-i18n="withdrawIntro"></p></div>
       <div class="panel form-panel">
-        <label><span data-i18n="amountLabel"></span><div class="input-suffix"><input id="withdraw-amount" class="field" type="number" min="25" step="0.01" inputmode="decimal" placeholder="25"><button id="withdraw-max" class="max-btn" type="button" data-i18n="allMax"></button><span>USDT</span></div><small class="hint" data-i18n="minWithdrawHint"></small></label>
+        <label><span data-i18n="amountLabel"></span><div class="input-suffix"><input id="withdraw-amount" class="field" type="number" min="25" step="0.01" inputmode="decimal" placeholder="25"><button id="withdraw-max" class="max-btn" type="button" data-i18n="allMax"></button><span>USDT</span></div><small class="hint" data-i18n="minWithdrawHint"></small><small id="withdraw-fee" class="fee-line"></small><small id="withdraw-err" class="field-err hidden" role="alert"></small></label>
         <label><span data-i18n="networkLabel"></span><select id="withdraw-network" class="field"><option value="TRC20">USDT · TRC20</option><option value="ERC20">USDT · ERC20</option><option value="BEP20">USDT · BEP20</option></select></label>
         <label><span data-i18n="withdrawWalletLabel"></span><input id="withdraw-address" class="field" type="text" dir="ltr" autocomplete="off" placeholder="Wallet address"></label>
         <div class="warning-note"><b data-i18n="withdrawWarningTitle"></b> <span data-i18n="withdrawWarningText"></span></div>
@@ -353,7 +415,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
         <label><span data-i18n="resPnl"></span><input id="res-pnl" class="field" type="number" step="0.01" inputmode="decimal" placeholder="-25 / 40"></label>
         <label><span data-i18n="evidenceLabel"></span><input id="res-evidence" class="field" type="text" dir="ltr" autocomplete="off"></label>
         <button id="res-submit" class="btn btn-gold btn-full" type="button" data-i18n="recResBtn"></button></div>
-      <div class="panel table-panel"><div class="section-heading"><div><h2 data-i18n="auditTitle"></h2></div></div><div class="table-wrap"><table><thead><tr><th data-i18n="dateCol"></th><th data-i18n="userCol"></th><th>Action</th><th>Details</th></tr></thead><tbody id="audit-body"></tbody></table></div></div>
+      <div class="panel table-panel hidden"><div class="section-heading"><div><h2 data-i18n="auditTitle"></h2></div></div><div class="table-wrap"><table><thead><tr><th data-i18n="dateCol"></th><th data-i18n="userCol"></th><th>Action</th><th>Details</th></tr></thead><tbody id="audit-body"></tbody></table></div></div>
     <div class="panel form-panel"><div class="section-heading"><div><span class="eyebrow" data-i18n="adminReview"></span><h2 data-i18n="distTitle"></h2><p data-i18n="distNote"></p></div></div>
 <label><span data-i18n="dateCol"></span><input id="dist-date" class="field" type="date"></label>
 <label><span data-i18n="distPct"></span><div class="input-suffix"><input id="dist-pct" class="field" type="number" step="0.01" inputmode="decimal" placeholder="-2.5 / 3"><span>%</span></div></label>
@@ -385,6 +447,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
       <label id="auth-name-wrap" class="hidden"><span data-i18n="nameLabel"></span><input id="auth-name" class="field" type="text" maxlength="80" autocomplete="name"></label>
       <label id="auth-ref-wrap" class="hidden"><span data-i18n="refLabel"></span><input id="auth-ref" class="field" type="text" dir="ltr" maxlength="32" autocomplete="off"></label>
       <div class="dialog-actions"><button id="auth-submit" class="btn btn-gold" type="submit" data-i18n="login"></button><button id="auth-toggle" class="btn btn-outline" type="button" data-i18n="createAccount"></button></div>
+      <button id="auth-forgot" class="text-button" type="button" data-i18n="vfForgot"></button>
     </form>
     <button id="auth-logout" class="btn btn-danger btn-full hidden" type="button" data-i18n="logout"></button>
   </dialog>
@@ -567,6 +630,7 @@ function setView(name) {
   $('menu-toggle').setAttribute('aria-expanded', 'false');
   window.scrollTo({top:0, behavior:'smooth'});
   if (name === 'join') renderStatic();
+  if (name === 'verify') renderVerify();
   if (name === 'dashboard' || name === 'withdraw') loadDashboard();
   if (name === 'admin') loadAdmin();
 }
@@ -601,6 +665,7 @@ function authMsg(text, kind) {
 function setAuthMode() {
   authMsg('');
   $('auth-ref-wrap').classList.toggle('hidden', !signupMode);
+  $('auth-forgot').classList.toggle('hidden', signupMode);
   $('auth-heading').textContent = signupMode ? t('createAccount') : t('login');
   $('auth-submit').textContent = signupMode ? t('createAccount') : t('login');
   $('auth-toggle').textContent = signupMode ? t('login') : t('createAccount');
@@ -631,6 +696,7 @@ $('auth-form').addEventListener('submit', async event => {
   try {
     let result;
     if (signupMode) {
+      await sb.auth.signOut({scope:'local'}).catch(() => {});
       result = await sb.auth.signUp({email, password, options:{emailRedirectTo:location.origin + location.pathname, data:{full_name:fullName,referral_code:($('auth-ref').value.trim() || getRef())}}});
       if (result.error) throw result.error;
       if (result.data.session) {
@@ -638,8 +704,11 @@ $('auth-form').addEventListener('submit', async event => {
         await refreshSession();
         toast(t('msgLoginSuccess'));
         setView('dashboard');
+      } else if (result.data.user && Array.isArray(result.data.user.identities) && result.data.user.identities.length === 0) {
+        authMsg(t('msgExists'));
       } else {
-        authMsg(t('msgSignupConfirm'), 'ok');
+        $('auth-dialog').close();
+        vfStart('signup', email);
       }
     } else {
       result = await sb.auth.signInWithPassword({email, password});
@@ -649,8 +718,12 @@ $('auth-form').addEventListener('submit', async event => {
       toast(t('msgLoginSuccess'));
       setView('dashboard');
     }
-  } catch (error) { authMsg(friendlyError(error)); }
-  finally { setBusy($('auth-submit'), false); }
+  } catch (error) {
+    if (!signupMode && /email not confirmed/i.test(String(error?.message))) {
+      try { await sb.auth.resend({type:'signup', email}); } catch {}
+      $('auth-dialog').close(); vfStart('signup', email);
+    } else { authMsg(friendlyError(error)); }
+  } finally { setBusy($('auth-submit'), false); }
 });
 $('auth-logout').addEventListener('click', async () => {
   try {
@@ -677,7 +750,7 @@ function friendlyError(error) {
   if (/invalid login credentials/i.test(message)) return t('msgBadCreds');
   if (/email not confirmed/i.test(message)) return t('msgNotConfirmed');
   if (/already registered|already been registered/i.test(message)) return t('msgExists');
-  if (/rate limit|too many/i.test(message)) return t('msgRate');
+  if (/rate limit|too many|after \d+ seconds/i.test(message)) return t('msgRate');
   if (/ALLOCATION_LOCKED/.test(message)) return t('allocLocked');
   if (/NO_REFERRAL_EARNINGS/.test(message)) return t('claimNone');
   if (/MIN_WITHDRAWAL/.test(message)) return t('msgMinWithdraw');
@@ -791,6 +864,7 @@ $('withdraw-submit').addEventListener('click', async () => {
   const wallet = $('withdraw-address').value.trim();
   if (!(amount > 0) || !Number.isFinite(amount)) return toast(t('msgInvalidAmount'));
   if (amount < MIN_WITHDRAW) return toast(t('msgMinWithdraw'));
+  if (availableLoaded && amount > availableNow + 1e-9) return renderFee();
   if (!validWallet(wallet, network)) return toast(t('msgInvalidAddress'));
   setBusy($('withdraw-submit'), true);
   try {
@@ -858,7 +932,7 @@ async function loadDashboard() {
   }
 }
 
-let lastAvail = 0, availableNow = 0;
+let lastAvail = 0, availableNow = 0, availableLoaded = false;
 async function loadAllocations() {
   try {
     const {data, error} = await sb.from('trading_allocations').select('id,amount,started_at,lock_until').eq('status','active').eq('user_id',currentUser.id).gt('lock_until', new Date().toISOString()).order('started_at',{ascending:false});
@@ -866,7 +940,7 @@ async function loadAllocations() {
     const list = data || [];
     const total = list.reduce((s, r) => s + Number(r.amount), 0);
     $('stat-trading').textContent = money(total);
-    availableNow = lastAvail - total;
+    availableNow = lastAvail - total; availableLoaded = true; renderFee();
     $('stat-balance').textContent = money(lastAvail - total);
     $('home-total').textContent = money(lastAvail);
     $('home-avail').textContent = money(lastAvail - total);
@@ -938,7 +1012,7 @@ $('alloc-max').addEventListener('click', () => {
 $('withdraw-max').addEventListener('click', () => {
   const v = Math.floor(Math.max(0, availableNow) * 100) / 100;
   if (v <= 0) return toast(t('withNoFunds'));
-  $('withdraw-amount').value = v;
+  $('withdraw-amount').value = v; renderFee();
 });
 $('alloc-start').addEventListener('click', async () => {
   if (!currentUser) return toast(t('msgLoginFirst'));
@@ -981,7 +1055,7 @@ async function loadAdmin() {
       <td>${row.status === 'pending' ? `<div class="action-group"><button class="btn btn-gold btn-small" data-review-deposit="${escapeHtml(row.id)}" data-approve="true">${escapeHtml(t('approve'))}</button><button class="btn btn-danger btn-small" data-review-deposit="${escapeHtml(row.id)}" data-approve="false">${escapeHtml(t('reject'))}</button></div>` : '—'}</td>
     </tr>`).join('') : emptyRow(7);
     $('admin-withdrawals').innerHTML = wRows.length ? wRows.map(row => `<tr>
-      <td dir="ltr">${escapeHtml(row.user_id.slice(0,8))}…</td><td>${escapeHtml(dateText(row.created_at))}</td><td>${escapeHtml(money(row.amount))}</td><td>${escapeHtml(row.network)}</td><td class="hash-cell" dir="ltr">${escapeHtml(row.wallet_address)}</td><td><span class="status status-${escapeHtml(row.status)}">${escapeHtml(translateStatus(row.status))}</span></td>
+      <td dir="ltr">${escapeHtml(row.user_id.slice(0,8))}…</td><td>${escapeHtml(dateText(row.created_at))}</td><td>${escapeHtml(money(row.amount))}<br><small>${escapeHtml(t('netLabel'))}: ${escapeHtml(money(row.net_amount ?? row.amount * (1 - WITHDRAW_FEE)))}</small></td><td>${escapeHtml(row.network)}</td><td class="hash-cell" dir="ltr">${escapeHtml(row.wallet_address)}</td><td><span class="status status-${escapeHtml(row.status)}">${escapeHtml(translateStatus(row.status))}</span></td>
       <td>${row.status === 'pending' ? `<div class="action-group"><button class="btn btn-gold btn-small" data-review-withdraw="${escapeHtml(row.id)}" data-action="paid">${escapeHtml(t('markPaid'))}</button><button class="btn btn-danger btn-small" data-review-withdraw="${escapeHtml(row.id)}" data-action="rejected">${escapeHtml(t('reject'))}</button></div>` : '—'}</td>
     </tr>`).join('') : emptyRow(7);
   } catch (error) {
@@ -1051,8 +1125,165 @@ Object.assign(I18N.fr,{refRemaining:'Gains restants',msgMinDeposit:'Le dépôt m
 Object.assign(I18N.es,{refRemaining:'Ganancias restantes',msgMinDeposit:'El depósito mínimo es de 50 USDT.',msgMinWithdraw:'El retiro mínimo es de 25 USDT.',minDepositHint:'El depósito mínimo es de 50 USDT.',minWithdrawHint:'El retiro mínimo es de 25 USDT.'});
 Object.assign(I18N.it,{refRemaining:'Guadagni rimanenti',msgMinDeposit:'Il deposito minimo è di 50 USDT.',msgMinWithdraw:'Il prelievo minimo è di 25 USDT.',minDepositHint:'Il deposito minimo è di 50 USDT.',minWithdrawHint:'Il prelievo minimo è di 25 USDT.'});
 Object.assign(I18N.ru,{refRemaining:'Оставшийся доход',msgMinDeposit:'Минимальный депозит — 50 USDT.',msgMinWithdraw:'Минимальный вывод — 25 USDT.',minDepositHint:'Минимальный депозит — 50 USDT.',minWithdrawHint:'Минимальный вывод — 25 USDT.'});
+// ===== v11: email OTP (signup + password recovery) and withdrawal fee =====
+const OTP_LENGTH = 6;          // Supabase Email OTP length is 6-10 (cannot be 5). Keep equal to the dashboard setting.
+const OTP_RESEND_SECONDS = 60; // keep >= Supabase "minimum interval between emails"
+const WITHDRAW_FEE = 0.02;
+const VF_EMPTY = {mode:'signup', email:'', panel:'', sentAt:0, verified:false, fails:0, lockUntil:0};
+let vf = {...VF_EMPTY};
+try { Object.assign(vf, JSON.parse(sessionStorage.getItem('vestora_vf') || '{}')); } catch {}
+function vfSave() { try { sessionStorage.setItem('vestora_vf', JSON.stringify(vf)); } catch {} }
+function vfClear() { vf = {...VF_EMPTY}; try { sessionStorage.removeItem('vestora_vf'); } catch {} }
+function vfMsg(id, text, kind) { const el = $(id); if (!text) { el.classList.add('hidden'); el.textContent = ''; return; } el.textContent = text; el.className = 'auth-msg ' + (kind || 'err'); }
+function vfPanel(name) { vf.panel = name; vfSave(); ['forgot','code','newpass','done'].forEach(p => $('vf-' + p).classList.toggle('hidden', p !== name)); }
+const otpBoxes = () => [...$('otp-boxes').querySelectorAll('.otp-box')];
+function buildBoxes() {
+  const wrap = $('otp-boxes'); wrap.innerHTML = ''; wrap.style.setProperty('--n', OTP_LENGTH);
+  for (let i = 0; i < OTP_LENGTH; i++) {
+    const inp = document.createElement('input');
+    inp.type = 'text'; inp.inputMode = 'numeric'; inp.maxLength = 1; inp.className = 'otp-box'; inp.dataset.i = String(i);
+    inp.autocomplete = i === 0 ? 'one-time-code' : 'off'; inp.setAttribute('aria-label', `${t('vfDigit')} ${i + 1}`);
+    wrap.appendChild(inp);
+  }
+}
+const getCode = () => otpBoxes().map(b => b.value).join('');
+function checkComplete() { const done = getCode().length === OTP_LENGTH; $('otp-boxes').classList.toggle('complete', done); $('vf-confirm').disabled = !done || busy; }
+function clearBoxes() { otpBoxes().forEach(b => { b.value = ''; }); $('otp-boxes').classList.remove('complete','err','ok','shake'); checkComplete(); otpBoxes()[0]?.focus(); }
+function fillCode(digits, start) {
+  const bs = otpBoxes(); digits.slice(0, OTP_LENGTH - start).split('').forEach((d, k) => { bs[start + k].value = d; bs[start + k].classList.remove('pop'); void bs[start + k].offsetWidth; bs[start + k].classList.add('pop'); });
+  bs[Math.min(start + digits.length, OTP_LENGTH - 1)].focus(); vfMsg('vf-msg', ''); $('otp-boxes').classList.remove('err'); checkComplete();
+}
+$('otp-boxes').addEventListener('input', ev => {
+  const el = ev.target; if (!el.classList?.contains('otp-box')) return;
+  const digits = el.value.replace(/\D/g, ''), i = Number(el.dataset.i);
+  if (digits.length > 1) return fillCode(digits, i);
+  el.value = digits.slice(-1);
+  if (el.value) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); otpBoxes()[i + 1]?.focus(); }
+  vfMsg('vf-msg', ''); $('otp-boxes').classList.remove('err'); checkComplete();
+});
+$('otp-boxes').addEventListener('keydown', ev => {
+  const el = ev.target; if (!el.classList?.contains('otp-box')) return;
+  const i = Number(el.dataset.i), bs = otpBoxes();
+  if (ev.key === 'Backspace' && !el.value && i > 0) { ev.preventDefault(); bs[i - 1].value = ''; bs[i - 1].focus(); checkComplete(); }
+  else if (ev.key === 'ArrowLeft' && i > 0) { ev.preventDefault(); bs[i - 1].focus(); }
+  else if (ev.key === 'ArrowRight' && i < OTP_LENGTH - 1) { ev.preventDefault(); bs[i + 1].focus(); }
+  else if (ev.key === 'Enter') { ev.preventDefault(); $('vf-confirm').click(); }
+});
+$('otp-boxes').addEventListener('paste', ev => { ev.preventDefault(); fillCode(((ev.clipboardData || window.clipboardData).getData('text') || '').replace(/\D/g, ''), 0); });
+$('otp-boxes').addEventListener('focusin', ev => { if (ev.target.classList?.contains('otp-box')) ev.target.select?.(); });
+let vfTimerId = null;
+function tickResend() {
+  clearInterval(vfTimerId);
+  const upd = () => {
+    const left = Math.max(0, OTP_RESEND_SECONDS - Math.floor((Date.now() - vf.sentAt) / 1000)), p = n => String(n).padStart(2, '0');
+    $('vf-resend').disabled = left > 0 || busy;
+    $('vf-timer').textContent = left > 0 ? `${t('vfResendIn')} ${p(Math.floor(left / 60))}:${p(left % 60)}` : '';
+    if (left <= 0) clearInterval(vfTimerId);
+  };
+  upd(); vfTimerId = setInterval(upd, 1000);
+}
+function vfStart(mode, email) { vf = {...VF_EMPTY, mode, email, panel:'code', sentAt:Date.now()}; vfSave(); buildBoxes(); setView('verify'); }
+function renderVerify() {
+  if (vf.panel === 'newpass' && !(vf.verified && vf.mode === 'recovery' && currentUser)) vf.panel = vf.email ? 'code' : 'forgot';
+  if (vf.panel === 'code' && !vf.email) vf.panel = 'forgot';
+  if (vf.panel === 'done' && !currentUser) vf.panel = '';
+  if (!vf.panel) { if (vf.mode === 'recovery' || location.hash === '#verify') vf.panel = 'forgot'; else { vfClear(); setView('home'); return; } }
+  vfPanel(vf.panel);
+  if (vf.panel === 'code') {
+    $('vf-eyebrow').textContent = t(vf.mode === 'signup' ? 'vfEyeSignup' : 'vfEyeReset');
+    $('vf-title').textContent = t('vfCodeTitle'); $('vf-sub').textContent = t('vfSent'); $('vf-email').textContent = vf.email;
+    $('vf-confirm').textContent = t(vf.mode === 'signup' ? 'vfConfirmSignup' : 'vfConfirmReset');
+    if (otpBoxes().length !== OTP_LENGTH) buildBoxes();
+    checkComplete(); tickResend();
+    if (!getCode()) otpBoxes()[0]?.focus();
+  }
+}
+function otpFail(error) {
+  vf.fails++; if (vf.fails >= 5) { vf.lockUntil = Date.now() + 60000; vf.fails = 0; } vfSave();
+  const locked = Date.now() < vf.lockUntil, raw = String(error?.message || '');
+  vfMsg('vf-msg', locked ? t('vfLocked') : (/expired|invalid|token|otp/i.test(raw) ? t('vfBad') : friendlyError(error)));
+  const w = $('otp-boxes'); w.classList.remove('complete','shake','ok'); w.classList.add('err'); void w.offsetWidth; w.classList.add('shake');
+}
+$('vf-confirm').addEventListener('click', async () => {
+  if (busy) return;
+  const code = getCode();
+  if (code.length !== OTP_LENGTH) return vfMsg('vf-msg', t('vfNeedAll'));
+  if (Date.now() < vf.lockUntil) return vfMsg('vf-msg', t('vfLocked'));
+  setBusy($('vf-confirm'), true);
+  try {
+    await sb.auth.signOut({scope:'local'}).catch(() => {});   // never reuse a stale session from this device
+    const {data, error} = await sb.auth.verifyOtp({email: vf.email, token: code, type: vf.mode === 'signup' ? 'signup' : 'recovery'});
+    if (error) throw error;
+    if (!data?.session || (data.user?.email || '').toLowerCase() !== vf.email.toLowerCase()) { await sb.auth.signOut({scope:'local'}).catch(() => {}); throw new Error('invalid token'); }
+    $('otp-boxes').classList.remove('err'); $('otp-boxes').classList.add('ok');
+    vf.fails = 0; vf.verified = true;
+    if (vf.mode === 'signup') { await refreshSession(); setTimeout(() => vfPanel('done'), 650); }
+    else { await refreshSession(); setTimeout(() => vfPanel('newpass'), 650); }
+    vfSave();
+  } catch (error) { otpFail(error); }
+  finally { setBusy($('vf-confirm'), false); checkComplete(); }
+});
+$('vf-resend').addEventListener('click', async () => {
+  if (busy || !vf.email) return;
+  setBusy($('vf-resend'), true);
+  try {
+    const r = vf.mode === 'signup' ? await sb.auth.resend({type:'signup', email: vf.email}) : await sb.auth.resetPasswordForEmail(vf.email);
+    if (r.error) throw r.error;
+    vf.sentAt = Date.now(); vf.fails = 0; vfSave(); clearBoxes(); vfMsg('vf-msg', t('vfResent'), 'ok');
+  } catch (e) { vfMsg('vf-msg', friendlyError(e)); }
+  finally { setBusy($('vf-resend'), false); tickResend(); }
+});
+$('vf-edit').addEventListener('click', () => {
+  const email = vf.email;
+  if (vf.mode === 'signup') { vfClear(); setView('home'); openAuth(); signupMode = true; setAuthMode(); $('auth-email').value = email; }
+  else { vf.panel = 'forgot'; vf.verified = false; vfSave(); setView('verify'); $('vf-forgot-email').value = email; }
+});
+$('auth-forgot').addEventListener('click', () => {
+  const email = $('auth-email').value.trim();
+  $('auth-dialog').close(); vfClear(); vf.mode = 'recovery'; vf.panel = 'forgot'; vfSave(); setView('verify'); $('vf-forgot-email').value = email; vfMsg('vf-forgot-msg', '');
+});
+$('vf-back-login').addEventListener('click', () => { vfClear(); setView('home'); openAuth(); });
+$('vf-forgot-send').addEventListener('click', async () => {
+  const email = $('vf-forgot-email').value.trim();
+  if (!/^\S+@\S+\.\S+$/.test(email)) return vfMsg('vf-forgot-msg', t('vfBadEmail'));
+  if (busy) return;
+  setBusy($('vf-forgot-send'), true);
+  try { const {error} = await sb.auth.resetPasswordForEmail(email); if (error) throw error; vfStart('recovery', email); }
+  catch (e) { vfMsg('vf-forgot-msg', friendlyError(e)); }
+  finally { setBusy($('vf-forgot-send'), false); }
+});
+$('vf-newpass-save').addEventListener('click', async () => {
+  if (busy) return;
+  const live = (await sb.auth.getSession()).data?.session;
+  if (!(vf.verified && vf.mode === 'recovery' && live)) return vfMsg('vf-newpass-msg', t('vfNeedVerify'));
+  const p1 = $('vf-pass1').value, p2 = $('vf-pass2').value;
+  if (p1.length < 8) return vfMsg('vf-newpass-msg', t('vfPassShort'));
+  if (p1 !== p2) return vfMsg('vf-newpass-msg', t('vfPassMatch'));
+  setBusy($('vf-newpass-save'), true);
+  try {
+    const {error} = await sb.auth.updateUser({password: p1}); if (error) throw error;
+    const email = vf.email;
+    await sb.auth.signOut({scope:'local'}).catch(() => {}); await refreshSession();
+    vfClear(); $('vf-pass1').value = ''; $('vf-pass2').value = '';
+    setView('home'); openAuth(); $('auth-email').value = email; authMsg(t('vfPassDone'), 'ok');
+  } catch (e) { vfMsg('vf-newpass-msg', friendlyError(e)); }
+  finally { setBusy($('vf-newpass-save'), false); }
+});
+$('vf-enter').addEventListener('click', () => { vfClear(); setView('home'); });
+function renderFee() {
+  const el = $('withdraw-fee'), err = $('withdraw-err'); if (!el) return;
+  const amt = Number($('withdraw-amount').value), ok = Number.isFinite(amt) && amt > 0, fee = ok ? amt * WITHDRAW_FEE : 0;
+  el.textContent = `${t('feeLabel')}: ${money(fee)} · ${t('netLabel')}: ${money(ok ? amt - fee : 0)}`;
+  const short = ok && availableLoaded && amt > availableNow + 1e-9;
+  err.textContent = short ? t('errShort') : ''; err.classList.toggle('hidden', !short); $('withdraw-amount').classList.toggle('invalid', short);
+}
+$('withdraw-amount').addEventListener('input', renderFee);
+Object.assign(I18N.ar,{'feeLabel': 'رسوم السحب (2%)', 'netLabel': 'الصافي الذي ستستلمه', 'errShort': 'رصيدك غير كافٍ', 'vfForgot': 'هل نسيت كلمة المرور؟', 'vfEyeSignup': 'تأكيد البريد الإلكتروني', 'vfEyeReset': 'استعادة كلمة المرور', 'vfCodeTitle': 'أدخل رمز التحقق', 'vfSent': 'أرسلنا رمز التحقق إلى بريدك الإلكتروني', 'vfConfirmSignup': 'تأكيد البريد الإلكتروني', 'vfConfirmReset': 'تأكيد الرمز', 'vfResend': 'إعادة إرسال الكود', 'vfResendIn': 'يمكنك إعادة الإرسال بعد', 'vfResent': 'أرسلنا لك رمزًا جديدًا.', 'vfEditEmail': 'تعديل البريد الإلكتروني', 'vfNeedAll': 'أدخل الرمز كاملًا.', 'vfBad': 'الرمز غير صحيح أو منتهي الصلاحية. تحقق منه أو اطلب رمزًا جديدًا.', 'vfLocked': 'محاولات خاطئة كثيرة. انتظر دقيقة ثم حاول مجددًا.', 'vfDigit': 'الرقم', 'vfForgotEy': 'استعادة كلمة المرور', 'vfForgotT': 'نسيت كلمة المرور؟', 'vfForgotP': 'اكتب بريدك الإلكتروني وسنرسل لك رمز تحقق.', 'vfSendCode': 'إرسال الرمز', 'vfBackLogin': 'العودة لتسجيل الدخول', 'vfBadEmail': 'اكتب بريدًا إلكترونيًا صحيحًا.', 'vfEmail': 'البريد الإلكتروني', 'vfNewT': 'كلمة مرور جديدة', 'vfNewP': 'اختر كلمة مرور جديدة لحسابك.', 'vfPass1': 'كلمة المرور الجديدة', 'vfPass2': 'تأكيد كلمة المرور', 'vfSavePass': 'حفظ كلمة المرور', 'vfPassShort': 'كلمة المرور 8 أحرف على الأقل.', 'vfPassMatch': 'كلمتا المرور غير متطابقتين.', 'vfPassDone': 'تم تغيير كلمة المرور. سجّل الدخول بكلمتك الجديدة.', 'vfNeedVerify': 'أكّد الرمز أولًا.', 'vfDoneT': 'تم تأكيد بريدك الإلكتروني بنجاح', 'vfDoneP': 'حسابك جاهز الآن.', 'vfEnter': 'الدخول إلى حسابي', 'msgExists': 'هذا البريد مسجّل مسبقًا. سجّل الدخول، أو استخدم "هل نسيت كلمة المرور؟".'});
+Object.assign(I18N.en,{'feeLabel': 'Withdrawal fee (2%)', 'netLabel': 'You will receive', 'errShort': 'Your balance is not enough', 'vfForgot': 'Forgot your password?', 'vfEyeSignup': 'Confirm your email', 'vfEyeReset': 'Password recovery', 'vfCodeTitle': 'Enter the verification code', 'vfSent': 'We sent the verification code to your email', 'vfConfirmSignup': 'Confirm email', 'vfConfirmReset': 'Confirm code', 'vfResend': 'Resend code', 'vfResendIn': 'You can resend in', 'vfResent': 'We sent you a new code.', 'vfEditEmail': 'Edit email', 'vfNeedAll': 'Enter the full code.', 'vfBad': 'The code is incorrect or expired. Check it or request a new one.', 'vfLocked': 'Too many wrong attempts. Wait a minute and try again.', 'vfDigit': 'Digit', 'vfForgotEy': 'Password recovery', 'vfForgotT': 'Forgot your password?', 'vfForgotP': 'Enter your email and we will send you a verification code.', 'vfSendCode': 'Send code', 'vfBackLogin': 'Back to log in', 'vfBadEmail': 'Enter a valid email address.', 'vfEmail': 'Email', 'vfNewT': 'New password', 'vfNewP': 'Choose a new password for your account.', 'vfPass1': 'New password', 'vfPass2': 'Confirm password', 'vfSavePass': 'Save password', 'vfPassShort': 'Password must be at least 8 characters.', 'vfPassMatch': 'Passwords do not match.', 'vfPassDone': 'Password changed. Log in with your new password.', 'vfNeedVerify': 'Verify the code first.', 'vfDoneT': 'Your email was confirmed successfully', 'vfDoneP': 'Your account is ready.', 'vfEnter': 'Go to my account', 'msgExists': 'This email is already registered. Log in, or use "Forgot your password?".'});
 let tradersTotal = 0;
 function renderStatic() {
+  renderFee();
+  if ($('view-verify') && !$('view-verify').classList.contains('hidden')) renderVerify();
   const ref = getRef();
   if ($('join-code')) { $('join-code').textContent = ref || ''; $('join-chip').classList.toggle('hidden', !ref); $('join-none').classList.toggle('hidden', Boolean(ref)); }
   const links = [[SUPPORT.whatsapp,'supWA'],[SUPPORT.telegram,'supTG'],[SUPPORT.email ? 'mailto:' + SUPPORT.email : '','supMail']].filter(x => x[0]);
@@ -1119,10 +1350,10 @@ const linkError0 = /error(_code|_description)?=/.test(location.hash);
 let confirmLanding = confirmLanding0;
 if (linkError0) setTimeout(() => { openAuth(); authMsg(t('msgLinkExpired')); try { history.replaceState(null, '', location.pathname + location.search); } catch {} }, 700);
 {
-  const hv = location.hash.replace('#', ''), valid = ['home','about','support','join','dashboard','deposit','withdraw','admin'];
+  const hv = location.hash.replace('#', ''), valid = ['home','about','support','join','verify','dashboard','deposit','withdraw','admin'];
   if (valid.includes(hv)) { pendingView = hv; }
   else if (new URLSearchParams(location.search).get('ref') && !confirmLanding0 && !linkError0) { joinFromRef = true; setView('join'); }
-  if (pendingView && ['home','about','support','join'].includes(pendingView)) { const v = pendingView; pendingView = null; setView(v); }
+  if (pendingView && ['home','about','support','join','verify'].includes(pendingView)) { const v = pendingView; pendingView = null; setView(v); }
 }
 function applyPendingView() {
   const v = pendingView; pendingView = null;
