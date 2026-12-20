@@ -31,6 +31,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var webView: WebView
     private lateinit var splashView: View
     private lateinit var offlineView: View
+    private var loadFailed = false
 
     private val navy = Color.rgb(13, 24, 34)
     private val mint = Color.rgb(47, 227, 184)
@@ -65,11 +66,13 @@ class MainActivity : ComponentActivity() {
             webViewClient = object : WebViewClient() {
                 override fun onPageStarted(view: WebView?, url: String?, favicon: android.graphics.Bitmap?) {
                     super.onPageStarted(view, url, favicon)
+                    loadFailed = false
                     if (offlineView.parent != null) root.removeView(offlineView)
                 }
 
                 override fun onPageFinished(view: WebView?, url: String?) {
                     super.onPageFinished(view, url)
+                    if (loadFailed) return
                     if (splashView.parent != null) root.removeView(splashView)
                     if (offlineView.parent != null) root.removeView(offlineView)
                     webView.visibility = View.VISIBLE
@@ -256,6 +259,7 @@ class MainActivity : ComponentActivity() {
     private fun showOffline() {
         runOnUiThread {
             if (!::root.isInitialized || !::offlineView.isInitialized) return@runOnUiThread
+            loadFailed = true
             if (splashView.parent != null) root.removeView(splashView)
             webView.visibility = View.GONE
             if (offlineView.parent == null) {
@@ -272,6 +276,7 @@ class MainActivity : ComponentActivity() {
             showOffline()
             return
         }
+        loadFailed = false
         if (offlineView.parent != null) root.removeView(offlineView)
         if (splashView.parent == null) {
             root.addView(splashView, FrameLayout.LayoutParams(
