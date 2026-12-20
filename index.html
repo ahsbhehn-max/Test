@@ -236,6 +236,31 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 #auth-forgot{justify-self:start;margin-top:4px}
 @media(prefers-reduced-motion:reduce){.otp-box,.otp-box.pop,.otp.shake,.check circle,.check path{animation:none!important;stroke-dashoffset:0!important}}
 
+/* verification pages: same identity as the email template */
+.vf-card{max-width:480px;padding:0;overflow:hidden;border-radius:22px;gap:0;background:#fff;box-shadow:0 10px 34px rgba(20,24,33,.08)}
+.vf-head{display:flex;align-items:center;gap:12px;background:#151515;padding:22px 26px}
+.vf-head .logo-img{width:48px;height:48px;border-radius:13px;box-shadow:none}
+.vf-head b{color:#fff;font-size:1.3rem;letter-spacing:.22em;font-weight:800}
+.vf-body{padding:28px 24px 26px;display:grid;gap:14px}
+.vf-body h1{font-size:1.6rem}
+.vf-foot{background:#151515;color:#aab2bd;font-size:.78rem;text-align:center;padding:16px 22px;line-height:1.7}
+.vf-card>.logo-img{display:none}
+.otp-box{background:#f1f4f6;border:2px solid #5fe6c8}
+.otp-box:focus{border-color:#1fc99f;background:#fff}
+.paste-btn{justify-self:center;display:inline-flex;align-items:center;gap:8px;border:1.5px solid #1fc99f;background:#effcf8;color:#0a6b58;font-weight:800;font-size:.95rem;padding:10px 20px;border-radius:999px;transition:background .15s,transform .1s}
+.paste-btn:hover{background:#dcf8ef}.paste-btn:active{transform:scale(.97)}
+.paste-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vf-note{background:#fff6dd;border-radius:12px;padding:12px 14px;font-size:.84rem;line-height:1.8;color:#6a5311;display:grid;gap:2px}
+.vf-note b{color:#0a6b58}
+.join-applied{text-align:center;color:#8be9d2;font-size:.82rem;font-weight:600}
+@media(min-width:941px){.vf-card{margin-top:24px}}
+
+/* desktop: top navigation only */
+.desktop-nav button{border:0;background:none;color:var(--ink);padding:10px 14px;font-size:15px;font-weight:600;white-space:nowrap;border-radius:999px;cursor:pointer}
+.desktop-nav button:hover{background:var(--bg)}.desktop-nav button.active{background:var(--black);color:#fff}
+.desktop-nav{gap:4px}
+@media(min-width:941px){.tabbar{display:none!important}body{padding-bottom:0}.desktop-nav{display:flex}}
+
 </style>
 </head>
 <body>
@@ -302,19 +327,20 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 </section>
 <section id="view-join" class="view hidden">
   <div class="promo"><span class="logo-img lg" aria-hidden="true"></span>
-    <div id="join-chip" class="invite"><small data-i18n="joinCode"></small><b id="join-code"></b></div>
+    <span class="eyebrow" data-i18n="joinEyebrow"></span>
     <h1 data-i18n="joinTitle"></h1><p data-i18n="joinText"></p>
-    <button id="join-start" class="btn btn-gold btn-full" type="button" data-i18n="joinBtn"></button></div>
+    <button id="join-start" class="btn btn-gold btn-full" type="button" data-i18n="joinBtn"></button>
+    <small id="join-applied" class="join-applied hidden" data-i18n="joinApplied"></small></div>
   <div class="home-section"><span class="eyebrow" data-i18n="joinWhy"></span><h2 data-i18n="joinWhyT"></h2>
     <div class="feature-grid"><article class="feature-card"><span class="feature-icon">◈</span><h3 data-i18n="jb1t"></h3><p data-i18n="jb1p"></p></article><article class="feature-card"><span class="feature-icon">⌁</span><h3 data-i18n="jb2t"></h3><p data-i18n="jb2p"></p></article><article class="feature-card"><span class="feature-icon">◎</span><h3 data-i18n="jb3t"></h3><p data-i18n="jb3p"></p></article></div></div>
   <div class="home-section"><span class="eyebrow" data-i18n="stepsEyebrow"></span><h2 data-i18n="stepsTitle"></h2>
     <div class="steps"><article class="step-card"><b>1</b><h3 data-i18n="step1t"></h3><p data-i18n="step1p"></p></article><article class="step-card"><b>2</b><h3 data-i18n="step2t"></h3><p data-i18n="step2p"></p></article><article class="step-card"><b>3</b><h3 data-i18n="step3t"></h3><p data-i18n="step3p"></p></article></div></div>
-  <p id="join-none" class="hidden" data-i18n="joinNone"></p>
-  
+    
 </section>
 <section id="view-verify" class="view hidden">
   <div class="vf-card">
-    <span class="logo-img lg" aria-hidden="true"></span>
+    <div class="vf-head"><span class="logo-img" aria-hidden="true"></span><b>VESTORA</b></div>
+    <div class="vf-body">
     <div id="vf-forgot" class="vf-panel hidden">
       <span class="eyebrow" data-i18n="vfForgotEy"></span><h1 data-i18n="vfForgotT"></h1><p data-i18n="vfForgotP"></p>
       <div id="vf-forgot-msg" class="auth-msg hidden" role="alert"></div>
@@ -326,9 +352,11 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
       <span id="vf-eyebrow" class="eyebrow"></span><h1 id="vf-title"></h1><p id="vf-sub"></p><p id="vf-email" class="vf-email" dir="ltr"></p>
       <div id="vf-msg" class="auth-msg hidden" role="alert"></div>
       <div id="otp-boxes" class="otp" dir="ltr"></div>
+      <button id="vf-paste" class="paste-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="2.5"/><path d="M9.5 5V4a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v1M9.5 11h5M9.5 15h5"/></svg><span data-i18n="vfPaste"></span></button>
       <button id="vf-confirm" class="btn btn-gold btn-full" type="button" disabled></button>
       <div class="vf-resend"><span id="vf-timer"></span><button id="vf-resend" class="text-button" type="button" disabled data-i18n="vfResend"></button></div>
       <button id="vf-edit" class="text-button" type="button" data-i18n="vfEditEmail"></button>
+      <div class="vf-note"><b data-i18n="vfValid"></b><span data-i18n="vfSecurity"></span></div>
     </div>
     <div id="vf-newpass" class="vf-panel hidden">
       <span class="eyebrow" data-i18n="vfEyeReset"></span><h1 data-i18n="vfNewT"></h1><p data-i18n="vfNewP"></p>
@@ -342,6 +370,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
       <h1 data-i18n="vfDoneT"></h1><p data-i18n="vfDoneP"></p>
       <button id="vf-enter" class="btn btn-gold btn-full" type="button" data-i18n="vfEnter"></button>
     </div>
+    <div class="vf-foot" data-i18n="footerText"></div>
   </div>
 </section>
 <section id="view-dashboard" class="view hidden">
@@ -762,7 +791,7 @@ function friendlyError(error) {
   if (/Invalid (withdrawal )?amount/i.test(message)) return t('errAmount');
   if (/must be signed in/i.test(message)) return t('errSignin');
   if (/Not authorized/i.test(message)) return t('errNotAuth');
-  if (/no active trading allocation/i.test(message)) return t('errNoAlloc');
+  if (/no active trading allocation|NO_ACTIVE_ALLOCATION/i.test(message)) return t('errNoAlloc');
   if (/loss cannot exceed/i.test(message)) return t('errLoss');
   if (/row-level security/i.test(message)) return t('msgMinDeposit');
   if (/function .* does not exist|could not find the function|schema cache/i.test(message)) return `${t('msgDbSetup')} (${message})`;
@@ -1270,6 +1299,25 @@ $('vf-newpass-save').addEventListener('click', async () => {
   finally { setBusy($('vf-newpass-save'), false); }
 });
 $('vf-enter').addEventListener('click', () => { vfClear(); setView('home'); });
+$('vf-paste').addEventListener('click', async () => {
+  vfMsg('vf-msg', '');
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.readText) throw new Error('clipboard unsupported');
+    const text = String(await navigator.clipboard.readText() || '');
+    const m = text.match(/(?:^|\D)(\d{6})(?:\D|$)/), digits = m ? m[1] : text.replace(/\D/g, '');
+    if (digits.length !== OTP_LENGTH) return vfMsg('vf-msg', t('vfPasteNone'));
+    clearBoxes(); fillCode(digits, 0);
+  } catch { vfMsg('vf-msg', t('vfPasteFail')); }
+});
+$('traders-body').addEventListener('click', async ev => {
+  const uid = ev.target?.dataset?.cancel; if (!uid || !isAdmin || busy) return;
+  if (!confirm(t('trCancelConfirm'))) return;
+  try {
+    const {error} = await sb.rpc('admin_cancel_trading', {p_user_id: uid});
+    if (error) throw error;
+    toast(t('trCancelDone')); await loadAdmin();
+  } catch (error) { toast(friendlyError(error)); }
+});
 function renderFee() {
   const el = $('withdraw-fee'), err = $('withdraw-err'); if (!el) return;
   const amt = Number($('withdraw-amount').value), ok = Number.isFinite(amt) && amt > 0, fee = ok ? amt * WITHDRAW_FEE : 0;
@@ -1280,12 +1328,14 @@ function renderFee() {
 $('withdraw-amount').addEventListener('input', renderFee);
 Object.assign(I18N.ar,{'feeLabel': 'رسوم السحب (2%)', 'netLabel': 'الصافي الذي ستستلمه', 'errShort': 'رصيدك غير كافٍ', 'vfForgot': 'هل نسيت كلمة المرور؟', 'vfEyeSignup': 'تأكيد البريد الإلكتروني', 'vfEyeReset': 'استعادة كلمة المرور', 'vfCodeTitle': 'أدخل رمز التحقق', 'vfSent': 'أرسلنا رمز التحقق إلى بريدك الإلكتروني', 'vfConfirmSignup': 'تأكيد البريد الإلكتروني', 'vfConfirmReset': 'تأكيد الرمز', 'vfResend': 'إعادة إرسال الكود', 'vfResendIn': 'يمكنك إعادة الإرسال بعد', 'vfResent': 'أرسلنا لك رمزًا جديدًا.', 'vfEditEmail': 'تعديل البريد الإلكتروني', 'vfNeedAll': 'أدخل الرمز كاملًا.', 'vfBad': 'الرمز غير صحيح أو منتهي الصلاحية. تحقق منه أو اطلب رمزًا جديدًا.', 'vfLocked': 'محاولات خاطئة كثيرة. انتظر دقيقة ثم حاول مجددًا.', 'vfDigit': 'الرقم', 'vfForgotEy': 'استعادة كلمة المرور', 'vfForgotT': 'نسيت كلمة المرور؟', 'vfForgotP': 'اكتب بريدك الإلكتروني وسنرسل لك رمز تحقق.', 'vfSendCode': 'إرسال الرمز', 'vfBackLogin': 'العودة لتسجيل الدخول', 'vfBadEmail': 'اكتب بريدًا إلكترونيًا صحيحًا.', 'vfEmail': 'البريد الإلكتروني', 'vfNewT': 'كلمة مرور جديدة', 'vfNewP': 'اختر كلمة مرور جديدة لحسابك.', 'vfPass1': 'كلمة المرور الجديدة', 'vfPass2': 'تأكيد كلمة المرور', 'vfSavePass': 'حفظ كلمة المرور', 'vfPassShort': 'كلمة المرور 8 أحرف على الأقل.', 'vfPassMatch': 'كلمتا المرور غير متطابقتين.', 'vfPassDone': 'تم تغيير كلمة المرور. سجّل الدخول بكلمتك الجديدة.', 'vfNeedVerify': 'أكّد الرمز أولًا.', 'vfDoneT': 'تم تأكيد بريدك الإلكتروني بنجاح', 'vfDoneP': 'حسابك جاهز الآن.', 'vfEnter': 'الدخول إلى حسابي', 'msgExists': 'هذا البريد مسجّل مسبقًا. سجّل الدخول، أو استخدم "هل نسيت كلمة المرور؟".'});
 Object.assign(I18N.en,{'feeLabel': 'Withdrawal fee (2%)', 'netLabel': 'You will receive', 'errShort': 'Your balance is not enough', 'vfForgot': 'Forgot your password?', 'vfEyeSignup': 'Confirm your email', 'vfEyeReset': 'Password recovery', 'vfCodeTitle': 'Enter the verification code', 'vfSent': 'We sent the verification code to your email', 'vfConfirmSignup': 'Confirm email', 'vfConfirmReset': 'Confirm code', 'vfResend': 'Resend code', 'vfResendIn': 'You can resend in', 'vfResent': 'We sent you a new code.', 'vfEditEmail': 'Edit email', 'vfNeedAll': 'Enter the full code.', 'vfBad': 'The code is incorrect or expired. Check it or request a new one.', 'vfLocked': 'Too many wrong attempts. Wait a minute and try again.', 'vfDigit': 'Digit', 'vfForgotEy': 'Password recovery', 'vfForgotT': 'Forgot your password?', 'vfForgotP': 'Enter your email and we will send you a verification code.', 'vfSendCode': 'Send code', 'vfBackLogin': 'Back to log in', 'vfBadEmail': 'Enter a valid email address.', 'vfEmail': 'Email', 'vfNewT': 'New password', 'vfNewP': 'Choose a new password for your account.', 'vfPass1': 'New password', 'vfPass2': 'Confirm password', 'vfSavePass': 'Save password', 'vfPassShort': 'Password must be at least 8 characters.', 'vfPassMatch': 'Passwords do not match.', 'vfPassDone': 'Password changed. Log in with your new password.', 'vfNeedVerify': 'Verify the code first.', 'vfDoneT': 'Your email was confirmed successfully', 'vfDoneP': 'Your account is ready.', 'vfEnter': 'Go to my account', 'msgExists': 'This email is already registered. Log in, or use "Forgot your password?".'});
+Object.assign(I18N.ar,{'vfPaste': 'Paste Code', 'vfPasteFail': 'تعذّر قراءة الحافظة. اضغط مطوّلًا على أول مربع ثم اختر لصق.', 'vfPasteNone': 'لا يوجد رمز من 6 أرقام في الحافظة.', 'vfValid': 'هذا الرمز صالح لمدة 10 دقائق.', 'vfSecurity': 'لا تشارك هذا الرمز مع أي شخص.', 'joinEyebrow': 'أهلًا وسهلًا', 'joinTitle': 'أهلًا بك في VESTORA', 'joinText': 'منصتك لمتابعة أموالك بوضوح وثقة. افتح حسابك بخطوات بسيطة، وشغّل أموالك بالمبلغ الذي تختاره، وتابع كل نتيجة يومًا بيوم.', 'joinBtn': 'ابدأ الآن', 'joinApplied': 'تم تطبيق دعوة صديقك تلقائيًا', 'trCancel': 'إلغاء التشغيل', 'trCancelConfirm': 'إلغاء التشغيل لهذا المشترك وإعادة مبلغه إلى رصيده المتاح؟', 'trCancelDone': 'تم إلغاء التشغيل.'});
+Object.assign(I18N.en,{'vfPaste': 'Paste Code', 'vfPasteFail': "Couldn't read the clipboard. Press and hold the first box and choose Paste.", 'vfPasteNone': 'No 6-digit code found in the clipboard.', 'vfValid': 'This code is valid for 10 minutes.', 'vfSecurity': 'Never share this code with anyone.', 'joinEyebrow': 'Welcome', 'joinTitle': 'Welcome to VESTORA', 'joinText': 'Your platform for following your funds with clarity and confidence. Open your account in a few simple steps, run the amount you choose, and follow every result day by day.', 'joinBtn': 'Get started', 'joinApplied': "Your friend's invitation was applied automatically", 'trCancel': 'Cancel trading', 'trCancelConfirm': "Cancel this subscriber's trading and return the amount to their available balance?", 'trCancelDone': 'Trading cancelled.'});
 let tradersTotal = 0;
 function renderStatic() {
   renderFee();
   if ($('view-verify') && !$('view-verify').classList.contains('hidden')) renderVerify();
   const ref = getRef();
-  if ($('join-code')) { $('join-code').textContent = ref || ''; $('join-chip').classList.toggle('hidden', !ref); $('join-none').classList.toggle('hidden', Boolean(ref)); }
+  if ($('join-applied')) $('join-applied').classList.toggle('hidden', !ref);
   const links = [[SUPPORT.whatsapp,'supWA'],[SUPPORT.telegram,'supTG'],[SUPPORT.email ? 'mailto:' + SUPPORT.email : '','supMail']].filter(x => x[0]);
   $('support-links').innerHTML = links.map(([href,key]) => `<a class="btn btn-outline" target="_blank" rel="noopener" href="${escapeHtml(href)}">${escapeHtml(t(key))}</a>`).join('');
   const rows = [['coName',COMPANY.name],['coLic',COMPANY.license],['coAuth',COMPANY.authority],['coAddr',COMPANY.address]].filter(x => x[1]);
@@ -1317,7 +1367,7 @@ async function loadTraders() {
     const list = data || [];
     tradersTotal = list.reduce((s, r) => s + Number(r.amount), 0);
     $('traders-total').textContent = `${t('trTotal')}: ${money(tradersTotal)}`;
-    $('traders-body').innerHTML = list.length ? list.map(r => `<tr><td dir="ltr">${escapeHtml(r.email)}<br><small>${escapeHtml(r.user_id)}</small></td><td>${escapeHtml(money(r.amount))}</td><td>${escapeHtml(dateText(r.since))}</td><td><button class="btn btn-small btn-outline" type="button" data-uid="${escapeHtml(r.user_id)}">${escapeHtml(t('trUse'))}</button></td></tr>`).join('') : `<tr><td colspan="4">${escapeHtml(t('trEmpty'))}</td></tr>`;
+    $('traders-body').innerHTML = list.length ? list.map(r => `<tr><td dir="ltr">${escapeHtml(r.email)}<br><small>${escapeHtml(r.user_id)}</small></td><td>${escapeHtml(money(r.amount))}</td><td>${escapeHtml(dateText(r.since))}</td><td class="table-actions"><button class="btn btn-small btn-outline" type="button" data-uid="${escapeHtml(r.user_id)}">${escapeHtml(t('trUse'))}</button><button class="btn btn-small btn-danger" type="button" data-cancel="${escapeHtml(r.user_id)}">${escapeHtml(t('trCancel'))}</button></td></tr>`).join('') : `<tr><td colspan="4">${escapeHtml(t('trEmpty'))}</td></tr>`;
     renderStatic();
   } catch (e) { console.warn('Traders load:', e.message); }
 }
@@ -1358,7 +1408,8 @@ if (linkError0) setTimeout(() => { openAuth(); authMsg(t('msgLinkExpired')); try
 function applyPendingView() {
   const v = pendingView; pendingView = null;
   if (confirmLanding) { confirmLanding = false; if (currentUser) { setView('home'); toast(t('msgConfirmed')); } return; }
-  if (joinFromRef && currentUser) { joinFromRef = false; setView('home'); return; }
+  const fromRef = joinFromRef; joinFromRef = false;   // only applies to the first session check after opening the invitation link
+  if (fromRef && currentUser) { setView('home'); return; }
   if (!v) return;
   if (['dashboard','deposit','withdraw'].includes(v) && !currentUser) return;
   if (v === 'admin' && !isAdmin) return;
