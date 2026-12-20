@@ -2,6 +2,8 @@ package com.vestora.app
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.graphics.Color
 import android.graphics.Typeface
 import android.net.ConnectivityManager
@@ -13,6 +15,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.webkit.SslErrorHandler
 import android.webkit.WebChromeClient
+import android.webkit.JavascriptInterface
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
@@ -32,6 +35,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var splashView: View
     private lateinit var offlineView: View
     private var loadFailed = false
+    private lateinit var clipboardManager: ClipboardManager
     private val supportedLanguages = setOf("ar", "en", "fr", "es", "it", "ru")
 
     private val navy = Color.rgb(13, 24, 34)
@@ -47,6 +51,8 @@ class MainActivity : ComponentActivity() {
         window.navigationBarColor = navy
         @Suppress("DEPRECATION")
         window.decorView.systemUiVisibility = 0
+
+        clipboardManager = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
 
         root = FrameLayout(this).apply {
             setBackgroundColor(navy)
@@ -64,9 +70,11 @@ class MainActivity : ComponentActivity() {
             settings.javaScriptCanOpenWindowsAutomatically = false
             settings.setSupportMultipleWindows(false)
             webChromeClient = WebChromeClient()
+            addJavascriptInterface(AppClipboardBridge(), "AndroidClipboard")
             webViewClient = object : WebViewClient() {
                 override fun onPageStarted(view: WebView?, url: String?, favicon: android.graphics.Bitmap?) {
                     super.onPageStarted(view, url, favicon)
+                    installClipboardSupport(view)
                     loadFailed = false
                     if (offlineView.parent != null) root.removeView(offlineView)
                 }
@@ -276,6 +284,59 @@ class MainActivity : ComponentActivity() {
             "retry" to mapOf("ar" to "إعادة المحاولة", "en" to "Try again", "fr" to "Réessayer", "es" to "Reintentar", "it" to "Riprova", "ru" to "Повторить")
         )
         return strings[key]?.get(language) ?: strings[key]?.get("en") ?: key
+    }
+
+
+    private inner class AppClipboardBridge {
+        @JavascriptInterface
+        fun copyText(value: String?): Boolean {
+            return try {
+                clipboardManager.setPrimaryClip(ClipData.newPlainText("VESTORA", value.orEmpty()))
+                true
+            } catch (_: Exception) {
+                false
+            }
+        }
+
+        @JavascriptInterface
+        fun readText(): String {
+            return try {
+                if (clipboardManager.hasPrimaryClip()) {
+                    clipboardManager.primaryClip?.getItemAt(0)?.coerceToText(this@MainActivity)?.toString().orEmpty()
+                } else ""
+            } catch (_: Exception) {
+                ""
+            }
+        }
+    }
+
+    private fun installClipboardSupport(view: WebView?) {
+        val script = """
+            (function() {
+              try {
+                const bridge = window.AndroidClipboard;
+                if (!bridge) return;
+                const clipboard = {
+                  writeText: function(value) {
+                    return new Promise(function(resolve, reject) {
+                      try {
+                        if (bridge.copyText(String(value)) === true) resolve();
+                        else reject(new Error('Clipboard write failed'));
+                      } catch (error) { reject(error); }
+                    });
+                  },
+                  readText: function() {
+                    return Promise.resolve(bridge.readText());
+                  }
+                };
+                Object.defineProperty(navigator, 'clipboard', {
+                  configurable: true,
+                  value: clipboard
+                });
+              } catch (error) {}
+            })();
+        """.trimIndent()
+        view?.evaluateJavascript(script, null)
     }
 
     private fun showOffline() {
