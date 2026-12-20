@@ -197,7 +197,7 @@ html[dir=rtl] .lock-bar i{margin-inline-start:0}
 .input-suffix .field{padding-inline-end:118px}
 .max-btn{position:absolute;inset-inline-end:62px;border:0;background:rgba(47,227,184,.2);color:#0a6b58;font-weight:800;font-size:.8rem;padding:6px 12px;border-radius:999px}
 .max-btn:hover{background:rgba(47,227,184,.35)}
-#deposit-amount,#withdraw-amount,#res-pnl,#dist-pct{padding-inline-end:68px}
+#deposit-amount,#res-pnl,#dist-pct{padding-inline-end:68px}
 html{color-scheme:light}
 
 input[type=number]{-moz-appearance:textfield;appearance:textfield}
@@ -329,7 +329,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 <section id="view-withdraw" class="view hidden">
       <div class="page-heading"><span class="eyebrow" data-i18n="withdrawEyebrow"></span><h1 data-i18n="withdrawTitle"></h1><p data-i18n="withdrawIntro"></p></div>
       <div class="panel form-panel">
-        <label><span data-i18n="amountLabel"></span><div class="input-suffix"><input id="withdraw-amount" class="field" type="number" min="25" step="0.01" inputmode="decimal" placeholder="25"><span>USDT</span></div><small class="hint" data-i18n="minWithdrawHint"></small></label>
+        <label><span data-i18n="amountLabel"></span><div class="input-suffix"><input id="withdraw-amount" class="field" type="number" min="25" step="0.01" inputmode="decimal" placeholder="25"><button id="withdraw-max" class="max-btn" type="button" data-i18n="allMax"></button><span>USDT</span></div><small class="hint" data-i18n="minWithdrawHint"></small></label>
         <label><span data-i18n="networkLabel"></span><select id="withdraw-network" class="field"><option value="TRC20">USDT · TRC20</option><option value="ERC20">USDT · ERC20</option><option value="BEP20">USDT · BEP20</option></select></label>
         <label><span data-i18n="withdrawWalletLabel"></span><input id="withdraw-address" class="field" type="text" dir="ltr" autocomplete="off" placeholder="Wallet address"></label>
         <div class="warning-note"><b data-i18n="withdrawWarningTitle"></b> <span data-i18n="withdrawWarningText"></span></div>
@@ -561,13 +561,13 @@ function setView(name) {
   }
   document.querySelectorAll('.view').forEach(el => el.classList.add('hidden'));
   view.classList.remove('hidden');
-  try { history.replaceState(null, '', location.pathname + location.search + '#' + name); } catch {}
+  try { if (!/access_token|error=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search + '#' + name); } catch {}
   document.querySelectorAll('[data-view]').forEach(el => el.classList.toggle('active', el.dataset.view === name));
   $('mobile-nav').classList.remove('open');
   $('menu-toggle').setAttribute('aria-expanded', 'false');
   window.scrollTo({top:0, behavior:'smooth'});
   if (name === 'join') renderStatic();
-  if (name === 'dashboard') loadDashboard();
+  if (name === 'dashboard' || name === 'withdraw') loadDashboard();
   if (name === 'admin') loadAdmin();
 }
 
@@ -631,7 +631,7 @@ $('auth-form').addEventListener('submit', async event => {
   try {
     let result;
     if (signupMode) {
-      result = await sb.auth.signUp({email, password, options:{data:{full_name:fullName,referral_code:($('auth-ref').value.trim() || getRef())}}});
+      result = await sb.auth.signUp({email, password, options:{emailRedirectTo:location.origin + location.pathname, data:{full_name:fullName,referral_code:($('auth-ref').value.trim() || getRef())}}});
       if (result.error) throw result.error;
       if (result.data.session) {
         $('auth-dialog').close();
@@ -935,6 +935,11 @@ $('alloc-max').addEventListener('click', () => {
   if (v <= 0) return toast(t('allocNoFunds'));
   $('alloc-amount').value = v;
 });
+$('withdraw-max').addEventListener('click', () => {
+  const v = Math.floor(Math.max(0, availableNow) * 100) / 100;
+  if (v <= 0) return toast(t('withNoFunds'));
+  $('withdraw-amount').value = v;
+});
 $('alloc-start').addEventListener('click', async () => {
   if (!currentUser) return toast(t('msgLoginFirst'));
   const amount = Number($('alloc-amount').value);
@@ -1035,6 +1040,10 @@ Object.assign(I18N.ar,{errDupTx:'رقم المعاملة (TxID) هذا مسجّ�
 Object.assign(I18N.en,{errDupTx:'This transaction ID is already registered. Check the ID and do not resubmit a deposit request you already sent.',errBalance:'Your available balance is not enough for this amount. Funds in a trading cycle return to your balance automatically when the timer ends.',errAddress:'The wallet address is not valid for this network. Check it and try again.',errNetworkName:'This network is not supported.',errAmount:'The amount is not valid.',errSignin:'Please log in first.',errNotAuth:'You do not have permission for this action.',errNoAlloc:'This user has no funds in trading.',errLoss:'A loss cannot exceed the amount in trading.',errDupResult:'A result is already recorded for this user on this date.'});
 Object.assign(I18N.ar,{'joinTitle': 'دعوة إلى VESTORA', 'joinText': 'أنشئ حسابك وتابع أموالك بشفافية', 'colDep': 'إيداعاته', 'allMax': 'الكل', 'allocNoFunds': 'لا يوجد رصيد متاح للتشغيل.'});
 Object.assign(I18N.en,{'joinTitle': 'You are invited to VESTORA', 'joinText': 'Create your account and follow your funds transparently', 'colDep': 'Deposits', 'allMax': 'All', 'allocNoFunds': 'No available balance to run.'});
+Object.assign(I18N.ar,{msgConfirmed:'تم تأكيد بريدك الإلكتروني. أهلًا بك في VESTORA!',msgLinkExpired:'انتهت صلاحية الرابط أو استُخدم من قبل. سجّل الدخول، أو أنشئ حسابًا من جديد.'});
+Object.assign(I18N.en,{msgConfirmed:'Your email is confirmed. Welcome to VESTORA!',msgLinkExpired:'This link has expired or was already used. Log in, or create your account again.'});
+Object.assign(I18N.ar,{withNoFunds:'لا يوجد رصيد متاح للسحب.'});
+Object.assign(I18N.en,{withNoFunds:'No available balance to withdraw.'});
 const MIN_DEPOSIT = 50, MIN_WITHDRAW = 25;
 Object.assign(I18N.ar,{referralEarnings:'إجمالي أرباح الإحالة',refRemaining:'الأرباح المتبقية',msgMinDeposit:'الحد الأدنى للإيداع 50 دولار (USDT).',msgMinWithdraw:'الحد الأدنى للسحب 25 دولار (USDT).',minDepositHint:'الحد الأدنى للإيداع 50 دولار (USDT).',minWithdrawHint:'الحد الأدنى للسحب 25 دولار (USDT).'});
 Object.assign(I18N.en,{referralEarnings:'Total referral earnings',refRemaining:'Remaining earnings',msgMinDeposit:'The minimum deposit is 50 USDT.',msgMinWithdraw:'The minimum withdrawal is 25 USDT.',minDepositHint:'The minimum deposit is 50 USDT.',minWithdrawHint:'The minimum withdrawal is 25 USDT.'});
@@ -1105,14 +1114,19 @@ $('dist-submit').addEventListener('click', async () => {
 const _loadAdminBase2 = loadAdmin;
 loadAdmin = async function() { await _loadAdminBase2(); await Promise.all([loadTraders(), loadTickets()]); };
 let pendingView = null, joinFromRef = false;
+const confirmLanding0 = /access_token=|type=(signup|magiclink|email_change|invite)/.test(location.hash);
+const linkError0 = /error(_code|_description)?=/.test(location.hash);
+let confirmLanding = confirmLanding0;
+if (linkError0) setTimeout(() => { openAuth(); authMsg(t('msgLinkExpired')); try { history.replaceState(null, '', location.pathname + location.search); } catch {} }, 700);
 {
   const hv = location.hash.replace('#', ''), valid = ['home','about','support','join','dashboard','deposit','withdraw','admin'];
   if (valid.includes(hv)) { pendingView = hv; }
-  else if (new URLSearchParams(location.search).get('ref')) { joinFromRef = true; setView('join'); }
+  else if (new URLSearchParams(location.search).get('ref') && !confirmLanding0 && !linkError0) { joinFromRef = true; setView('join'); }
   if (pendingView && ['home','about','support','join'].includes(pendingView)) { const v = pendingView; pendingView = null; setView(v); }
 }
 function applyPendingView() {
   const v = pendingView; pendingView = null;
+  if (confirmLanding) { confirmLanding = false; if (currentUser) { setView('home'); toast(t('msgConfirmed')); } return; }
   if (joinFromRef && currentUser) { joinFromRef = false; setView('home'); return; }
   if (!v) return;
   if (['dashboard','deposit','withdraw'].includes(v) && !currentUser) return;
