@@ -31,6 +31,7 @@ jobs:
             case "$key" in
               ANDROID_KEYSTORE_BASE64|ANDROID_KEYSTORE_PASSWORD|ANDROID_KEY_ALIAS|ANDROID_KEY_PASSWORD)
                 printf '%s=%s\n' "$key" "$value" >> "$GITHUB_ENV"
+                export "$key=$value"
                 ;;
             esac
           done <<< "$VESTORA_SIGNING_CONFIG"
