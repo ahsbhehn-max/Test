@@ -261,6 +261,12 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .desktop-nav{gap:4px}
 @media(min-width:941px){.tabbar{display:none!important}body{padding-bottom:0}.desktop-nav{display:flex}}
 
+.reply-body{display:grid;gap:12px}.reply-body label{display:grid;gap:7px;font-weight:700;font-size:.9rem}.reply-body h2{margin:0}
+.reply-meta{margin:0!important;color:var(--muted);text-align:start!important}
+.reply-orig{background:var(--bg);border-radius:12px;padding:12px 14px;white-space:pre-wrap;max-height:150px;overflow:auto;font-size:.92rem}
+.reply-quote{margin-top:6px;padding:8px 10px;background:#effcf8;border-radius:10px;font-size:.85rem}
+textarea.field{min-height:120px}
+
 </style>
 </head>
 <body>
@@ -329,8 +335,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   <div class="promo"><span class="logo-img lg" aria-hidden="true"></span>
     <span class="eyebrow" data-i18n="joinEyebrow"></span>
     <h1 data-i18n="joinTitle"></h1><p data-i18n="joinText"></p>
-    <button id="join-start" class="btn btn-gold btn-full" type="button" data-i18n="joinBtn"></button>
-    <small id="join-applied" class="join-applied hidden" data-i18n="joinApplied"></small></div>
+    <button id="join-start" class="btn btn-gold btn-full" type="button" data-i18n="joinBtn"></button></div>
   <div class="home-section"><span class="eyebrow" data-i18n="joinWhy"></span><h2 data-i18n="joinWhyT"></h2>
     <div class="feature-grid"><article class="feature-card"><span class="feature-icon">◈</span><h3 data-i18n="jb1t"></h3><p data-i18n="jb1p"></p></article><article class="feature-card"><span class="feature-icon">⌁</span><h3 data-i18n="jb2t"></h3><p data-i18n="jb2p"></p></article><article class="feature-card"><span class="feature-icon">◎</span><h3 data-i18n="jb3t"></h3><p data-i18n="jb3p"></p></article></div></div>
   <div class="home-section"><span class="eyebrow" data-i18n="stepsEyebrow"></span><h2 data-i18n="stepsTitle"></h2>
@@ -352,7 +357,6 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
       <span id="vf-eyebrow" class="eyebrow"></span><h1 id="vf-title"></h1><p id="vf-sub"></p><p id="vf-email" class="vf-email" dir="ltr"></p>
       <div id="vf-msg" class="auth-msg hidden" role="alert"></div>
       <div id="otp-boxes" class="otp" dir="ltr"></div>
-      <button id="vf-paste" class="paste-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="2.5"/><path d="M9.5 5V4a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v1M9.5 11h5M9.5 15h5"/></svg><span data-i18n="vfPaste"></span></button>
       <button id="vf-confirm" class="btn btn-gold btn-full" type="button" disabled></button>
       <div class="vf-resend"><span id="vf-timer"></span><button id="vf-resend" class="text-button" type="button" disabled data-i18n="vfResend"></button></div>
       <button id="vf-edit" class="text-button" type="button" data-i18n="vfEditEmail"></button>
@@ -370,7 +374,6 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
       <h1 data-i18n="vfDoneT"></h1><p data-i18n="vfDoneP"></p>
       <button id="vf-enter" class="btn btn-gold btn-full" type="button" data-i18n="vfEnter"></button>
     </div>
-    <div class="vf-foot" data-i18n="footerText"></div>
   </div>
 </section>
 <section id="view-dashboard" class="view hidden">
@@ -454,12 +457,22 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 <div class="panel"><div class="section-heading table-title-row"><div><h2 data-i18n="trTitle"></h2><p data-i18n="trNote"></p></div><strong id="traders-total"></strong></div>
 <div class="table-wrap"><table><thead><tr><th data-i18n="userCol"></th><th data-i18n="amountCol"></th><th data-i18n="dateCol"></th><th></th></tr></thead><tbody id="traders-body"></tbody></table></div></div>
 <div class="panel"><div class="section-heading table-title-row"><div><h2 data-i18n="tkTitle"></h2></div></div>
-<div class="table-wrap"><table><thead><tr><th data-i18n="dateCol"></th><th data-i18n="supName"></th><th data-i18n="supMsg"></th></tr></thead><tbody id="tickets-body"></tbody></table></div></div>
+<div class="table-wrap"><table><thead><tr><th data-i18n="dateCol"></th><th data-i18n="supName"></th><th data-i18n="supMsg"></th><th data-i18n="trStatus"></th><th></th></tr></thead><tbody id="tickets-body"></tbody></table></div></div>
 </section>
 </main>
 <footer><span class="foot-brand"><span class="logo-img xs" aria-hidden="true"></span><b>VESTORA</b></span><span data-i18n="footerText"></span><span class="foot-links"><button class="text-button" data-view="about" data-i18n="navAbout"></button><button class="text-button" data-view="support" data-i18n="navSupport"></button></span></footer>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-<dialog id="team-dialog" class="auth-dialog">
+<dialog id="reply-dialog" class="auth-dialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <div class="reply-body">
+      <div class="eyebrow" data-i18n="tkTitle"></div><h2 id="reply-name"></h2><p id="reply-email" class="reply-meta" dir="ltr"></p>
+      <div id="reply-orig" class="reply-orig" dir="auto"></div>
+      <label><span data-i18n="replyLabel"></span><textarea id="reply-text" class="field" rows="6" dir="auto"></textarea></label>
+      <p class="hint" data-i18n="replyHint"></p>
+      <button id="reply-send" class="btn btn-gold btn-full" type="button" data-i18n="replySend"></button>
+    </div>
+  </dialog>
+  <dialog id="team-dialog" class="auth-dialog">
     <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
     <div class="eyebrow" data-i18n="referralTitle"></div><h2 data-i18n="teamTitle"></h2><p data-i18n="teamNote"></p>
     <div class="table-wrap"><table><thead><tr><th data-i18n="colName"></th><th data-i18n="colMail"></th><th data-i18n="colDep"></th><th data-i18n="colEarn"></th></tr></thead><tbody id="team-body"></tbody></table></div>
@@ -1127,6 +1140,7 @@ document.addEventListener('click', async event => {
 
 
 // ===== v6: config, new pages, admin distribution =====
+const MAIL_FUNCTION = 'bright-responder';   // slug of the Edge Function that sends support emails (Supabase > Edge Functions)
 const SUPPORT = {whatsapp:'', telegram:'', email:''};   // e.g. whatsapp:'https://wa.me/NUMBER', telegram:'https://t.me/name', email:'support@example.com'
 const COMPANY = {name:'', license:'', authority:'', address:''}; // shown on the About page only when filled in
 Object.assign(I18N.ar,{navAbout:'من نحن',navSupport:'الدعم',ctaOpen:'افتح حساب',aboutEyebrow:'من نحن',aboutTitle:'منصة لمتابعة الحساب وتشغيل الأموال بشفافية',aboutP1:'VESTORA منصة تتيح لك إيداع USDT، وتحديد المبلغ الذي تريد تشغيله، وإيقافه في أي وقت، ومتابعة نتائج حسابك اليومية.',aboutP2:'لا نعد بأرباح ثابتة. كل نتيجة، ربحًا كانت أم خسارة، تُسجَّل بإثبات من كشف الحساب، ويحتفظ سجل التدقيق بمن سجّلها ومتى.',aboutP3:'التداول ينطوي على مخاطر، وقد تخسر جزءًا من رأس المال أو كله. لا تُودِع إلا ما تستطيع تحمّل خسارته.',aboutValues:'ما نلتزم به',val1:'شفافية النتائج',val1p:'كل نتيجة مرتبطة بإثبات وسجل تدقيق.',val2:'تحكم كامل',val2p:'تبدأ التشغيل وتوقفه وقتما شئت.',val3:'لا وعود أرباح',val3p:'لا نسب مضمونة ولا ثابتة.',companyTitle:'بيانات الشركة',coName:'الاسم',coLic:'رقم الترخيص',coAuth:'الجهة المرخِّصة',coAddr:'العنوان',supportEyebrow:'الدعم',supportTitle:'كيف نساعدك؟',supportIntro:'اكتب لنا رسالتك وسنرد عليك بأقرب وقت.',supName:'الاسم',supEmail:'البريد الإلكتروني',supMsg:'رسالتك',supSend:'إرسال',supOk:'وصلتنا رسالتك. شكرًا لك.',supNeed:'عبّئ الاسم والبريد والرسالة.',supWA:'واتساب',supTG:'تيليغرام',supMail:'بريد الدعم',joinEyebrow:'دعوة صديق',joinTitle:'انضم عبر دعوة',joinText:'تمت دعوتك للانضمام إلى VESTORA. أنشئ حسابك ليُسجَّل كود الدعوة تلقائيًا.',joinCode:'كود الدعوة',joinBtn:'أنشئ حسابك',joinNone:'لا يوجد كود دعوة بالرابط. يمكنك إنشاء حساب عادي.',trTitle:'المشتركون قيد التشغيل',trNote:'المشتركون الذين لديهم مبلغ مشغّل حاليًا.',trTotal:'الإجمالي',trEmpty:'لا يوجد مشتركون قيد التشغيل.',trUse:'اختيار',distTitle:'توزيع نتيجة على كل المشتركين',distNote:'أدخل نسبة النتيجة (ربح موجب أو خسارة سالبة)، وتُطبَّق على المبلغ المشغّل لكل مشترك. الإثبات إلزامي.',distPct:'النسبة',distBtn:'توزيع النتيجة',distPreview:'التأثير الكلي المتوقع',distDone:'تم التوزيع على (مشترك):',distNeed:'أدخل التاريخ والنسبة والإثبات.',tkTitle:'رسائل الدعم'});
@@ -1170,7 +1184,7 @@ function buildBoxes() {
   const wrap = $('otp-boxes'); wrap.innerHTML = ''; wrap.style.setProperty('--n', OTP_LENGTH);
   for (let i = 0; i < OTP_LENGTH; i++) {
     const inp = document.createElement('input');
-    inp.type = 'text'; inp.inputMode = 'numeric'; inp.maxLength = 1; inp.className = 'otp-box'; inp.dataset.i = String(i);
+    inp.type = 'text'; inp.inputMode = 'numeric'; inp.className = 'otp-box'; inp.dataset.i = String(i);
     inp.autocomplete = i === 0 ? 'one-time-code' : 'off'; inp.setAttribute('aria-label', `${t('vfDigit')} ${i + 1}`);
     wrap.appendChild(inp);
   }
@@ -1184,8 +1198,8 @@ function fillCode(digits, start) {
 }
 $('otp-boxes').addEventListener('input', ev => {
   const el = ev.target; if (!el.classList?.contains('otp-box')) return;
-  const digits = el.value.replace(/\D/g, ''), i = Number(el.dataset.i);
-  if (digits.length > 1) return fillCode(digits, i);
+  const raw = el.value, i = Number(el.dataset.i), full = raw.match(/(?:^|\D)(\d{6})(?:\D|$)/), digits = full ? full[1] : raw.replace(/\D/g, '');
+  if (digits.length > 1) return fillCode(digits, full ? 0 : i);   // pasted / auto-filled code: one digit per box
   el.value = digits.slice(-1);
   if (el.value) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); otpBoxes()[i + 1]?.focus(); }
   vfMsg('vf-msg', ''); $('otp-boxes').classList.remove('err'); checkComplete();
@@ -1198,7 +1212,11 @@ $('otp-boxes').addEventListener('keydown', ev => {
   else if (ev.key === 'ArrowRight' && i < OTP_LENGTH - 1) { ev.preventDefault(); bs[i + 1].focus(); }
   else if (ev.key === 'Enter') { ev.preventDefault(); $('vf-confirm').click(); }
 });
-$('otp-boxes').addEventListener('paste', ev => { ev.preventDefault(); fillCode(((ev.clipboardData || window.clipboardData).getData('text') || '').replace(/\D/g, ''), 0); });
+$('otp-boxes').addEventListener('paste', ev => {
+  ev.preventDefault();
+  const txt = (ev.clipboardData || window.clipboardData).getData('text') || '', full = txt.match(/(?:^|\D)(\d{6})(?:\D|$)/);
+  fillCode(full ? full[1] : txt.replace(/\D/g, ''), 0);
+});
 $('otp-boxes').addEventListener('focusin', ev => { if (ev.target.classList?.contains('otp-box')) ev.target.select?.(); });
 let vfTimerId = null;
 function tickResend() {
@@ -1299,16 +1317,6 @@ $('vf-newpass-save').addEventListener('click', async () => {
   finally { setBusy($('vf-newpass-save'), false); }
 });
 $('vf-enter').addEventListener('click', () => { vfClear(); setView('home'); });
-$('vf-paste').addEventListener('click', async () => {
-  vfMsg('vf-msg', '');
-  try {
-    if (!navigator.clipboard || !navigator.clipboard.readText) throw new Error('clipboard unsupported');
-    const text = String(await navigator.clipboard.readText() || '');
-    const m = text.match(/(?:^|\D)(\d{6})(?:\D|$)/), digits = m ? m[1] : text.replace(/\D/g, '');
-    if (digits.length !== OTP_LENGTH) return vfMsg('vf-msg', t('vfPasteNone'));
-    clearBoxes(); fillCode(digits, 0);
-  } catch { vfMsg('vf-msg', t('vfPasteFail')); }
-});
 $('traders-body').addEventListener('click', async ev => {
   const uid = ev.target?.dataset?.cancel; if (!uid || !isAdmin || busy) return;
   if (!confirm(t('trCancelConfirm'))) return;
@@ -1330,12 +1338,13 @@ Object.assign(I18N.ar,{'feeLabel': 'رسوم السحب (2%)', 'netLabel': 'ال
 Object.assign(I18N.en,{'feeLabel': 'Withdrawal fee (2%)', 'netLabel': 'You will receive', 'errShort': 'Your balance is not enough', 'vfForgot': 'Forgot your password?', 'vfEyeSignup': 'Confirm your email', 'vfEyeReset': 'Password recovery', 'vfCodeTitle': 'Enter the verification code', 'vfSent': 'We sent the verification code to your email', 'vfConfirmSignup': 'Confirm email', 'vfConfirmReset': 'Confirm code', 'vfResend': 'Resend code', 'vfResendIn': 'You can resend in', 'vfResent': 'We sent you a new code.', 'vfEditEmail': 'Edit email', 'vfNeedAll': 'Enter the full code.', 'vfBad': 'The code is incorrect or expired. Check it or request a new one.', 'vfLocked': 'Too many wrong attempts. Wait a minute and try again.', 'vfDigit': 'Digit', 'vfForgotEy': 'Password recovery', 'vfForgotT': 'Forgot your password?', 'vfForgotP': 'Enter your email and we will send you a verification code.', 'vfSendCode': 'Send code', 'vfBackLogin': 'Back to log in', 'vfBadEmail': 'Enter a valid email address.', 'vfEmail': 'Email', 'vfNewT': 'New password', 'vfNewP': 'Choose a new password for your account.', 'vfPass1': 'New password', 'vfPass2': 'Confirm password', 'vfSavePass': 'Save password', 'vfPassShort': 'Password must be at least 8 characters.', 'vfPassMatch': 'Passwords do not match.', 'vfPassDone': 'Password changed. Log in with your new password.', 'vfNeedVerify': 'Verify the code first.', 'vfDoneT': 'Your email was confirmed successfully', 'vfDoneP': 'Your account is ready.', 'vfEnter': 'Go to my account', 'msgExists': 'This email is already registered. Log in, or use "Forgot your password?".'});
 Object.assign(I18N.ar,{'vfPaste': 'Paste Code', 'vfPasteFail': 'تعذّر قراءة الحافظة. اضغط مطوّلًا على أول مربع ثم اختر لصق.', 'vfPasteNone': 'لا يوجد رمز من 6 أرقام في الحافظة.', 'vfValid': 'هذا الرمز صالح لمدة 10 دقائق.', 'vfSecurity': 'لا تشارك هذا الرمز مع أي شخص.', 'joinEyebrow': 'أهلًا وسهلًا', 'joinTitle': 'أهلًا بك في VESTORA', 'joinText': 'منصتك لمتابعة أموالك بوضوح وثقة. افتح حسابك بخطوات بسيطة، وشغّل أموالك بالمبلغ الذي تختاره، وتابع كل نتيجة يومًا بيوم.', 'joinBtn': 'ابدأ الآن', 'joinApplied': 'تم تطبيق دعوة صديقك تلقائيًا', 'trCancel': 'إلغاء التشغيل', 'trCancelConfirm': 'إلغاء التشغيل لهذا المشترك وإعادة مبلغه إلى رصيده المتاح؟', 'trCancelDone': 'تم إلغاء التشغيل.'});
 Object.assign(I18N.en,{'vfPaste': 'Paste Code', 'vfPasteFail': "Couldn't read the clipboard. Press and hold the first box and choose Paste.", 'vfPasteNone': 'No 6-digit code found in the clipboard.', 'vfValid': 'This code is valid for 10 minutes.', 'vfSecurity': 'Never share this code with anyone.', 'joinEyebrow': 'Welcome', 'joinTitle': 'Welcome to VESTORA', 'joinText': 'Your platform for following your funds with clarity and confidence. Open your account in a few simple steps, run the amount you choose, and follow every result day by day.', 'joinBtn': 'Get started', 'joinApplied': "Your friend's invitation was applied automatically", 'trCancel': 'Cancel trading', 'trCancelConfirm': "Cancel this subscriber's trading and return the amount to their available balance?", 'trCancelDone': 'Trading cancelled.'});
+Object.assign(I18N.ar,{'replyLabel': 'الرد', 'replySend': 'إرسال الرد', 'replyHint': 'يُرسل الرد للعميل ببريد إنجليزي بتصميم VESTORA، فاكتبه بالإنجليزية.', 'replyNeed': 'اكتب نص الرد أولًا.', 'replySent': 'تم إرسال الرد.', 'replySavedNoMail': 'تم حفظ الرد لكن تعذّر إرسال الإيميل. تأكد من إعداد دالة الإيميل ثم أعد الإرسال.', 'tkNew': 'جديدة', 'tkReplied': 'تم الرد', 'tkNotEmailed': 'لم يُرسل الإيميل', 'tkReply': 'ردّ', 'tkResend': 'إعادة إرسال', 'trStatus': 'الحالة'});
+Object.assign(I18N.en,{'replyLabel': 'Reply', 'replySend': 'Send reply', 'replyHint': 'The reply is emailed to the customer in an English VESTORA template, so write it in English.', 'replyNeed': 'Write the reply first.', 'replySent': 'Reply sent.', 'replySavedNoMail': 'Reply saved but the email could not be sent. Check the mail function setup, then resend.', 'tkNew': 'New', 'tkReplied': 'Replied', 'tkNotEmailed': 'Email not sent', 'tkReply': 'Reply', 'tkResend': 'Resend email', 'trStatus': 'Status'});
 let tradersTotal = 0;
 function renderStatic() {
   renderFee();
   if ($('view-verify') && !$('view-verify').classList.contains('hidden')) renderVerify();
   const ref = getRef();
-  if ($('join-applied')) $('join-applied').classList.toggle('hidden', !ref);
   const links = [[SUPPORT.whatsapp,'supWA'],[SUPPORT.telegram,'supTG'],[SUPPORT.email ? 'mailto:' + SUPPORT.email : '','supMail']].filter(x => x[0]);
   $('support-links').innerHTML = links.map(([href,key]) => `<a class="btn btn-outline" target="_blank" rel="noopener" href="${escapeHtml(href)}">${escapeHtml(t(key))}</a>`).join('');
   const rows = [['coName',COMPANY.name],['coLic',COMPANY.license],['coAuth',COMPANY.authority],['coAddr',COMPANY.address]].filter(x => x[1]);
@@ -1354,8 +1363,9 @@ $('sup-send').addEventListener('click', async () => {
   if (!name || !email || msg.length < 3) return toast(t('supNeed'));
   setBusy($('sup-send'), true);
   try {
-    const {error} = await sb.rpc('submit_support', {p_name:name, p_email:email, p_message:msg});
+    const {data: ticketId, error} = await sb.rpc('submit_support', {p_name:name, p_email:email, p_message:msg});
     if (error) throw error;
+    if (ticketId) Promise.resolve(sb.functions.invoke(MAIL_FUNCTION, {body:{type:'ack', ticket_id:ticketId}})).catch(() => {});   // acknowledgement email (English); silent if the mail function is not set up
     $('sup-msg').value = ''; toast(t('supOk'));
   } catch (error) { toast(friendlyError(error)); }
   finally { setBusy($('sup-send'), false); }
@@ -1371,13 +1381,48 @@ async function loadTraders() {
     renderStatic();
   } catch (e) { console.warn('Traders load:', e.message); }
 }
+let ticketsCache = {};
 async function loadTickets() {
   try {
-    const {data, error} = await sb.from('support_tickets').select('created_at,name,email,message').order('created_at',{ascending:false}).limit(30);
+    const {data, error} = await sb.from('support_tickets').select('id,created_at,name,email,message,reply_text,reply_at,reply_emailed_at').order('created_at',{ascending:false}).limit(30);
     if (error) throw error;
-    $('tickets-body').innerHTML = (data || []).map(r => `<tr><td>${escapeHtml(dateText(r.created_at))}</td><td>${escapeHtml(r.name)}<br><small dir="ltr">${escapeHtml(r.email)}</small></td><td>${escapeHtml(r.message)}</td></tr>`).join('');
+    ticketsCache = {}; (data || []).forEach(r => { ticketsCache[r.id] = r; });
+    $('tickets-body').innerHTML = (data || []).map(r => {
+      const status = r.reply_text ? (r.reply_emailed_at ? t('tkReplied') : t('tkNotEmailed')) : t('tkNew');
+      const quote = r.reply_text ? `<div class="reply-quote"><b>${escapeHtml(t('replyLabel'))}:</b> ${escapeHtml(r.reply_text)}</div>` : '';
+      const resend = r.reply_text && !r.reply_emailed_at ? `<button class="btn btn-small btn-outline" type="button" data-resend="${escapeHtml(r.id)}">${escapeHtml(t('tkResend'))}</button>` : '';
+      return `<tr><td>${escapeHtml(dateText(r.created_at))}</td><td>${escapeHtml(r.name)}<br><small dir="ltr">${escapeHtml(r.email)}</small></td><td dir="auto">${escapeHtml(r.message)}${quote}</td><td>${escapeHtml(status)}</td><td class="table-actions"><button class="btn btn-small btn-gold" type="button" data-reply="${escapeHtml(r.id)}">${escapeHtml(t('tkReply'))}</button>${resend}</td></tr>`;
+    }).join('');
   } catch (e) { console.warn('Tickets load:', e.message); }
 }
+let replyTicket = null;
+async function mailTicket(id) {
+  const {data: s} = await sb.auth.getSession();
+  const r = await sb.functions.invoke(MAIL_FUNCTION, {body:{type:'reply', ticket_id:id}, headers:{Authorization: 'Bearer ' + (s?.session?.access_token || '')}});
+  return !r.error;
+}
+$('tickets-body').addEventListener('click', async ev => {
+  const rid = ev.target?.dataset?.reply, sid = ev.target?.dataset?.resend;
+  if (rid) {
+    const r = ticketsCache[rid]; if (!r) return;
+    replyTicket = rid; $('reply-name').textContent = r.name; $('reply-email').textContent = r.email; $('reply-orig').textContent = r.message; $('reply-text').value = ''; $('reply-dialog').showModal();
+  } else if (sid && isAdmin && !busy) {
+    try { toast(await mailTicket(sid) ? t('replySent') : t('replySavedNoMail')); } catch { toast(t('replySavedNoMail')); }
+    await loadTickets();
+  }
+});
+$('reply-send').addEventListener('click', async () => {
+  if (!isAdmin || busy || !replyTicket) return;
+  const txt = $('reply-text').value.trim(); if (!txt) return toast(t('replyNeed'));
+  setBusy($('reply-send'), true);
+  try {
+    const {error} = await sb.rpc('admin_reply_support', {p_ticket: replyTicket, p_reply: txt});
+    if (error) throw error;
+    let ok = false; try { ok = await mailTicket(replyTicket); } catch {}
+    $('reply-dialog').close(); toast(ok ? t('replySent') : t('replySavedNoMail')); await loadTickets();
+  } catch (error) { toast(friendlyError(error)); }
+  finally { setBusy($('reply-send'), false); }
+});
 $('traders-body').addEventListener('click', ev => { const id = ev.target?.dataset?.uid; if (id) { $('res-user').value = id; toast(t('msgSaved')); } });
 $('dist-submit').addEventListener('click', async () => {
   if (!isAdmin || busy) return toast(t('msgAdminOnly'));
