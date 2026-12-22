@@ -267,6 +267,55 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .reply-quote{margin-top:6px;padding:8px 10px;background:#effcf8;border-radius:10px;font-size:.85rem}
 textarea.field{min-height:120px}
 
+/* ===== v14: file inputs, KYC, proof, chat, badges ===== */
+.file-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.kyc-pick{display:block;cursor:pointer;position:relative}
+.kyc-thumb{min-height:92px;border:2px dashed #b9c4cf;border-radius:14px;background:#f5f7f9 center/cover no-repeat;display:grid;place-items:center;color:var(--muted);font-size:.78rem;font-weight:700;text-align:center;padding:6px}
+.kyc-thumb.has{border:2px solid var(--mint-d)}.kyc-thumb.has span{display:none}
+.kyc-form{display:grid;gap:14px}.kyc-form label{display:grid;gap:7px;font-weight:700;font-size:.9rem}
+.kyc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.kyc-slot{display:grid;gap:6px;font-size:.78rem;font-weight:700;color:var(--ink)}
+.kyc-panel .section-heading{align-items:flex-start}
+.status.kyc-none{background:#e9edf1;color:#5d6673}.status.kyc-pending{background:#fff1c9;color:#7a5c12}.status.kyc-verified{background:#d9f6ec;color:#0a6b58}.status.kyc-rejected{background:#fde2de;color:#b3363f}
+.kyc-banner{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;background:#fff6dd;color:#6a5311;border-radius:14px;font-weight:700;font-size:.9rem;margin-bottom:14px}
+.proof-box{display:grid;gap:8px}.proof-label{font-weight:700;font-size:.9rem}.proof-thumb{min-height:110px}
+.kyc-review{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kyc-review figure{margin:0;display:grid;gap:4px;font-size:.72rem;color:var(--muted);text-align:center}
+.kyc-review img{width:100%;height:110px;object-fit:cover;border-radius:10px;background:#e9edf1;cursor:zoom-in}
+.kyc-dialog{width:min(560px,94vw)}
+.img-dialog{max-width:96vw;max-height:94vh;padding:0;border:0;border-radius:14px;background:#000;overflow:hidden}.img-dialog::backdrop{background:rgba(0,0,0,.85)}
+.img-dialog img{display:block;max-width:96vw;max-height:90vh;margin:auto}
+.img-close,.chat-x{border:0;background:rgba(255,255,255,.9);color:#141821;width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1}
+.img-close{position:absolute;top:10px;inset-inline-end:10px;z-index:2}
+.badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#e5484d;color:#fff;font-size:.68rem;font-weight:800;font-style:normal;margin-inline-start:6px;line-height:1}
+.tab{position:relative}.tab .badge{position:absolute;top:2px;inset-inline-end:16px;margin:0}
+/* chat */
+.chat{background:var(--card);border-radius:20px;display:flex;flex-direction:column;height:min(70vh,640px);min-height:380px;overflow:hidden;box-shadow:0 8px 30px rgba(20,24,33,.06)}
+.chat-list{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg);-webkit-overflow-scrolling:touch}
+.chat-empty{margin:auto;color:var(--muted);text-align:center;font-size:.9rem}
+.msg{max-width:84%;padding:9px 12px;border-radius:16px;font-size:.95rem;line-height:1.6;word-break:break-word}
+.msg-body{white-space:pre-wrap}.msg small{display:block;opacity:.6;font-size:.7rem;margin-top:3px}
+.msg.mine{align-self:flex-end;background:var(--mint);color:#06201a;border-end-end-radius:4px}.msg.theirs{align-self:flex-start;background:#fff;color:var(--ink);border-end-start-radius:4px;box-shadow:0 1px 3px rgba(20,24,33,.08)}
+.msg-att img{display:block;max-width:100%;max-height:220px;border-radius:12px;margin-bottom:6px;cursor:zoom-in}.msg-att a{color:inherit;font-weight:700;text-decoration:underline;display:block;margin-bottom:6px}
+.chat-compose{display:flex;align-items:flex-end;gap:8px;padding:10px;background:var(--card);border-top:1px solid var(--line)}
+.chat-input{flex:1;min-height:44px;max-height:120px;resize:none;padding:10px 14px;border-radius:22px;line-height:1.5}
+.chat-ico,.chat-send{flex:none;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center}
+.chat-ico{background:var(--bg);color:var(--ink)}.chat-send{background:var(--mint);color:#06201a}.chat-send:disabled{opacity:.5}
+.chat-ico svg,.chat-send svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html[dir=rtl] .chat-send svg{transform:scaleX(-1)}
+.chat-preview{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#effcf8;border-top:1px solid var(--line)}.chat-preview img{width:48px;height:48px;object-fit:cover;border-radius:10px;cursor:zoom-in}.chat-preview span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.85rem;font-weight:700}
+.chat-preview .chat-x{background:#fff}
+.chat-dialog{width:min(560px,96vw);height:min(82vh,720px);padding:0;border:0;border-radius:20px;overflow:hidden}.chat-dialog::backdrop{background:rgba(10,12,16,.6)}
+.chat-dialog[open]{display:flex;flex-direction:column}
+.chat-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:#151515;color:#fff}.chat-dialog-head .chat-x{background:rgba(255,255,255,.14);color:#fff}
+.inbox{display:grid;gap:8px}
+.inbox-item{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:start;border:0;background:var(--bg);border-radius:14px;padding:12px 14px;width:100%}
+.inbox-item div{display:grid;gap:2px;min-width:0}.inbox-item small{color:var(--muted)}.inbox-last{color:var(--muted);font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+textarea.chat-input{min-height:44px;height:44px}
+.chat{height:calc(100vh - 340px);height:calc(100dvh - 340px);min-height:330px;max-height:640px}
+.kyc-panel .section-heading{flex-direction:column;align-items:flex-start;gap:10px}
+.kyc-panel .status{white-space:nowrap;padding:4px 14px}
+@media(min-width:941px){.chat{height:min(70vh,640px)}}
+
 </style>
 </head>
 <body>
@@ -278,8 +327,8 @@ textarea.field{min-height:120px}
     <button data-view="deposit" data-i18n="navDeposit"></button>
     <button data-view="withdraw" data-i18n="navWithdraw"></button>
     <button data-view="about" data-i18n="navAbout"></button>
-    <button data-view="support" data-i18n="navSupport"></button>
-    <button id="admin-nav" data-view="admin" class="hidden" data-i18n="navAdmin"></button>
+    <button data-view="support"><span data-i18n="navSupport"></span><i class="badge hidden" data-badge="support"></i></button>
+    <button id="admin-nav" data-view="admin" class="hidden"><span data-i18n="navAdmin"></span><i class="badge hidden" data-badge="admin"></i></button>
   </nav>
   <div class="top-actions">
     <label class="language-wrap"><span class="sr-only" data-i18n="languageLabel"></span><select id="language"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="ru">Русский</option></select></label>
@@ -287,7 +336,7 @@ textarea.field{min-height:120px}
     <button id="menu-toggle" class="hidden" type="button" aria-expanded="false"></button>
   </div>
 </header>
-<nav id="mobile-nav" class="tabbar" aria-label="Main mobile"><button data-view="home" class="tab active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg><span data-i18n="navHome"></span></button><button data-view="dashboard" class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><span data-i18n="navDashboard"></span></button><button data-view="deposit" class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg><span data-i18n="navDeposit"></span></button><button data-view="withdraw" class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5"/><path d="m7.5 9 4.5-4.5L16.5 9"/><path d="M5 19.5h14"/></svg><span data-i18n="navWithdraw"></span></button><button data-view="support" class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-8l-4.5 3v-3H5A1.5 1.5 0 0 1 3.5 16V8A1.5 1.5 0 0 1 5 6.5Z"/></svg><span data-i18n="navSupport"></span></button><button id="admin-nav-mobile" data-view="admin" class="tab hidden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.2-2.8 7.2-7 9-4.2-1.8-7-4.8-7-9V6l7-2.5Z"/></svg><span data-i18n="navAdmin"></span></button></nav>
+<nav id="mobile-nav" class="tabbar" aria-label="Main mobile"><button data-view="home" class="tab active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg><span data-i18n="navHome"></span></button><button data-view="dashboard" class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><span data-i18n="navDashboard"></span></button><button data-view="deposit" class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg><span data-i18n="navDeposit"></span></button><button data-view="withdraw" class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5"/><path d="m7.5 9 4.5-4.5L16.5 9"/><path d="M5 19.5h14"/></svg><span data-i18n="navWithdraw"></span></button><button data-view="support" class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-8l-4.5 3v-3H5A1.5 1.5 0 0 1 3.5 16V8A1.5 1.5 0 0 1 5 6.5Z"/></svg><span data-i18n="navSupport"></span><i class="badge hidden" data-badge="support"></i></button><button id="admin-nav-mobile" data-view="admin" class="tab hidden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.2-2.8 7.2-7 9-4.2-1.8-7-4.8-7-9V6l7-2.5Z"/></svg><span data-i18n="navAdmin"></span><i class="badge hidden" data-badge="admin"></i></button></nav>
 <main class="container">
 <section id="view-home" class="view">
   <div id="home-account" class="hidden">
@@ -323,13 +372,13 @@ textarea.field{min-height:120px}
   <div id="company-box" class="panel hidden"><h2 data-i18n="companyTitle"></h2><div id="company-rows" class="activity-list"></div></div>
 </section>
 <section id="view-support" class="view hidden">
-  <div class="page-heading"><span class="eyebrow" data-i18n="supportEyebrow"></span><h1 data-i18n="supportTitle"></h1><p data-i18n="supportIntro"></p></div>
-  <div id="support-links" class="hero-actions"></div>
-  <div class="panel form-panel">
-    <label><span data-i18n="supName"></span><input id="sup-name" class="field" type="text" autocomplete="name"></label>
-    <label><span data-i18n="supEmail"></span><input id="sup-email" class="field" type="email" dir="ltr" autocomplete="email"></label>
-    <label><span data-i18n="supMsg"></span><textarea id="sup-msg" class="field" rows="5"></textarea></label>
-    <button id="sup-send" class="btn btn-gold btn-full" type="button" data-i18n="supSend"></button></div>
+  <div class="page-heading"><span class="eyebrow" data-i18n="navSupport"></span><h1 data-i18n="chatTitle"></h1><p data-i18n="chatSub"></p></div>
+  <div id="chat-guest" class="panel"><p data-i18n="chatLogin"></p><button id="chat-login" class="btn btn-gold" type="button" data-i18n="login"></button></div>
+  <div id="chat-app" class="chat hidden">
+    <div id="chat-list" class="chat-list" aria-live="polite"></div>
+    <div id="chat-preview" class="chat-preview hidden"><img id="chat-preview-img" alt=""><span id="chat-preview-name"></span><button id="chat-preview-x" class="chat-x" type="button" aria-label="Remove">×</button></div>
+      <div class="chat-compose"><button id="chat-attach" class="chat-ico" type="button" aria-label="Attach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.5 3.5 0 0 1 5 5L10 17.5a2 2 0 0 1-3-3L14.5 7"/></svg></button><input id="chat-file" class="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,application/pdf"><textarea id="chat-input" rows="1" class="field chat-input" dir="auto"></textarea><button id="chat-send" class="chat-send" type="button" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-4 16-4-6.5L4 12Z"/><path d="m12 13.5 8-9.5"/></svg></button></div>
+  </div>
 </section>
 <section id="view-join" class="view hidden">
   <div class="promo"><span class="logo-img lg" aria-hidden="true"></span>
@@ -374,10 +423,25 @@ textarea.field{min-height:120px}
       <h1 data-i18n="vfDoneT"></h1><p data-i18n="vfDoneP"></p>
       <button id="vf-enter" class="btn btn-gold btn-full" type="button" data-i18n="vfEnter"></button>
     </div>
+    </div>
   </div>
 </section>
 <section id="view-dashboard" class="view hidden">
       <div class="page-heading"><span class="eyebrow" data-i18n="accountEyebrow"></span><h1 data-i18n="dashboardTitle"></h1><p id="account-label" data-i18n="loginRequired"></p></div>
+      <div id="kyc-panel" class="panel kyc-panel">
+        <div class="section-heading"><div><span class="eyebrow" data-i18n="kycEyebrow"></span><h2 data-i18n="kycTitle"></h2><p data-i18n="kycIntro"></p></div><span id="kyc-badge" class="status kyc-none"></span></div>
+        <div id="kyc-reason" class="auth-msg err hidden" role="alert"></div>
+        <div id="kyc-form" class="kyc-form">
+          <label><span data-i18n="kycDocType"></span><select id="kyc-doc" class="field"><option value="national_id" data-i18n="kycDoc_national_id"></option><option value="passport" data-i18n="kycDoc_passport"></option><option value="driving_license" data-i18n="kycDoc_driving_license"></option></select></label>
+          <div class="kyc-grid">
+            <div class="kyc-slot"><span data-i18n="kycFront"></span><label class="kyc-pick"><input id="kyc-front" class="file-input" type="file" accept="image/jpeg,image/png,image/webp"><div id="kyc-front-t" class="kyc-thumb"><span data-i18n="kycPick"></span></div></label></div>
+            <div id="kyc-back-slot" class="kyc-slot"><span data-i18n="kycBack"></span><label class="kyc-pick"><input id="kyc-back" class="file-input" type="file" accept="image/jpeg,image/png,image/webp"><div id="kyc-back-t" class="kyc-thumb"><span data-i18n="kycPick"></span></div></label></div>
+            <div class="kyc-slot"><span data-i18n="kycSelfie"></span><label class="kyc-pick"><input id="kyc-selfie" class="file-input" type="file" accept="image/jpeg,image/png,image/webp"><div id="kyc-selfie-t" class="kyc-thumb"><span data-i18n="kycPick"></span></div></label></div>
+          </div>
+          <p class="hint" data-i18n="kycHint"></p>
+          <button id="kyc-submit" class="btn btn-gold btn-full" type="button" data-i18n="kycSubmit"></button>
+        </div>
+      </div>
       <div class="stats-grid">
         <article class="stat-card"><span data-i18n="availableBalance"></span><strong id="stat-balance">0.00 USDT</strong><small data-i18n="balanceCaption"></small></article>
         <article class="stat-card"><span data-i18n="inTrading"></span><strong id="stat-trading">0.00 USDT</strong><small data-i18n="inTradingCap"></small></article>
@@ -385,7 +449,7 @@ textarea.field{min-height:120px}
         <article class="stat-card"><span data-i18n="withdrawRequests"></span><strong id="stat-withdrawals">0</strong><small data-i18n="requestsCaption"></small></article>
       </div>
       <div class="panel form-panel"><div class="section-heading"><div><span class="eyebrow" data-i18n="accountActivity"></span><h2 data-i18n="allocTitle"></h2><p data-i18n="allocNote"></p></div></div>
-<label><span data-i18n="amountCol"></span><div class="input-suffix"><input id="alloc-amount" class="field" type="number" min="0" step="0.01" inputmode="decimal"><button id="alloc-max" class="max-btn" type="button" data-i18n="allMax"></button><span>USDT</span></div></label>
+<label><span data-i18n="amountCol"></span><div class="input-suffix"><input id="alloc-amount" class="field" type="number" min="0" step="0.01" inputmode="decimal"><button id="alloc-max" class="max-btn" type="button" data-i18n="allMax"></button><span>USDT</span></div><small class="hint" data-i18n="minTradeHint"></small></label>
 <button id="alloc-start" class="btn btn-gold btn-full" type="button" data-i18n="allocStart"></button>
 <div id="alloc-list" class="activity-list"></div></div>
 <div class="panel table-panel"><div class="section-heading table-title-row"><div><span class="eyebrow" data-i18n="accountActivity"></span><h2 data-i18n="resAccTitle"></h2><p data-i18n="resAccNote"></p></div></div>
@@ -402,18 +466,20 @@ textarea.field{min-height:120px}
         
       </section>
       <div class="panel table-panel"><div class="section-heading table-title-row"><div><span class="eyebrow" data-i18n="accountActivity"></span><h2 data-i18n="recentRequests"></h2></div><div class="table-actions"><button class="btn btn-outline btn-small" data-view="deposit" data-i18n="navDeposit"></button><button class="btn btn-outline btn-small" data-view="withdraw" data-i18n="navWithdraw"></button></div></div>
-        <div class="table-wrap"><table><thead><tr><th data-i18n="dateCol"></th><th data-i18n="typeCol"></th><th data-i18n="amountCol"></th><th data-i18n="statusCol"></th></tr></thead><tbody id="activity-body"><tr><td colspan="4" data-i18n="loginRequired"></td></tr></tbody></table></div>
+        <div class="table-wrap"><table><thead><tr><th data-i18n="dateCol"></th><th data-i18n="typeCol"></th><th data-i18n="amountCol"></th><th data-i18n="trStatus"></th></tr></thead><tbody id="activity-body"><tr><td colspan="4" data-i18n="loginRequired"></td></tr></tbody></table></div>
       </div>
     </section>
 
     <!-- DEPOSIT -->
 <section id="view-deposit" class="view hidden">
       <div class="page-heading"><span class="eyebrow" data-i18n="depositEyebrow"></span><h1 data-i18n="depositTitle"></h1><p data-i18n="depositIntro"></p></div>
+      <div class="kyc-banner hidden" data-kyc-banner><span data-i18n="kycNeed"></span><button class="btn btn-small btn-gold" type="button" data-view="dashboard" data-i18n="kycGo"></button></div>
       <div class="panel form-panel">
         <label><span data-i18n="networkLabel"></span><select id="deposit-network" class="field"><option value="TRC20">USDT · TRC20</option><option value="ERC20">USDT · ERC20</option><option value="BEP20">USDT · BEP20</option></select></label>
         <div class="wallet-box"><div><span class="wallet-label" data-i18n="depositAddress"></span><small id="network-hint"></small><code id="deposit-address" dir="ltr">TXvFrtjz3zBYbYpC6UNti3QE3Ld4BLzoRB</code></div><button id="copy-address" class="btn btn-outline btn-small" type="button" data-i18n="copyAddress"></button></div>
         <label><span data-i18n="amountLabel"></span><div class="input-suffix"><input id="deposit-amount" class="field" type="number" min="50" step="0.01" inputmode="decimal" placeholder="50"><span>USDT</span></div><small class="hint" data-i18n="minDepositHint"></small></label>
         <label><span data-i18n="txHashLabel"></span><input id="deposit-tx" class="field" type="text" autocomplete="off" placeholder="Transaction hash / TxID" dir="ltr"></label>
+        <div class="proof-box"><span class="proof-label" data-i18n="proofLabel"></span><label class="kyc-pick"><input id="deposit-proof" class="file-input" type="file" accept="image/jpeg,image/png,image/webp"><div id="deposit-proof-t" class="kyc-thumb proof-thumb"><span data-i18n="proofPick"></span></div></label><small class="hint" data-i18n="proofHint"></small></div>
         <div class="warning-note"><b data-i18n="depositWarningTitle"></b> <span data-i18n="depositWarningText"></span></div>
         <button id="deposit-submit" class="btn btn-gold btn-full" type="button" data-i18n="sendDeposit"></button>
       </div>
@@ -422,6 +488,7 @@ textarea.field{min-height:120px}
     <!-- WITHDRAW -->
 <section id="view-withdraw" class="view hidden">
       <div class="page-heading"><span class="eyebrow" data-i18n="withdrawEyebrow"></span><h1 data-i18n="withdrawTitle"></h1><p data-i18n="withdrawIntro"></p></div>
+      <div class="kyc-banner hidden" data-kyc-banner><span data-i18n="kycNeed"></span><button class="btn btn-small btn-gold" type="button" data-view="dashboard" data-i18n="kycGo"></button></div>
       <div class="panel form-panel">
         <label><span data-i18n="amountLabel"></span><div class="input-suffix"><input id="withdraw-amount" class="field" type="number" min="25" step="0.01" inputmode="decimal" placeholder="25"><button id="withdraw-max" class="max-btn" type="button" data-i18n="allMax"></button><span>USDT</span></div><small class="hint" data-i18n="minWithdrawHint"></small><small id="withdraw-fee" class="fee-line"></small><small id="withdraw-err" class="field-err hidden" role="alert"></small></label>
         <label><span data-i18n="networkLabel"></span><select id="withdraw-network" class="field"><option value="TRC20">USDT · TRC20</option><option value="ERC20">USDT · ERC20</option><option value="BEP20">USDT · BEP20</option></select></label>
@@ -439,8 +506,8 @@ textarea.field{min-height:120px}
         <article class="stat-card"><span data-i18n="pendingWithdrawals"></span><strong id="admin-pending-withdrawals">0</strong></article>
         <article class="stat-card"><span data-i18n="totalRequests"></span><strong id="admin-total-requests">0</strong></article>
       </div>
-      <div class="panel table-panel"><div class="section-heading table-title-row"><div><span class="eyebrow" data-i18n="adminReview"></span><h2 data-i18n="depositRequestsTitle"></h2></div><button class="btn btn-outline btn-small" id="refresh-admin" type="button" data-i18n="refresh"></button></div><div class="table-wrap"><table><thead><tr><th data-i18n="userCol"></th><th data-i18n="dateCol"></th><th data-i18n="amountCol"></th><th data-i18n="networkCol"></th><th>TxID</th><th data-i18n="statusCol"></th><th data-i18n="actionCol"></th></tr></thead><tbody id="admin-deposits"></tbody></table></div></div>
-      <div class="panel table-panel"><div class="section-heading table-title-row"><div><span class="eyebrow" data-i18n="adminReview"></span><h2 data-i18n="withdrawRequestsTitle"></h2></div></div><div class="table-wrap"><table><thead><tr><th data-i18n="userCol"></th><th data-i18n="dateCol"></th><th data-i18n="amountCol"></th><th data-i18n="networkCol"></th><th data-i18n="walletCol"></th><th data-i18n="statusCol"></th><th data-i18n="actionCol"></th></tr></thead><tbody id="admin-withdrawals"></tbody></table></div></div>
+      <div class="panel table-panel"><div class="section-heading table-title-row"><div><span class="eyebrow" data-i18n="adminReview"></span><h2 data-i18n="depositRequestsTitle"></h2></div><button class="btn btn-outline btn-small" id="refresh-admin" type="button" data-i18n="refresh"></button></div><div class="table-wrap"><table><thead><tr><th data-i18n="userCol"></th><th data-i18n="dateCol"></th><th data-i18n="amountCol"></th><th data-i18n="networkCol"></th><th>TxID</th><th data-i18n="trStatus"></th><th data-i18n="actionCol"></th></tr></thead><tbody id="admin-deposits"></tbody></table></div></div>
+      <div class="panel table-panel"><div class="section-heading table-title-row"><div><span class="eyebrow" data-i18n="adminReview"></span><h2 data-i18n="withdrawRequestsTitle"></h2></div></div><div class="table-wrap"><table><thead><tr><th data-i18n="userCol"></th><th data-i18n="dateCol"></th><th data-i18n="amountCol"></th><th data-i18n="networkCol"></th><th data-i18n="walletCol"></th><th data-i18n="trStatus"></th><th data-i18n="actionCol"></th></tr></thead><tbody id="admin-withdrawals"></tbody></table></div></div>
       <div class="panel form-panel"><div class="section-heading"><div><span class="eyebrow" data-i18n="adminReview"></span><h2 data-i18n="recResTitle"></h2><p data-i18n="recResNote"></p></div></div>
         <label><span data-i18n="userCol"></span><input id="res-user" class="field" type="text" dir="ltr" placeholder="UUID"></label>
         <label><span data-i18n="dateCol"></span><input id="res-date" class="field" type="date"></label>
@@ -456,22 +523,34 @@ textarea.field{min-height:120px}
 <button id="dist-submit" class="btn btn-gold btn-full" type="button" data-i18n="distBtn"></button></div>
 <div class="panel"><div class="section-heading table-title-row"><div><h2 data-i18n="trTitle"></h2><p data-i18n="trNote"></p></div><strong id="traders-total"></strong></div>
 <div class="table-wrap"><table><thead><tr><th data-i18n="userCol"></th><th data-i18n="amountCol"></th><th data-i18n="dateCol"></th><th></th></tr></thead><tbody id="traders-body"></tbody></table></div></div>
-<div class="panel"><div class="section-heading table-title-row"><div><h2 data-i18n="tkTitle"></h2></div></div>
-<div class="table-wrap"><table><thead><tr><th data-i18n="dateCol"></th><th data-i18n="supName"></th><th data-i18n="supMsg"></th><th data-i18n="trStatus"></th><th></th></tr></thead><tbody id="tickets-body"></tbody></table></div></div>
+<div class="panel"><div class="section-heading table-title-row"><div><span class="eyebrow" data-i18n="adminReview"></span><h2 data-i18n="kycQueue"></h2></div></div>
+<div class="table-wrap"><table><thead><tr><th data-i18n="userCol"></th><th data-i18n="kycDocType"></th><th data-i18n="dateCol"></th><th data-i18n="trStatus"></th><th></th></tr></thead><tbody id="kyc-body"></tbody></table></div></div>
+<div class="panel form-panel"><div class="section-heading"><div><span class="eyebrow" data-i18n="adminReview"></span><h2 data-i18n="adjTitle"></h2><p data-i18n="adjNote"></p></div></div>
+<label><span data-i18n="supEmail"></span><input id="adj-email" class="field" type="email" dir="ltr" autocomplete="off"></label>
+<label><span data-i18n="adjAmount"></span><input id="adj-amount" class="field" type="number" step="0.01" inputmode="decimal" placeholder="+50 / -20"></label>
+<label><span data-i18n="adjNoteLabel"></span><input id="adj-note" class="field" type="text" dir="auto" autocomplete="off"></label>
+<button id="adj-submit" class="btn btn-gold btn-full" type="button" data-i18n="adjBtn"></button></div>
+<div class="panel"><div class="section-heading table-title-row"><div><span class="eyebrow" data-i18n="adminReview"></span><h2 data-i18n="chatInbox"></h2></div><strong id="inbox-unread"></strong></div><div id="inbox-list" class="inbox"></div></div>
 </section>
 </main>
 <footer><span class="foot-brand"><span class="logo-img xs" aria-hidden="true"></span><b>VESTORA</b></span><span data-i18n="footerText"></span><span class="foot-links"><button class="text-button" data-view="about" data-i18n="navAbout"></button><button class="text-button" data-view="support" data-i18n="navSupport"></button></span></footer>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-<dialog id="reply-dialog" class="auth-dialog">
+<dialog id="ac-dialog" class="chat-dialog">
+    <div class="chat-dialog-head"><strong id="ac-title"></strong><form method="dialog"><button class="chat-x" aria-label="Close">×</button></form></div>
+    <div id="ac-list" class="chat-list"></div>
+    <div id="ac-preview" class="chat-preview hidden"><img id="ac-preview-img" alt=""><span id="ac-preview-name"></span><button id="ac-preview-x" class="chat-x" type="button" aria-label="Remove">×</button></div>
+      <div class="chat-compose"><button id="ac-attach" class="chat-ico" type="button" aria-label="Attach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.5 3.5 0 0 1 5 5L10 17.5a2 2 0 0 1-3-3L14.5 7"/></svg></button><input id="ac-file" class="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,application/pdf"><textarea id="ac-input" rows="1" class="field chat-input" dir="auto"></textarea><button id="ac-send" class="chat-send" type="button" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-4 16-4-6.5L4 12Z"/><path d="m12 13.5 8-9.5"/></svg></button></div>
+  </dialog>
+  <dialog id="kyc-dialog" class="auth-dialog kyc-dialog">
     <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
     <div class="reply-body">
-      <div class="eyebrow" data-i18n="tkTitle"></div><h2 id="reply-name"></h2><p id="reply-email" class="reply-meta" dir="ltr"></p>
-      <div id="reply-orig" class="reply-orig" dir="auto"></div>
-      <label><span data-i18n="replyLabel"></span><textarea id="reply-text" class="field" rows="6" dir="auto"></textarea></label>
-      <p class="hint" data-i18n="replyHint"></p>
-      <button id="reply-send" class="btn btn-gold btn-full" type="button" data-i18n="replySend"></button>
+      <div class="eyebrow" data-i18n="kycTitle"></div><h2 id="kr-email" dir="ltr"></h2><p id="kr-meta" class="reply-meta"></p>
+      <div class="kyc-review"><figure><img id="kr-front" alt=""><figcaption data-i18n="kycFront"></figcaption></figure><figure id="kr-back-fig"><img id="kr-back" alt=""><figcaption data-i18n="kycBack"></figcaption></figure><figure><img id="kr-selfie" alt=""><figcaption data-i18n="kycSelfie"></figcaption></figure></div>
+      <label><span data-i18n="kycReasonLabel"></span><textarea id="kr-reason" class="field" rows="3" dir="auto"></textarea></label>
+      <div class="dialog-actions"><button id="kr-approve" class="btn btn-gold" type="button" data-i18n="approve"></button><button id="kr-reject" class="btn btn-danger" type="button" data-i18n="reject"></button></div>
     </div>
   </dialog>
+  <dialog id="img-dialog" class="img-dialog"><form method="dialog"><button class="img-close" aria-label="Close">×</button></form><img id="img-big" alt=""></dialog>
   <dialog id="team-dialog" class="auth-dialog">
     <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
     <div class="eyebrow" data-i18n="referralTitle"></div><h2 data-i18n="teamTitle"></h2><p data-i18n="teamNote"></p>
@@ -673,6 +752,7 @@ function setView(name) {
   window.scrollTo({top:0, behavior:'smooth'});
   if (name === 'join') renderStatic();
   if (name === 'verify') renderVerify();
+  if (name === 'support') renderSupport();
   if (name === 'dashboard' || name === 'withdraw') loadDashboard();
   if (name === 'admin') loadAdmin();
 }
@@ -794,6 +874,14 @@ function friendlyError(error) {
   if (/already registered|already been registered/i.test(message)) return t('msgExists');
   if (/rate limit|too many|after \d+ seconds/i.test(message)) return t('msgRate');
   if (/ALLOCATION_LOCKED/.test(message)) return t('allocLocked');
+  if (/MIN_TRADING/.test(message)) return t('msgMinTrade');
+  if (/KYC_REQUIRED/.test(message)) return t('kycNeed');
+  if (/KYC_ALREADY/.test(message)) return t('kycAlready');
+  if (/REASON_REQUIRED/.test(message)) return t('kycReasonNeed');
+  if (/NOTE_REQUIRED/.test(message)) return t('adjNeed');
+  if (/USER_NOT_FOUND/.test(message)) return t('errNoUser');
+  if (/BALANCE_TOO_LOW/.test(message)) return t('errTooLow');
+  if (/exceeded the maximum allowed size|payload too large/i.test(message)) return t('fileBig');
   if (/NO_REFERRAL_EARNINGS/.test(message)) return t('claimNone');
   if (/MIN_WITHDRAWAL/.test(message)) return t('msgMinWithdraw');
   if (/account_results/.test(message) && /duplicate key/i.test(message)) return t('errDupResult');
@@ -806,7 +894,7 @@ function friendlyError(error) {
   if (/Not authorized/i.test(message)) return t('errNotAuth');
   if (/no active trading allocation|NO_ACTIVE_ALLOCATION/i.test(message)) return t('errNoAlloc');
   if (/loss cannot exceed/i.test(message)) return t('errLoss');
-  if (/row-level security/i.test(message)) return t('msgMinDeposit');
+  if (/row-level security/i.test(message)) return t('msgDepositDenied');
   if (/function .* does not exist|could not find the function|schema cache/i.test(message)) return `${t('msgDbSetup')} (${message})`;
   if (/fetch|network|failed to/i.test(message)) return t('msgNetwork');
   return message || t('msgNetwork');
@@ -887,12 +975,18 @@ $('deposit-submit').addEventListener('click', async () => {
   if (!(amount > 0) || !Number.isFinite(amount)) return toast(t('msgInvalidAmount'));
   if (amount < MIN_DEPOSIT) return toast(t('msgMinDeposit'));
   if (txHash.length < 20 || txHash.length > 200) return toast(t('msgInvalidTx'));
+  if (kycStatus !== 'verified') return toast(t('kycNeed'));
+  const proofFile = pickedFile('deposit-proof');
+  if (!proofFile) return toast(t('proofNeed'));
   setBusy($('deposit-submit'), true);
   try {
-    const {error} = await sb.from('deposits').insert({user_id:currentUser.id, amount, network, tx_hash:txHash, status:'pending'});
+    const proofBlob = await prepareImage(proofFile), proofPath = `${currentUser.id}/${newId()}.jpg`;
+    await uploadTo('deposit-proofs', proofPath, proofBlob);
+    const {error} = await sb.from('deposits').insert({user_id:currentUser.id, amount, network, tx_hash:txHash, status:'pending', proof_path:proofPath});
     if (error) throw error;
     $('deposit-amount').value = '';
     $('deposit-tx').value = '';
+    resetPicker('deposit-proof');
     toast(t('msgSentDeposit'));
     await loadDashboard();
     setView('dashboard');
@@ -906,6 +1000,7 @@ $('withdraw-submit').addEventListener('click', async () => {
   const wallet = $('withdraw-address').value.trim();
   if (!(amount > 0) || !Number.isFinite(amount)) return toast(t('msgInvalidAmount'));
   if (amount < MIN_WITHDRAW) return toast(t('msgMinWithdraw'));
+  if (kycStatus !== 'verified') return toast(t('kycNeed'));
   if (availableLoaded && amount > availableNow + 1e-9) return renderFee();
   if (!validWallet(wallet, network)) return toast(t('msgInvalidAddress'));
   setBusy($('withdraw-submit'), true);
@@ -957,6 +1052,7 @@ async function loadDashboard() {
     lastAvail = ledgerBalance - reserved;
     $('stat-balance').textContent = money(lastAvail);
     loadAllocations();
+    loadKyc();
     const referralCode = profile.data?.referral_code || '';
     $('referral-link').value = referralCode ? `${window.location.origin}${window.location.pathname}?ref=${encodeURIComponent(referralCode)}` : 'Referral code not available';
     const referralTotal = (commissions.data || []).reduce((sum,row) => sum + Number(row.commission_amount || 0), 0);
@@ -1060,6 +1156,7 @@ $('alloc-start').addEventListener('click', async () => {
   if (!currentUser) return toast(t('msgLoginFirst'));
   const amount = Number($('alloc-amount').value);
   if (!(amount > 0)) return toast(t('msgInvalidAmount'));
+  if (amount < MIN_TRADING) return toast(t('msgMinTrade'));
   setBusy($('alloc-start'), true);
   try {
     const {error} = await sb.rpc('start_trading', {p_amount:amount});
@@ -1093,7 +1190,7 @@ async function loadAdmin() {
     $('admin-pending-withdrawals').textContent = String(wRows.filter(row => row.status === 'pending').length);
     $('admin-total-requests').textContent = String(dRows.length + wRows.length);
     $('admin-deposits').innerHTML = dRows.length ? dRows.map(row => `<tr>
-      <td dir="ltr">${escapeHtml(row.user_id.slice(0,8))}…</td><td>${escapeHtml(dateText(row.created_at))}</td><td>${escapeHtml(money(row.amount))}</td><td>${escapeHtml(row.network)}</td><td class="hash-cell" dir="ltr">${escapeHtml(row.tx_hash)}</td><td><span class="status status-${escapeHtml(row.status)}">${escapeHtml(translateStatus(row.status))}</span></td>
+      <td dir="ltr">${escapeHtml(row.user_id.slice(0,8))}…</td><td>${escapeHtml(dateText(row.created_at))}</td><td>${escapeHtml(money(row.amount))}</td><td>${escapeHtml(row.network)}</td><td class="hash-cell" dir="ltr">${escapeHtml(row.tx_hash)}${row.proof_path ? `<br><button class="btn btn-small btn-outline" type="button" data-proof="${escapeHtml(row.proof_path)}">${escapeHtml(t('proofView'))}</button>` : ''}</td><td><span class="status status-${escapeHtml(row.status)}">${escapeHtml(translateStatus(row.status))}</span></td>
       <td>${row.status === 'pending' ? `<div class="action-group"><button class="btn btn-gold btn-small" data-review-deposit="${escapeHtml(row.id)}" data-approve="true">${escapeHtml(t('approve'))}</button><button class="btn btn-danger btn-small" data-review-deposit="${escapeHtml(row.id)}" data-approve="false">${escapeHtml(t('reject'))}</button></div>` : '—'}</td>
     </tr>`).join('') : emptyRow(7);
     $('admin-withdrawals').innerHTML = wRows.length ? wRows.map(row => `<tr>
@@ -1140,7 +1237,6 @@ document.addEventListener('click', async event => {
 
 
 // ===== v6: config, new pages, admin distribution =====
-const MAIL_FUNCTION = 'bright-responder';   // slug of the Edge Function that sends support emails (Supabase > Edge Functions)
 const SUPPORT = {whatsapp:'', telegram:'', email:''};   // e.g. whatsapp:'https://wa.me/NUMBER', telegram:'https://t.me/name', email:'support@example.com'
 const COMPANY = {name:'', license:'', authority:'', address:''}; // shown on the About page only when filled in
 Object.assign(I18N.ar,{navAbout:'من نحن',navSupport:'الدعم',ctaOpen:'افتح حساب',aboutEyebrow:'من نحن',aboutTitle:'منصة لمتابعة الحساب وتشغيل الأموال بشفافية',aboutP1:'VESTORA منصة تتيح لك إيداع USDT، وتحديد المبلغ الذي تريد تشغيله، وإيقافه في أي وقت، ومتابعة نتائج حسابك اليومية.',aboutP2:'لا نعد بأرباح ثابتة. كل نتيجة، ربحًا كانت أم خسارة، تُسجَّل بإثبات من كشف الحساب، ويحتفظ سجل التدقيق بمن سجّلها ومتى.',aboutP3:'التداول ينطوي على مخاطر، وقد تخسر جزءًا من رأس المال أو كله. لا تُودِع إلا ما تستطيع تحمّل خسارته.',aboutValues:'ما نلتزم به',val1:'شفافية النتائج',val1p:'كل نتيجة مرتبطة بإثبات وسجل تدقيق.',val2:'تحكم كامل',val2p:'تبدأ التشغيل وتوقفه وقتما شئت.',val3:'لا وعود أرباح',val3p:'لا نسب مضمونة ولا ثابتة.',companyTitle:'بيانات الشركة',coName:'الاسم',coLic:'رقم الترخيص',coAuth:'الجهة المرخِّصة',coAddr:'العنوان',supportEyebrow:'الدعم',supportTitle:'كيف نساعدك؟',supportIntro:'اكتب لنا رسالتك وسنرد عليك بأقرب وقت.',supName:'الاسم',supEmail:'البريد الإلكتروني',supMsg:'رسالتك',supSend:'إرسال',supOk:'وصلتنا رسالتك. شكرًا لك.',supNeed:'عبّئ الاسم والبريد والرسالة.',supWA:'واتساب',supTG:'تيليغرام',supMail:'بريد الدعم',joinEyebrow:'دعوة صديق',joinTitle:'انضم عبر دعوة',joinText:'تمت دعوتك للانضمام إلى VESTORA. أنشئ حسابك ليُسجَّل كود الدعوة تلقائيًا.',joinCode:'كود الدعوة',joinBtn:'أنشئ حسابك',joinNone:'لا يوجد كود دعوة بالرابط. يمكنك إنشاء حساب عادي.',trTitle:'المشتركون قيد التشغيل',trNote:'المشتركون الذين لديهم مبلغ مشغّل حاليًا.',trTotal:'الإجمالي',trEmpty:'لا يوجد مشتركون قيد التشغيل.',trUse:'اختيار',distTitle:'توزيع نتيجة على كل المشتركين',distNote:'أدخل نسبة النتيجة (ربح موجب أو خسارة سالبة)، وتُطبَّق على المبلغ المشغّل لكل مشترك. الإثبات إلزامي.',distPct:'النسبة',distBtn:'توزيع النتيجة',distPreview:'التأثير الكلي المتوقع',distDone:'تم التوزيع على (مشترك):',distNeed:'أدخل التاريخ والنسبة والإثبات.',tkTitle:'رسائل الدعم'});
@@ -1190,7 +1286,13 @@ function buildBoxes() {
   }
 }
 const getCode = () => otpBoxes().map(b => b.value).join('');
-function checkComplete() { const done = getCode().length === OTP_LENGTH; $('otp-boxes').classList.toggle('complete', done); $('vf-confirm').disabled = !done || busy; }
+let lastAuto = '';
+function checkComplete() {
+  const code = getCode(), done = code.length === OTP_LENGTH;
+  $('otp-boxes').classList.toggle('complete', done); $('vf-confirm').disabled = !done || busy;
+  if (!done) lastAuto = '';
+  else if (!busy && code !== lastAuto && vf.panel === 'code') { lastAuto = code; setTimeout(() => { if (getCode() === code && !busy) $('vf-confirm').click(); }, 350); }   // confirm automatically, like professional sites
+}
 function clearBoxes() { otpBoxes().forEach(b => { b.value = ''; }); $('otp-boxes').classList.remove('complete','err','ok','shake'); checkComplete(); otpBoxes()[0]?.focus(); }
 function fillCode(digits, start) {
   const bs = otpBoxes(); digits.slice(0, OTP_LENGTH - start).split('').forEach((d, k) => { bs[start + k].value = d; bs[start + k].classList.remove('pop'); void bs[start + k].offsetWidth; bs[start + k].classList.add('pop'); });
@@ -1250,6 +1352,7 @@ function otpFail(error) {
   const locked = Date.now() < vf.lockUntil, raw = String(error?.message || '');
   vfMsg('vf-msg', locked ? t('vfLocked') : (/expired|invalid|token|otp/i.test(raw) ? t('vfBad') : friendlyError(error)));
   const w = $('otp-boxes'); w.classList.remove('complete','shake','ok'); w.classList.add('err'); void w.offsetWidth; w.classList.add('shake');
+  setTimeout(() => { if (vf.panel === 'code' && !busy) clearBoxes(); }, 900);   // clear so the user can type the code again
 }
 $('vf-confirm').addEventListener('click', async () => {
   if (busy) return;
@@ -1340,13 +1443,286 @@ Object.assign(I18N.ar,{'vfPaste': 'Paste Code', 'vfPasteFail': 'تعذّر قر�
 Object.assign(I18N.en,{'vfPaste': 'Paste Code', 'vfPasteFail': "Couldn't read the clipboard. Press and hold the first box and choose Paste.", 'vfPasteNone': 'No 6-digit code found in the clipboard.', 'vfValid': 'This code is valid for 10 minutes.', 'vfSecurity': 'Never share this code with anyone.', 'joinEyebrow': 'Welcome', 'joinTitle': 'Welcome to VESTORA', 'joinText': 'Your platform for following your funds with clarity and confidence. Open your account in a few simple steps, run the amount you choose, and follow every result day by day.', 'joinBtn': 'Get started', 'joinApplied': "Your friend's invitation was applied automatically", 'trCancel': 'Cancel trading', 'trCancelConfirm': "Cancel this subscriber's trading and return the amount to their available balance?", 'trCancelDone': 'Trading cancelled.'});
 Object.assign(I18N.ar,{'replyLabel': 'الرد', 'replySend': 'إرسال الرد', 'replyHint': 'يُرسل الرد للعميل ببريد إنجليزي بتصميم VESTORA، فاكتبه بالإنجليزية.', 'replyNeed': 'اكتب نص الرد أولًا.', 'replySent': 'تم إرسال الرد.', 'replySavedNoMail': 'تم حفظ الرد لكن تعذّر إرسال الإيميل. تأكد من إعداد دالة الإيميل ثم أعد الإرسال.', 'tkNew': 'جديدة', 'tkReplied': 'تم الرد', 'tkNotEmailed': 'لم يُرسل الإيميل', 'tkReply': 'ردّ', 'tkResend': 'إعادة إرسال', 'trStatus': 'الحالة'});
 Object.assign(I18N.en,{'replyLabel': 'Reply', 'replySend': 'Send reply', 'replyHint': 'The reply is emailed to the customer in an English VESTORA template, so write it in English.', 'replyNeed': 'Write the reply first.', 'replySent': 'Reply sent.', 'replySavedNoMail': 'Reply saved but the email could not be sent. Check the mail function setup, then resend.', 'tkNew': 'New', 'tkReplied': 'Replied', 'tkNotEmailed': 'Email not sent', 'tkReply': 'Reply', 'tkResend': 'Resend email', 'trStatus': 'Status'});
+Object.assign(I18N.ar,{'fileType': 'نوع الملف غير مدعوم. استخدم صورة JPG أو PNG أو WebP.', 'fileSize': 'حجم الملف كبير جدًا.', 'fileBig': 'الملف أكبر من 5 ميغابايت.', 'kycEyebrow': 'التحقق من الهوية', 'kycTitle': 'توثيق الحساب', 'kycIntro': 'ارفع صورة وثيقة هويتك (الوجه والظهر)، وصورة شخصية لك وأنت تحمل الوثيقة نفسها بجانب وجهك. تُقبل الهوية الوطنية أو جواز السفر أو رخصة القيادة من أي دولة.', 'kycDocType': 'نوع الوثيقة', 'kycDoc_national_id': 'هوية وطنية', 'kycDoc_passport': 'جواز سفر', 'kycDoc_driving_license': 'رخصة قيادة', 'kycFront': 'وجه الوثيقة', 'kycBack': 'ظهر الوثيقة', 'kycSelfie': 'صورتك وأنت تحمل الوثيقة', 'kycPick': '+ اختر صورة', 'kycHint': 'صور واضحة وكاملة بدون انعكاس أو قص. الحد الأقصى 5 ميغابايت للصورة.', 'kycSubmit': 'إرسال طلب التحقق', 'kycNeedFiles': 'ارفع كل الصور المطلوبة أولًا.', 'kycSent': 'تم إرسال طلب التحقق. سنراجعه قريبًا.', 'kyc_none': 'لم يبدأ', 'kyc_pending': 'قيد المراجعة', 'kyc_verified': 'تم التحقق', 'kyc_rejected': 'مرفوض', 'kycRejectedWhy': 'سبب الرفض', 'kycNeed': 'يلزم توثيق الهوية قبل الإيداع أو السحب.', 'kycGo': 'توثيق الحساب', 'kycAlready': 'لديك طلب تحقق قيد المراجعة أو معتمد.', 'kycReasonNeed': 'اكتب سبب الرفض.', 'kycReview': 'مراجعة', 'kycQueue': 'طلبات التحقق من الهوية', 'kycNoneRows': 'لا توجد طلبات.', 'kycReasonLabel': 'سبب الرفض (مطلوب عند الرفض)', 'kycApproved': 'تم اعتماد الطلب.', 'kycRejectedDone': 'تم رفض الطلب.', 'proofLabel': 'صورة إثبات التحويل (مطلوبة)', 'proofPick': '+ اختر لقطة شاشة', 'proofHint': 'ارفع لقطة شاشة من تطبيق المحفظة تُظهر المبلغ والمحفظة المستلمة ومعرّف المعاملة.', 'proofNeed': 'ارفع صورة إثبات التحويل.', 'proofView': 'عرض الإثبات', 'proofFail': 'تعذّر فتح الصورة.', 'msgDepositDenied': 'تعذّر إرسال الطلب. تأكد من توثيق هويتك ومن الحد الأدنى للإيداع (50 USDT).', 'minTradeHint': 'الحد الأدنى للتشغيل 25 دولار (USDT).', 'msgMinTrade': 'الحد الأدنى للتشغيل 25 دولار (USDT).', 'adjTitle': 'إضافة أو خصم رصيد', 'adjNote': 'اكتب بريد العميل والمبلغ (موجب للإضافة، سالب للخصم) وسبب العملية. تُسجَّل في سجل التدقيق.', 'adjAmount': 'المبلغ (+ إضافة، − خصم)', 'adjNoteLabel': 'سبب العملية', 'adjBtn': 'تنفيذ', 'adjNeed': 'أدخل البريد والمبلغ والسبب.', 'adjDone': 'تم تحديث رصيد العميل.', 'errNoUser': 'لا يوجد عميل بهذا البريد.', 'errTooLow': 'لا يمكن خصم أكثر من الرصيد المتاح للعميل.', 'chatTitle': 'الدعم', 'chatSub': 'تواصل مباشر مع فريق VESTORA', 'chatLogin': 'سجّل الدخول لبدء محادثة مع فريق الدعم.', 'chatPlaceholder': 'اكتب رسالتك…', 'chatNew': 'رسالة جديدة من فريق الدعم', 'chatNewAdmin': 'رسالة جديدة من عميل', 'chatInbox': 'محادثات الدعم', 'chatNoConv': 'لا توجد محادثات بعد.', 'chatEmpty': 'ابدأ المحادثة بكتابة رسالتك.', 'chatUnread': 'غير مقروءة'});
+Object.assign(I18N.en,{'fileType': 'Unsupported file type. Use a JPG, PNG or WebP image.', 'fileSize': 'The file is too large.', 'fileBig': 'The file is larger than 5 MB.', 'kycEyebrow': 'Identity verification', 'kycTitle': 'Verify your account', 'kycIntro': 'Upload a photo of your ID document (front and back) and a photo of yourself holding the same document next to your face. National ID, passport or driving license from any country is accepted.', 'kycDocType': 'Document type', 'kycDoc_national_id': 'National ID', 'kycDoc_passport': 'Passport', 'kycDoc_driving_license': 'Driving license', 'kycFront': 'Document front', 'kycBack': 'Document back', 'kycSelfie': 'You holding the document', 'kycPick': '+ Choose photo', 'kycHint': 'Clear, complete photos without glare or cropping. Maximum 5 MB per photo.', 'kycSubmit': 'Submit verification request', 'kycNeedFiles': 'Upload all the required photos first.', 'kycSent': 'Verification request sent. We will review it soon.', 'kyc_none': 'Not started', 'kyc_pending': 'Pending review', 'kyc_verified': 'Verified', 'kyc_rejected': 'Rejected', 'kycRejectedWhy': 'Rejection reason', 'kycNeed': 'Identity verification is required before depositing or withdrawing.', 'kycGo': 'Verify account', 'kycAlready': 'You already have a pending or approved verification request.', 'kycReasonNeed': 'Write the rejection reason.', 'kycReview': 'Review', 'kycQueue': 'Identity verification requests', 'kycNoneRows': 'No requests.', 'kycReasonLabel': 'Rejection reason (required when rejecting)', 'kycApproved': 'Request approved.', 'kycRejectedDone': 'Request rejected.', 'proofLabel': 'Transfer screenshot (required)', 'proofPick': '+ Choose screenshot', 'proofHint': 'Upload a screenshot from your wallet app showing the amount, the receiving wallet and the transaction ID.', 'proofNeed': 'Upload the transfer screenshot.', 'proofView': 'View proof', 'proofFail': 'Could not open the image.', 'msgDepositDenied': 'The request could not be sent. Make sure your identity is verified and the minimum deposit (50 USDT) is met.', 'minTradeHint': 'Minimum to run is 25 USDT.', 'msgMinTrade': 'The minimum to run is 25 USDT.', 'adjTitle': 'Add or deduct balance', 'adjNote': "Enter the customer's email, the amount (positive to add, negative to deduct) and the reason. It is recorded in the audit log.", 'adjAmount': 'Amount (+ add, - deduct)', 'adjNoteLabel': 'Reason', 'adjBtn': 'Apply', 'adjNeed': 'Enter email, amount and reason.', 'adjDone': "The customer's balance was updated.", 'errNoUser': 'No customer with this email.', 'errTooLow': "You cannot deduct more than the customer's available balance.", 'chatTitle': 'Support', 'chatSub': 'Chat directly with the VESTORA team', 'chatLogin': 'Log in to start a conversation with the support team.', 'chatPlaceholder': 'Write your message…', 'chatNew': 'New message from support', 'chatNewAdmin': 'New message from a customer', 'chatInbox': 'Support conversations', 'chatNoConv': 'No conversations yet.', 'chatEmpty': 'Start the conversation by writing your message.', 'chatUnread': 'unread'});
+// ===== v14: KYC, deposit proof, balance adjustment, internal chat =====
+const MIN_TRADING = 25;
+const IMG_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+const MAX_FILE = 5 * 1024 * 1024;
+let kycStatus = 'none';
+const urlCache = {};
+const newId = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
+function fileOk(file, allowMore) {
+  const types = allowMore ? [...IMG_TYPES, 'image/gif', 'application/pdf'] : IMG_TYPES;
+  if (!types.includes(file.type)) { toast(t('fileType')); return false; }
+  if (file.size > 30 * 1024 * 1024) { toast(t('fileSize')); return false; }
+  return true;
+}
+function loadImage(file) {
+  return new Promise((res, rej) => { const url = URL.createObjectURL(file), img = new Image(); img.onload = () => { URL.revokeObjectURL(url); res(img); }; img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('IMAGE_FAILED')); }; img.src = url; });
+}
+async function prepareImage(file) {   // resize large photos (max 1600px) and re-encode as JPEG; keeps uploads small on mobile
+  const img = await loadImage(file), s = Math.min(1, 1600 / Math.max(img.width, img.height));
+  const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * s)); c.height = Math.max(1, Math.round(img.height * s));
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+  if (!blob) throw new Error('IMAGE_FAILED'); if (blob.size > MAX_FILE) throw new Error('payload too large'); return blob;
+}
+async function prepareFile(file) {
+  if (IMG_TYPES.includes(file.type)) return prepareImage(file);
+  if (file.size > MAX_FILE) throw new Error('payload too large'); return file;
+}
+async function uploadTo(bucket, path, blob) {
+  const {error} = await sb.storage.from(bucket).upload(path, blob, {contentType: blob.type || 'image/jpeg', upsert: false});
+  if (error) throw error;
+}
+async function signedUrl(bucket, path) {
+  const key = bucket + '/' + path;
+  if (urlCache[key] && urlCache[key].exp > Date.now()) return urlCache[key].url;
+  const {data, error} = await sb.storage.from(bucket).createSignedUrl(path, 3600);
+  if (error) throw error;
+  urlCache[key] = {url: data.signedUrl, exp: Date.now() + 50 * 60 * 1000}; return data.signedUrl;
+}
+const pickedFile = id => ($(id).files && $(id).files[0]) || null;
+function resetPicker(id) { $(id).value = ''; const th = $(id + '-t') || $(id.replace(/-[a-z]+$/, '') + '-t'); if (th) { th.style.backgroundImage = ''; th.classList.remove('has'); } }
+function bindPicker(inputId, thumbId) {
+  $(inputId).addEventListener('change', () => {
+    const f = pickedFile(inputId); if (!f) return;
+    if (!fileOk(f, false)) { $(inputId).value = ''; return; }
+    const th = $(thumbId); th.style.backgroundImage = `url("${URL.createObjectURL(f)}")`; th.classList.add('has');
+  });
+}
+bindPicker('kyc-front', 'kyc-front-t'); bindPicker('kyc-back', 'kyc-back-t'); bindPicker('kyc-selfie', 'kyc-selfie-t'); bindPicker('deposit-proof', 'deposit-proof-t');
+resetPicker = function(id) { $(id).value = ''; const th = $(id + '-t'); if (th) { th.style.backgroundImage = ''; th.classList.remove('has'); } };
+
+// ---- KYC (user) ----
+async function loadKyc() {
+  if (!currentUser) return;
+  try {
+    const {data, error} = await sb.from('kyc_requests').select('id,status,rejection_reason,doc_type,submitted_at').eq('user_id', currentUser.id).order('submitted_at', {ascending: false}).limit(1);
+    if (error) throw error;
+    const r = (data || [])[0]; kycStatus = r ? r.status : 'none'; renderKyc(r);
+  } catch (e) { console.warn('KYC load:', e.message); }
+}
+function renderKyc(r) {
+  const st = kycStatus, badge = $('kyc-badge');
+  badge.textContent = t('kyc_' + st); badge.className = 'status kyc-' + st;
+  $('kyc-form').classList.toggle('hidden', !(st === 'none' || st === 'rejected'));
+  const why = $('kyc-reason'); why.classList.toggle('hidden', st !== 'rejected'); why.textContent = st === 'rejected' ? `${t('kycRejectedWhy')}: ${(r && r.rejection_reason) || ''}` : '';
+  document.querySelectorAll('[data-kyc-banner]').forEach(b => b.classList.toggle('hidden', st === 'verified'));
+}
+$('kyc-doc').addEventListener('change', () => $('kyc-back-slot').classList.toggle('hidden', $('kyc-doc').value === 'passport'));
+$('kyc-submit').addEventListener('click', async () => {
+  if (!requireLogin() || busy) return;
+  const doc = $('kyc-doc').value, front = pickedFile('kyc-front'), back = pickedFile('kyc-back'), selfie = pickedFile('kyc-selfie');
+  if (!front || !selfie || (doc !== 'passport' && !back)) return toast(t('kycNeedFiles'));
+  setBusy($('kyc-submit'), true);
+  try {
+    const base = currentUser.id + '/' + newId();
+    const up = async (f, tag) => { const p = `${base}-${tag}.jpg`; await uploadTo('kyc-docs', p, await prepareImage(f)); return p; };
+    const fp = await up(front, 'front'), bp = doc !== 'passport' ? await up(back, 'back') : null, sp = await up(selfie, 'selfie');
+    const {error} = await sb.rpc('submit_kyc', {p_doc_type: doc, p_front: fp, p_back: bp, p_selfie: sp});
+    if (error) throw error;
+    ['kyc-front', 'kyc-back', 'kyc-selfie'].forEach(resetPicker); toast(t('kycSent')); await loadKyc();
+  } catch (e) { toast(friendlyError(e)); }
+  finally { setBusy($('kyc-submit'), false); }
+});
+
+// ---- zoom + deposit proof viewing (admin) ----
+function openZoom(url) { $('img-big').src = url; if (!$('img-dialog').open) $('img-dialog').showModal(); }
+document.addEventListener('click', async ev => {
+  const el = ev.target; if (!el || !el.dataset) return;
+  if (el.tagName === 'IMG' && el.dataset.zoom) return openZoom(el.dataset.zoom);
+  if (el.dataset.proof) { try { openZoom(await signedUrl('deposit-proofs', el.dataset.proof)); } catch { toast(t('proofFail')); } }
+});
+
+// ---- KYC review (admin) ----
+let kycRows = {}, kycCurrent = null;
+async function loadAdminKyc() {
+  try {
+    const {data, error} = await sb.rpc('admin_kyc_requests'); if (error) throw error;
+    kycRows = {}; (data || []).forEach(r => { kycRows[r.id] = r; });
+    $('kyc-body').innerHTML = (data || []).length ? data.map(r => `<tr><td dir="ltr">${escapeHtml(r.email)}</td><td>${escapeHtml(t('kycDoc_' + r.doc_type))}</td><td>${escapeHtml(dateText(r.submitted_at))}</td><td><span class="status kyc-${escapeHtml(r.status)}">${escapeHtml(t('kyc_' + r.status))}</span></td><td><button class="btn btn-small btn-gold" type="button" data-kyc-open="${escapeHtml(r.id)}">${escapeHtml(t('kycReview'))}</button></td></tr>`).join('') : `<tr><td colspan="5">${escapeHtml(t('kycNoneRows'))}</td></tr>`;
+  } catch (e) { console.warn('KYC admin load:', e.message); }
+}
+$('kyc-body').addEventListener('click', async ev => {
+  const id = ev.target && ev.target.dataset && ev.target.dataset.kycOpen; if (!id) return;
+  const r = kycRows[id]; if (!r) return; kycCurrent = r;
+  $('kr-email').textContent = r.email; $('kr-meta').textContent = `${t('kycDoc_' + r.doc_type)} · ${dateText(r.submitted_at)} · ${t('kyc_' + r.status)}`;
+  const pend = r.status === 'pending'; $('kr-reason').value = r.rejection_reason || ''; $('kr-reason').disabled = !pend;
+  $('kr-approve').classList.toggle('hidden', !pend); $('kr-reject').classList.toggle('hidden', !pend);
+  $('kr-back-fig').classList.toggle('hidden', !r.back_path);
+  ['front', 'back', 'selfie'].forEach(k => { const img = $('kr-' + k); img.removeAttribute('src'); delete img.dataset.zoom; });
+  $('kyc-dialog').showModal();
+  for (const [k, path] of [['front', r.front_path], ['back', r.back_path], ['selfie', r.selfie_path]]) {
+    if (!path) continue;
+    try { const url = await signedUrl('kyc-docs', path), img = $('kr-' + k); img.src = url; img.dataset.zoom = url; } catch {}
+  }
+});
+async function reviewKyc(approve) {
+  if (!kycCurrent || busy || !isAdmin) return;
+  const reason = $('kr-reason').value.trim();
+  if (!approve && !reason) return toast(t('kycReasonNeed'));
+  const btn = approve ? $('kr-approve') : $('kr-reject'); setBusy(btn, true);
+  try {
+    const {error} = await sb.rpc('admin_review_kyc', {p_id: kycCurrent.id, p_approve: approve, p_reason: approve ? null : reason});
+    if (error) throw error;
+    $('kyc-dialog').close(); toast(approve ? t('kycApproved') : t('kycRejectedDone')); await loadAdminKyc();
+  } catch (e) { toast(friendlyError(e)); }
+  finally { setBusy(btn, false); }
+}
+$('kr-approve').addEventListener('click', () => reviewKyc(true));
+$('kr-reject').addEventListener('click', () => reviewKyc(false));
+
+// ---- add / deduct customer balance (admin) ----
+$('adj-submit').addEventListener('click', async () => {
+  if (!isAdmin || busy) return toast(t('msgAdminOnly'));
+  const email = $('adj-email').value.trim(), amt = Number($('adj-amount').value), note = $('adj-note').value.trim();
+  if (!email || !amt || !note) return toast(t('adjNeed'));
+  if (!confirm(`${email}\n${amt > 0 ? '+' : ''}${amt} USDT`)) return;
+  setBusy($('adj-submit'), true);
+  try {
+    const {error} = await sb.rpc('admin_adjust_balance', {p_email: email, p_amount: amt, p_note: note});
+    if (error) throw error;
+    ['adj-email', 'adj-amount', 'adj-note'].forEach(id => { $(id).value = ''; }); toast(t('adjDone'));
+  } catch (e) { toast(friendlyError(e)); }
+  finally { setBusy($('adj-submit'), false); }
+});
+
+// ---- internal support chat (Supabase Realtime + private Storage) ----
+const chatUI = {
+  user: {list:'chat-list', input:'chat-input', send:'chat-send', attach:'chat-attach', file:'chat-file', prev:'chat-preview', prevImg:'chat-preview-img', prevName:'chat-preview-name', prevX:'chat-preview-x', role:'user'},
+  admin: {list:'ac-list', input:'ac-input', send:'ac-send', attach:'ac-attach', file:'ac-file', prev:'ac-preview', prevImg:'ac-preview-img', prevName:'ac-preview-name', prevX:'ac-preview-x', role:'admin'}
+};
+const chat = {user: {conv: null, pending: null, ids: new Set()}, admin: {conv: null, pending: null, ids: new Set()}};
+const viewing = id => !$('view-' + id).classList.contains('hidden');
+function bubbleHtml(m, k) {
+  const mine = m.sender_role === chatUI[k].role;
+  const att = m.attachment_path ? `<div class="msg-att" data-path="${escapeHtml(m.attachment_path)}" data-type="${escapeHtml(m.attachment_type || '')}" data-name="${escapeHtml(m.attachment_name || '')}"></div>` : '';
+  const body = m.body ? `<div class="msg-body" dir="auto">${escapeHtml(m.body)}</div>` : '';
+  return `<div class="msg ${mine ? 'mine' : 'theirs'}" data-id="${escapeHtml(m.id)}">${att}${body}<small>${escapeHtml(dateText(m.created_at))}</small></div>`;
+}
+async function addMessage(k, m, scroll = true) {
+  const st = chat[k]; if (st.ids.has(m.id)) return; st.ids.add(m.id);
+  const list = $(chatUI[k].list), wrap = document.createElement('div'); wrap.innerHTML = bubbleHtml(m, k);
+  const el = wrap.firstChild; list.appendChild(el);
+  el.querySelectorAll('.msg-att').forEach(async box => {
+    try {
+      const url = await signedUrl('chat-files', box.dataset.path);
+      box.innerHTML = box.dataset.type.startsWith('image/') ? `<img src="${escapeHtml(url)}" data-zoom="${escapeHtml(url)}" alt="${escapeHtml(box.dataset.name)}">` : `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">📎 ${escapeHtml(box.dataset.name || 'file')}</a>`;
+      if (scroll) list.scrollTop = list.scrollHeight;
+    } catch { box.textContent = '📎'; }
+  });
+  if (scroll) list.scrollTop = list.scrollHeight;
+}
+async function chatOpen(k, convId) {
+  chat[k] = {conv: convId, pending: null, ids: new Set()}; $(chatUI[k].list).innerHTML = ''; clearPending(k);
+  const {data, error} = await sb.from('chat_messages').select('*').eq('conversation_id', convId).order('created_at', {ascending: true}).limit(300);
+  if (error) throw error;
+  if (!(data || []).length) $(chatUI[k].list).innerHTML = `<p class="chat-empty">${escapeHtml(t('chatEmpty'))}</p>`;
+  else (data || []).forEach(m => addMessage(k, m, false));
+  const list = $(chatUI[k].list); list.scrollTop = list.scrollHeight;
+  await sb.rpc('chat_mark_read', {p_conversation: convId}); refreshUnread();
+}
+function setPending(k, file) {
+  const ui = chatUI[k]; chat[k].pending = file; $(ui.prev).classList.remove('hidden'); $(ui.prevName).textContent = file.name || '';
+  const img = $(ui.prevImg);
+  if (file.type.startsWith('image/')) { const u = URL.createObjectURL(file); img.src = u; img.dataset.zoom = u; img.classList.remove('hidden'); } else { img.removeAttribute('src'); delete img.dataset.zoom; img.classList.add('hidden'); }
+}
+function clearPending(k) { const ui = chatUI[k]; chat[k].pending = null; $(ui.prev).classList.add('hidden'); $(ui.file).value = ''; }
+async function chatSend(k) {
+  const ui = chatUI[k], st = chat[k], body = $(ui.input).value.trim();
+  if (!st.conv || busy || (!body && !st.pending)) return;
+  setBusy($(ui.send), true);
+  try {
+    let att = {};
+    if (st.pending) {
+      const f = st.pending, blob = await prepareFile(f), ext = ((blob.type || 'application/octet-stream').split('/')[1] || 'bin').replace('jpeg', 'jpg'), path = `${st.conv}/${newId()}.${ext}`;
+      await uploadTo('chat-files', path, blob); att = {attachment_path: path, attachment_name: (f.name || 'file').slice(0, 120), attachment_type: blob.type};
+    }
+    const {data, error} = await sb.from('chat_messages').insert({conversation_id: st.conv, sender_id: currentUser.id, sender_role: ui.role, body: body || null, ...att}).select().single();
+    if (error) throw error;
+    $(ui.input).value = ''; $(ui.input).style.height = ''; clearPending(k);
+    const empty = $(ui.list).querySelector('.chat-empty'); if (empty) empty.remove();
+    await addMessage(k, data);
+  } catch (e) { toast(friendlyError(e)); }
+  finally { setBusy($(ui.send), false); }
+}
+Object.keys(chatUI).forEach(k => {
+  const ui = chatUI[k];
+  $(ui.send).addEventListener('click', () => chatSend(k));
+  $(ui.attach).addEventListener('click', () => $(ui.file).click());
+  $(ui.file).addEventListener('change', () => { const f = pickedFile(ui.file); if (f && fileOk(f, true)) setPending(k, f); else $(ui.file).value = ''; });
+  $(ui.prevX).addEventListener('click', () => clearPending(k));
+  $(ui.input).addEventListener('input', () => { const el = $(ui.input); el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 120) + 'px'; });
+  $(ui.input).addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.shiftKey && window.innerWidth >= 941) { ev.preventDefault(); chatSend(k); } });
+});
+$('chat-login').addEventListener('click', () => openAuth());
+async function renderSupport() {
+  const logged = Boolean(currentUser);
+  $('chat-guest').classList.toggle('hidden', logged); $('chat-app').classList.toggle('hidden', !logged);
+  if (!logged) return;
+  try {
+    const {data, error} = await sb.rpc('chat_get_conversation'); if (error) throw error;
+    if (chat.user.conv !== data) await chatOpen('user', data);
+    else { $(chatUI.user.list).scrollTop = $(chatUI.user.list).scrollHeight; await sb.rpc('chat_mark_read', {p_conversation: data}); refreshUnread(); }
+  } catch (e) { toast(friendlyError(e)); }
+}
+function setBadge(name, n) { document.querySelectorAll(`[data-badge="${name}"]`).forEach(el => { el.textContent = n > 99 ? '99+' : String(n); el.classList.toggle('hidden', !n); }); }
+async function refreshUnread() {
+  if (!currentUser) return;
+  try {
+    const mine = await sb.rpc('chat_my_unread'); setBadge('support', Number(mine.data) || 0);
+    if (isAdmin) { const all = await sb.rpc('admin_chat_unread'); setBadge('admin', Number(all.data) || 0); }
+  } catch {}
+}
+async function loadInbox() {
+  if (!isAdmin) return;
+  try {
+    const {data, error} = await sb.rpc('admin_chat_inbox'); if (error) throw error;
+    const rows = data || [];
+    $('inbox-list').innerHTML = rows.length ? rows.map(r => `<button class="inbox-item" type="button" data-conv="${escapeHtml(r.conversation_id)}" data-title="${escapeHtml(r.name || r.email)}"><div><strong dir="auto">${escapeHtml(r.name || r.email)}</strong><small dir="ltr">${escapeHtml(r.email)}</small><span class="inbox-last" dir="auto">${escapeHtml(r.last_body || '')}</span></div>${r.unread ? `<i class="badge">${r.unread}</i>` : ''}</button>`).join('') : `<p>${escapeHtml(t('chatNoConv'))}</p>`;
+    const total = rows.reduce((s, r) => s + Number(r.unread || 0), 0); $('inbox-unread').textContent = total ? `${total} ${t('chatUnread')}` : '';
+  } catch (e) { console.warn('Inbox load:', e.message); }
+}
+$('inbox-list').addEventListener('click', async ev => {
+  const b = ev.target.closest ? ev.target.closest('[data-conv]') : null; if (!b) return;
+  $('ac-title').textContent = b.dataset.title; $('ac-dialog').showModal();
+  try { await chatOpen('admin', b.dataset.conv); } catch (e) { toast(friendlyError(e)); }
+  loadInbox();
+});
+let rt = null, rtUser = null;
+function notifyNew(text) { toast(text); try { if (navigator.vibrate) navigator.vibrate(60); } catch {} }
+async function onChatInsert(m) {
+  if (!currentUser || !m || m.sender_id === currentUser.id) return;   // our own messages are already shown
+  if (isAdmin && chat.admin.conv === m.conversation_id && $('ac-dialog').open) {
+    await addMessage('admin', m); if (m.sender_role === 'user') sb.rpc('chat_mark_read', {p_conversation: m.conversation_id}); refreshUnread(); loadInbox(); return;
+  }
+  if (m.sender_role === 'admin') {   // a reply to this customer
+    if (viewing('support') && chat.user.conv === m.conversation_id) { await addMessage('user', m); sb.rpc('chat_mark_read', {p_conversation: m.conversation_id}); }
+    else { notifyNew(t('chatNew')); refreshUnread(); }
+    return;
+  }
+  if (isAdmin) { notifyNew(t('chatNewAdmin')); refreshUnread(); if (viewing('admin')) loadInbox(); }
+}
+function startRealtime() {
+  try { rt = sb.channel('vestora-chat').on('postgres_changes', {event: 'INSERT', schema: 'public', table: 'chat_messages'}, p => onChatInsert(p.new)).subscribe(); }
+  catch (e) { console.warn('Realtime:', e.message); }
+}
+function stopRealtime() { try { if (rt) sb.removeChannel(rt); } catch {} rt = null; }
+function chatAuthSync() {
+  if (currentUser && rtUser !== currentUser.id) { stopRealtime(); rtUser = currentUser.id; startRealtime(); refreshUnread(); }
+  else if (!currentUser && rtUser) { stopRealtime(); rtUser = null; chat.user = {conv: null, pending: null, ids: new Set()}; kycStatus = 'none'; setBadge('support', 0); setBadge('admin', 0); }
+}
+const _updateAuthUIBase = updateAuthUI;
+updateAuthUI = function () { _updateAuthUIBase(); chatAuthSync(); };
 let tradersTotal = 0;
 function renderStatic() {
   renderFee();
   if ($('view-verify') && !$('view-verify').classList.contains('hidden')) renderVerify();
   const ref = getRef();
-  const links = [[SUPPORT.whatsapp,'supWA'],[SUPPORT.telegram,'supTG'],[SUPPORT.email ? 'mailto:' + SUPPORT.email : '','supMail']].filter(x => x[0]);
-  $('support-links').innerHTML = links.map(([href,key]) => `<a class="btn btn-outline" target="_blank" rel="noopener" href="${escapeHtml(href)}">${escapeHtml(t(key))}</a>`).join('');
+  if ($('chat-input')) $('chat-input').placeholder = t('chatPlaceholder');
+  if ($('ac-input')) $('ac-input').placeholder = t('chatPlaceholder');
   const rows = [['coName',COMPANY.name],['coLic',COMPANY.license],['coAuth',COMPANY.authority],['coAddr',COMPANY.address]].filter(x => x[1]);
   $('company-box').classList.toggle('hidden', !rows.length);
   $('company-rows').innerHTML = rows.map(([k,v]) => `<div class="activity-item"><small>${escapeHtml(t(k))}</small><strong>${escapeHtml(v)}</strong></div>`).join('');
@@ -1358,18 +1734,6 @@ applyLanguage = function(code) { _applyLanguageBase(code); renderStatic(); };
 document.querySelectorAll('[data-action="signup"]').forEach(el => el.addEventListener('click', () => { openAuth(); signupMode = true; setAuthMode(); }));
 $('join-start').addEventListener('click', () => { openAuth(); signupMode = true; setAuthMode(); });
 $('dist-pct').addEventListener('input', renderStatic);
-$('sup-send').addEventListener('click', async () => {
-  const name = $('sup-name').value.trim(), email = $('sup-email').value.trim(), msg = $('sup-msg').value.trim();
-  if (!name || !email || msg.length < 3) return toast(t('supNeed'));
-  setBusy($('sup-send'), true);
-  try {
-    const {data: ticketId, error} = await sb.rpc('submit_support', {p_name:name, p_email:email, p_message:msg});
-    if (error) throw error;
-    if (ticketId) Promise.resolve(sb.functions.invoke(MAIL_FUNCTION, {body:{type:'ack', ticket_id:ticketId}})).catch(() => {});   // acknowledgement email (English); silent if the mail function is not set up
-    $('sup-msg').value = ''; toast(t('supOk'));
-  } catch (error) { toast(friendlyError(error)); }
-  finally { setBusy($('sup-send'), false); }
-});
 async function loadTraders() {
   try {
     const {data, error} = await sb.rpc('admin_active_traders');
@@ -1381,48 +1745,6 @@ async function loadTraders() {
     renderStatic();
   } catch (e) { console.warn('Traders load:', e.message); }
 }
-let ticketsCache = {};
-async function loadTickets() {
-  try {
-    const {data, error} = await sb.from('support_tickets').select('id,created_at,name,email,message,reply_text,reply_at,reply_emailed_at').order('created_at',{ascending:false}).limit(30);
-    if (error) throw error;
-    ticketsCache = {}; (data || []).forEach(r => { ticketsCache[r.id] = r; });
-    $('tickets-body').innerHTML = (data || []).map(r => {
-      const status = r.reply_text ? (r.reply_emailed_at ? t('tkReplied') : t('tkNotEmailed')) : t('tkNew');
-      const quote = r.reply_text ? `<div class="reply-quote"><b>${escapeHtml(t('replyLabel'))}:</b> ${escapeHtml(r.reply_text)}</div>` : '';
-      const resend = r.reply_text && !r.reply_emailed_at ? `<button class="btn btn-small btn-outline" type="button" data-resend="${escapeHtml(r.id)}">${escapeHtml(t('tkResend'))}</button>` : '';
-      return `<tr><td>${escapeHtml(dateText(r.created_at))}</td><td>${escapeHtml(r.name)}<br><small dir="ltr">${escapeHtml(r.email)}</small></td><td dir="auto">${escapeHtml(r.message)}${quote}</td><td>${escapeHtml(status)}</td><td class="table-actions"><button class="btn btn-small btn-gold" type="button" data-reply="${escapeHtml(r.id)}">${escapeHtml(t('tkReply'))}</button>${resend}</td></tr>`;
-    }).join('');
-  } catch (e) { console.warn('Tickets load:', e.message); }
-}
-let replyTicket = null;
-async function mailTicket(id) {
-  const {data: s} = await sb.auth.getSession();
-  const r = await sb.functions.invoke(MAIL_FUNCTION, {body:{type:'reply', ticket_id:id}, headers:{Authorization: 'Bearer ' + (s?.session?.access_token || '')}});
-  return !r.error;
-}
-$('tickets-body').addEventListener('click', async ev => {
-  const rid = ev.target?.dataset?.reply, sid = ev.target?.dataset?.resend;
-  if (rid) {
-    const r = ticketsCache[rid]; if (!r) return;
-    replyTicket = rid; $('reply-name').textContent = r.name; $('reply-email').textContent = r.email; $('reply-orig').textContent = r.message; $('reply-text').value = ''; $('reply-dialog').showModal();
-  } else if (sid && isAdmin && !busy) {
-    try { toast(await mailTicket(sid) ? t('replySent') : t('replySavedNoMail')); } catch { toast(t('replySavedNoMail')); }
-    await loadTickets();
-  }
-});
-$('reply-send').addEventListener('click', async () => {
-  if (!isAdmin || busy || !replyTicket) return;
-  const txt = $('reply-text').value.trim(); if (!txt) return toast(t('replyNeed'));
-  setBusy($('reply-send'), true);
-  try {
-    const {error} = await sb.rpc('admin_reply_support', {p_ticket: replyTicket, p_reply: txt});
-    if (error) throw error;
-    let ok = false; try { ok = await mailTicket(replyTicket); } catch {}
-    $('reply-dialog').close(); toast(ok ? t('replySent') : t('replySavedNoMail')); await loadTickets();
-  } catch (error) { toast(friendlyError(error)); }
-  finally { setBusy($('reply-send'), false); }
-});
 $('traders-body').addEventListener('click', ev => { const id = ev.target?.dataset?.uid; if (id) { $('res-user').value = id; toast(t('msgSaved')); } });
 $('dist-submit').addEventListener('click', async () => {
   if (!isAdmin || busy) return toast(t('msgAdminOnly'));
@@ -1438,7 +1760,7 @@ $('dist-submit').addEventListener('click', async () => {
   finally { setBusy($('dist-submit'), false); }
 });
 const _loadAdminBase2 = loadAdmin;
-loadAdmin = async function() { await _loadAdminBase2(); await Promise.all([loadTraders(), loadTickets()]); };
+loadAdmin = async function() { await _loadAdminBase2(); await Promise.all([loadTraders(), loadAdminKyc(), loadInbox(), refreshUnread()]); };
 let pendingView = null, joinFromRef = false;
 const confirmLanding0 = /access_token=|type=(signup|magiclink|email_change|invite)/.test(location.hash);
 const linkError0 = /error(_code|_description)?=/.test(location.hash);
