@@ -552,6 +552,7 @@ textarea.chat-input{min-height:44px;height:44px}
 <div class="table-wrap"><table><thead><tr><th data-i18n="userCol"></th><th data-i18n="amountCol"></th><th data-i18n="dateCol"></th><th></th></tr></thead><tbody id="traders-body"></tbody></table></div></div>
 <div class="panel"><div class="section-heading table-title-row"><div><span class="eyebrow" data-i18n="adminReview"></span><h2 data-i18n="kycQueue"></h2></div></div>
 <div class="table-wrap"><table><thead><tr><th data-i18n="userCol"></th><th data-i18n="kycDocType"></th><th data-i18n="dateCol"></th><th data-i18n="trStatus"></th><th></th></tr></thead><tbody id="kyc-body"></tbody></table></div></div>
+<div class="panel"><div class="section-heading"><div><span class="eyebrow" data-i18n="adminReview"></span><h2 data-i18n="mailTestTitle"></h2><p data-i18n="mailTestNote"></p></div></div><button id="mail-test" class="btn btn-outline" type="button" data-i18n="mailTestBtn"></button></div>
 <div class="panel form-panel"><div class="section-heading"><div><span class="eyebrow" data-i18n="adminReview"></span><h2 data-i18n="adjTitle"></h2><p data-i18n="adjNote"></p></div></div>
 <label><span data-i18n="supEmail"></span><input id="adj-email" class="field" type="email" dir="ltr" autocomplete="off"></label>
 <label><span data-i18n="adjAmount"></span><input id="adj-amount" class="field" type="number" step="0.01" inputmode="decimal" placeholder="+50 / -20"></label>
@@ -1824,13 +1825,37 @@ document.querySelectorAll('[data-issue]').forEach(b => b.addEventListener('click
   const el = $('chat-input'); el.value = t('issue' + b.dataset.issue); el.dispatchEvent(new Event('input')); el.focus();
 }));
 // ---- customer emails (English) after admin actions ----
-async function notifyMail(type, id) {
-  try {
-    const {data: s} = await sb.auth.getSession();
-    const r = await sb.functions.invoke(NOTIFY_FUNCTION, {body: {type, id}, headers: {Authorization: 'Bearer ' + ((s && s.session && s.session.access_token) || '')}});
-    if (r.error) throw r.error;
-  } catch (e) { console.warn('Notification email:', (e && e.message) || e); toast(t('mailFail')); }
+async function mailReason(e) {
+  let code = '';
+  try { if (e && e.context && e.context.json) { const j = await e.context.json(); code = String(j.error || j.message || ''); } } catch {}
+  const status = e && e.context && e.context.status;
+  if (/mail_not_configured/.test(code)) return t('mailErrConfig');
+  if (/mail_failed_(401|403)/.test(code)) return t('mailErrKey');
+  if (/mail_failed_400/.test(code)) return t('mailErrSender');
+  if (/unauthorized|forbidden/.test(code) || status === 401 || status === 403) return t('mailErrAuth');
+  if (status === 404 && !code) return t('mailErr404');
+  if (/server_key_missing/.test(code)) return t('mailErrServerKey');
+  return code || (e && e.message) || String(status || '');
 }
+async function callMailFunction(body) {
+  const {data: s} = await sb.auth.getSession();
+  const r = await sb.functions.invoke(NOTIFY_FUNCTION, {body, headers: {Authorization: 'Bearer ' + ((s && s.session && s.session.access_token) || '')}});
+  if (r.error) throw r.error;
+  return r.data;
+}
+async function notifyMail(type, id) {
+  try { await callMailFunction({type, id}); }
+  catch (e) { const why = await mailReason(e); console.warn('Notification email:', why); toast(`${t('mailFail')} — ${why}`); }
+}
+$('mail-test').addEventListener('click', async () => {
+  if (!isAdmin || busy) return;
+  setBusy($('mail-test'), true);
+  try { const d = await callMailFunction({type: 'test'}); toast(`${t('mailTestOk')} ${(d && d.to) || ''}`); }
+  catch (e) { toast(`${t('mailFail')} — ${await mailReason(e)}`); }
+  finally { setBusy($('mail-test'), false); }
+});
+Object.assign(I18N.ar,{"mailErr404": "الدالة غير موجودة بهذا الاسم. تأكد أن اسم الدالة (Slug) هو bright-responder وأنها منشورة (Deploy).", "mailErrConfig": "مفاتيح الإرسال غير مضبوطة بـ Secrets: MAIL_API_KEY و MAIL_FROM_EMAIL.", "mailErrKey": "مفتاح الإيميل (API Key) مرفوض. استخدم مفتاح API من Brevo (يبدأ بـ xkeysib) وعطّل حظر العناوين Authorised IPs.", "mailErrSender": "إيميل المرسل غير موثّق عند المزوّد. وثّقه من Senders في Brevo.", "mailErrAuth": "غير مصرّح. أطفئ Verify JWT وتأكد أنك أدمن.", "mailErrServerKey": "مفتاح الخادم مفقود. أضف سرًا باسم SERVICE_KEY.", "mailTestTitle": "فحص إيميلات العملاء", "mailTestNote": "يرسل رسالة تجريبية إلى إيميلك للتأكد أن الدالة والمفاتيح مضبوطة.", "mailTestBtn": "إرسال إيميل تجريبي", "mailTestOk": "تم إرسال الإيميل التجريبي إلى"});
+Object.assign(I18N.en,{"mailErr404": "The function was not found. Make sure its slug is bright-responder and it is deployed.", "mailErrConfig": "Mail secrets are missing: MAIL_API_KEY and MAIL_FROM_EMAIL.", "mailErrKey": "The email API key was rejected. Use a Brevo API key (starts with xkeysib) and disable Authorised IPs blocking.", "mailErrSender": "The sender email is not verified at the provider. Verify it under Senders in Brevo.", "mailErrAuth": "Not authorized. Turn off Verify JWT and make sure you are an admin.", "mailErrServerKey": "The server key is missing. Add a secret named SERVICE_KEY.", "mailTestTitle": "Customer email check", "mailTestNote": "Sends a test email to your own address to confirm the function and keys are set up.", "mailTestBtn": "Send test email", "mailTestOk": "Test email sent to"});
 let tradersTotal = 0;
 function renderStatic() {
   renderFee();
