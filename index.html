@@ -1825,21 +1825,21 @@ document.querySelectorAll('[data-issue]').forEach(b => b.addEventListener('click
 }));
 // ---- customer emails (English) after admin actions ----
 async function mailReason(e) {
-  let code = '';
-  try { if (e && e.context && e.context.json) { const j = await e.context.json(); code = String(j.error || j.message || ''); } } catch {}
+  let raw = '', code = '';
+  try { if (e && e.context && e.context.text) { raw = await e.context.text(); } } catch {}
+  try { const j = JSON.parse(raw); code = String(j.error || j.message || j.msg || ''); } catch { code = raw; }
   const status = e && e.context && e.context.status;
   if ((e && e.name === 'FunctionsFetchError') || /Failed to send a request/i.test((e && e.message) || '')) return t('mailErrFetch');
+  if (/jwt/i.test(raw)) return t('mailErrJwt');
+  if (/bad_request/.test(code)) return t('mailErrOld');
   if (/mail_not_configured/.test(code)) return t('mailErrConfig');
   if (/mail_failed_(401|403)/.test(code)) return t('mailErrKey');
   if (/mail_failed_400/.test(code)) return t('mailErrSender');
-  if (/jwt/i.test(code)) return t('mailErrJwt');
-  if (/invalid_session/.test(code)) return t('mailErrSession');
-  if (/not_admin/.test(code)) return t('mailErrNotAdmin');
-  if (/admin_lookup_failed/.test(code)) return t('mailErrServerKey');
-  if (/unauthorized|forbidden/.test(code) || status === 401 || status === 403) return t('mailErrJwt');
+  if (/invalid_session|unauthorized/.test(code)) return t('mailErrSession');
+  if (/not_admin|forbidden/.test(code)) return t('mailErrNotAdmin');
+  if (/admin_lookup_failed|server_key_missing/.test(code)) return t('mailErrServerKey');
   if (status === 404 && !code) return t('mailErr404');
-  if (/server_key_missing/.test(code)) return t('mailErrServerKey');
-  return code || (e && e.message) || String(status || '');
+  return `HTTP ${status || '?'}: ${(raw || (e && e.message) || '').slice(0, 160)}`;   // unknown case: show exactly what the server said
 }
 const MAIL_FUNCTION_NAMES = ['support-mailer', 'bright-responder'];   // the function slug; the site tries each until one answers
 async function callMailFunction(body) {
@@ -1864,7 +1864,14 @@ async function notifyMail(type, id) {
 $('mail-test').addEventListener('click', async () => {
   if (!isAdmin || busy) return;
   setBusy($('mail-test'), true);
-  try { const d = await callMailFunction({type: 'test'}); toast(`${t('mailTestOk')} ${(d && d.to) || ''}`); }
+  try {
+    const p = await callMailFunction({type: 'ping'});   // 1) is the function reachable and configured?
+    const missing = [];
+    if (!p.serviceKey) missing.push('SERVICE_KEY'); if (!p.mailKey) missing.push('MAIL_API_KEY'); if (!p.mailFrom) missing.push('MAIL_FROM_EMAIL'); if (!p.site) missing.push('SITE_URL');
+    if (missing.length) { toast(`${t('mailTestFail')} — ${t('mailMissing')} ${missing.join(', ')}`); return; }
+    const d = await callMailFunction({type: 'test'});   // 2) send a sample email to the admin
+    toast(`${t('mailTestOk')} ${(d && d.to) || ''}`);
+  }
   catch (e) { toast(`${t('mailTestFail')} — ${await mailReason(e)}`); }
   finally { setBusy($('mail-test'), false); }
 });
@@ -1876,6 +1883,8 @@ Object.assign(I18N.ar,{"mailErrFetch": "تعذّر الوصول للدالة. ا
 Object.assign(I18N.en,{"mailErrFetch": "Could not reach the function. Open the function page in Supabase, copy the slug from its Endpoint URL, and make sure it is deployed.", "mailErr404": "No function with this slug. Check the slug on the function page and make sure it is deployed."});
 Object.assign(I18N.ar,{"mailTestFail": "فشل الإيميل التجريبي"});
 Object.assign(I18N.en,{"mailTestFail": "Test email failed"});
+Object.assign(I18N.ar,{"mailErrOld": "الدالة المنشورة نسخة قديمة. الصق كود supabase_edge_notify.ts الجديد واضغط Deploy.", "mailMissing": "أسرار ناقصة بالدالة (Secrets):", "mailErrSession": "الدالة ما قبلت جلستك (الطلب وصل للدالة). أعد نشر الكود الجديد، وسجّل خروج ودخول، وإذا استمر أضف سرًا SERVICE_KEY بمفتاح sb_secret."});
+Object.assign(I18N.en,{"mailErrOld": "The deployed function is an old version. Paste the new supabase_edge_notify.ts code and Deploy.", "mailMissing": "Missing secrets in the function:", "mailErrSession": "The function did not accept your session (the request did reach it). Redeploy the new code, log out and in, and if it persists add a secret SERVICE_KEY with your sb_secret key."});
 let tradersTotal = 0;
 function renderStatic() {
   renderFee();
